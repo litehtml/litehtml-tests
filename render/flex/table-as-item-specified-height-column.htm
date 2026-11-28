@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Table as a column flex item: specified height is not an extra minimum</title>
+<link rel="help" href="https://drafts.csswg.org/css-flexbox-1/#flex-base-size">
+<meta name="assert" content="The table's specified height sizes the table box but does not turn into an
+additional min-size for the flex algorithm.">
+<style>
+html, body { margin: 0; padding: 0; }
+.flex { display: flex; flex-direction: column; width: 100px; height: 250px; background: #0000ff; }
+.table { display: table; flex-grow: .5; height: 10px; border-spacing: 0; background: #ff0000; }
+td { width: 20px; height: 20px; padding: 0; background: #ff0000; }
+</style>
+</head>
+<body>
+<div class="flex">
+  <table class="table">
+    <tbody><tr><td></td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

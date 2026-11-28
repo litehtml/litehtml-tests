@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Table as a column flex item: content-box padding and borders</title>
+<link rel="help" href="https://www.w3.org/TR/CSS21/tables.html#model">
+<link rel="help" href="https://drafts.csswg.org/css-flexbox-1/#resolve-flexible-lengths">
+<meta name="assert" content="With content-box sizing the table box keeps its padding and borders next to
+the caption; the flex main size covers the whole wrapper.">
+<style>
+html, body { margin: 0; padding: 0; }
+.flex { display: flex; flex-direction: column; width: 100px; height: 250px; background: #0000ff; }
+.table { display: table; flex-grow: .5; height: 10px; border-spacing: 0; background: #ff0000;
+         padding: 5px; border: 5px solid transparent; box-sizing: content-box; }
+.caption { display: table-caption; height: 20px; background: #00ff00; }
+td { width: 20px; height: 20px; padding: 0; background: #ff0000; }
+</style>
+</head>
+<body>
+<div class="flex">
+  <table class="table">
+    <caption class="caption"></caption>
+    <tbody><tr><td></td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

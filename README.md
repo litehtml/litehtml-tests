@@ -226,3 +226,32 @@ The `empty-cells-applies-to-002`, `003`, and `005` and `table-height-algorithm-0
 goldens were refreshed for the corrected row heights; their visible content is unchanged.
 `table-height-algorithm-014` was refreshed for the adjusted distribution of a specified table height
 between rows when a cell spans them.
+
+## Tables as flex items
+
+`render/flex/table-as-item-caption-*.htm`, `render/flex/table-as-item-specified-height-column.htm`,
+`render/grid/table-caption-grid-item-stretch.htm` and the re-enabled CSSWG
+`render/flex/table-as-item-*.htm` tests cover a table used as a flex or grid item. A table generates a
+**table wrapper box** that contains the table box and the caption boxes, and the flex/grid item is that
+wrapper (CSS 2.1 §17.4):
+
+- the caption heights are part of the item, so a column flex container's grown main size is
+  `caption height + table box height` (`table-as-item-caption-column-grow`,
+  `-fixed-basis`, `-auto-height`, `-bottom`, `table-as-item-flex-cross-size`,
+  `table-as-item-stretch-cross-size`, `-2`); a specified `min-height` is a minimum for the wrapper as
+  well (`table-as-item-caption-column-min-height`);
+- `height` and `flex-basis` size the table box, not the wrapper, and follow `box-sizing`
+  (`table-as-item-caption-column-borders-content-box`, `-borders-border-box`); the table's specified
+  height is not an extra min-size for the flex algorithm (`table-as-item-specified-height-column`,
+  and the re-enabled `table-as-item-specified-height` and `table-as-item-inflexible-in-*` tests);
+- the exact main or cross size that flex/grid hand to a table item applies to the wrapper; the table
+  grid takes the remaining height after the captions (`table-as-item-caption-row-stretch`,
+  `table-caption-grid-item-stretch`). A stretched grid item is also sized to the area width instead of
+  shrinking to fit its content.
+
+These pages use only solid colour boxes and `bestfit: false` configs with a pinned width, so their
+goldens are pixel-identical to Chrome (checked with `render.py -w 800 --no-bestfit --repo .`). The
+goldens for `render/flex/table-as-item-stretch-cross-size-3.htm` and
+`render/css21/overflow-applies-to-001.htm`, `004`, `006` were refreshed for the corrected wrapper
+height (a content-box table's specified height no longer loses its padding and borders); their box
+geometry was verified against Chrome.
