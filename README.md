@@ -206,6 +206,18 @@ table does not supply the cell baseline, and that rows grow to contain baseline-
 Spanning cells use the aligned row heights and the spacing between rows; a cell's specified minimum
 height is not increased merely because its content shifts to the row baseline.
 
+`render/css21/table-valign-002.htm` (re-enabled dbaron test, "Table Cell Vertical Alignment with
+Specified Height") checks that baseline alignment moves the cell *content*, not the cell box: the cell
+background still covers the whole row, so the three floats produce a single yellow stripe across the
+blue box. It is covered by the rule that internal table elements have no margins (CSS 2.1 §17.5) and
+that a cell's content margins do not collapse through the cell (CSS 2.1 §8.3.1);
+`render/table-cell-child-margin.htm` and `render/inline-block-child-margin.htm` check that rule
+directly for a first child's `margin-top` and a last child's `margin-bottom` — the cell or
+`inline-block` background covers those margins and the row/box includes them. Those two box pages use
+only solid colour boxes, so their goldens are pixel-identical to Chrome (verified with headless
+Chrome at the same viewport); `table-valign-002` contains text, so its golden comes from `render2png`
+with the box geometry cross-checked against Chrome.
+
 Tables inherit the font properties of their ancestors in standards mode (§6.2), so `em` lengths inside
 a table resolve against the inherited font size. The HTML4-era reset of the table font
 (`font-size: medium`, `font-weight: normal`, `font-style: normal`) is applied in quirks mode only,

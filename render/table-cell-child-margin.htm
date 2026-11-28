@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>CSS Test: A table cell box includes the vertical margins of its content</title>
+  <link rel="help" href="http://www.w3.org/TR/CSS21/tables.html#height-layout">
+  <meta name="assert" content="Internal table elements do not have margins, so the vertical margins of a cell's content stay inside the cell: the cell background covers the row including those margins, and the margins contribute to the cell's minimum height.">
+  <link rel="help" href="http://www.w3.org/TR/CSS21/box.html#collapsing-margins">
+  <meta name="assert" content="Margins of a table cell's content do not collapse with the cell's box, because the cell is not a block-level box in the row's formatting context.">
+  <meta name="flags" content="">
+  <style type="text/css">
+    body { margin: 0; background: white; }
+    table { border-spacing: 0; border-collapse: separate; }
+    td { padding: 0; background: blue; }
+    div { width: 40px; }
+    .first { height: 20px; margin-top: 30px; background: yellow; }
+    .last { height: 20px; margin-bottom: 30px; background: lime; }
+  </style>
+ </head>
+ <body>
+  <table>
+   <tr><td><div class="first"></div></td></tr>
+   <tr><td><div class="last"></div></td></tr>
+   <tr><td><div class="first"></div><div class="last"></div></td></tr>
+  </table>
+ </body>
+</html>

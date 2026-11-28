@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>CSS Test: An inline-block box includes the vertical margins of its content</title>
+  <link rel="help" href="http://www.w3.org/TR/CSS21/visuren.html#display-prop">
+  <meta name="assert" content="The inside of an inline-block is formatted as a block box, so the vertical margins of its content stay inside it and contribute to its height.">
+  <link rel="help" href="http://www.w3.org/TR/CSS21/box.html#collapsing-margins">
+  <meta name="assert" content="Margins of inline-block boxes do not collapse (not even with their in-flow children), so the child margins cannot escape the inline-block box.">
+  <meta name="flags" content="">
+  <style type="text/css">
+    body { margin: 0; background: white; }
+    .line { font-size: 0; line-height: 0; }
+    .ib { display: inline-block; background: blue; }
+    .ib div { width: 40px; }
+    .first { height: 20px; margin-top: 30px; background: yellow; }
+    .last { height: 20px; margin-bottom: 30px; background: lime; }
+  </style>
+ </head>
+ <body>
+  <div class="line"><span class="ib"><div class="first"></div></span></div>
+  <div class="line"><span class="ib"><div class="last"></div></span></div>
+  <div class="line"><span class="ib"><div class="first"></div><div class="last"></div></span></div>
+ </body>
+</html>
