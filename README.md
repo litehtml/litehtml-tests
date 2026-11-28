@@ -255,3 +255,23 @@ goldens for `render/flex/table-as-item-stretch-cross-size-3.htm` and
 `render/css21/overflow-applies-to-001.htm`, `004`, `006` were refreshed for the corrected wrapper
 height (a content-box table's specified height no longer loses its padding and borders); their box
 geometry was verified against Chrome.
+
+## Float avoidance by tables and replaced elements
+
+`render/css21/floats-wrap-bfc-001/002/003-left|right-table.htm`, the re-enabled
+`render/css21/floats-wrap-bfc-003-left-table.htm` and the `003-left|right-overflow.htm` siblings cover
+the CSS 2.1 §9.5 rule that the border box of a table, a block-level replaced element, or an element
+that establishes a new block formatting context must not overlap the floats in its containing block:
+
+- a table that does not fit next to a float is cleared below it: in `003-left-table` the 250 px table
+  in a 300 px cell next to a 100 px float ends up below the float instead of overflowing the cell;
+  the same holds for a block-level replaced element;
+- a block that starts with floats only has to be as wide as the wider of the float and the cleared
+  element (max, not the sum); the sum is only the max-content width, which still puts them side by
+  side in a shrink-to-fit container;
+- an `overflow: hidden` block may be narrowed next to the float, so it stays beside it
+  (`003-left|right-overflow`).
+
+These pages use solid colour boxes only, so their `render2png` goldens are pixel-identical to Chrome;
+the box geometry was cross-checked with `render.py --repo . -w 800 --no-bestfit` and with headless
+Firefox.
