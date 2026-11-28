@@ -162,6 +162,39 @@ declared height get painted backgrounds/borders and rows no longer collapse. Gol
 `css21/*-applies-to-*` family that relied on `td { height: … }` were refreshed for this corrected
 behavior; their box heights were cross-checked against Chrome.
 
+## Table overflow clipping and the `rules` attribute
+
+`render/css21/table-layout-002.htm` (`table-layout: fixed`) and `table-layout-003.htm`
+(`table-layout: inherit` from the parent `div`) check that `overflow: hidden` on a table clips the
+cell content (CSS 2.1 §11.1.1): the two 8-character Ahem cells of the 5em-wide table overflow their
+40 px columns, and the table stops them at its own 80 px box instead of painting over the page. The
+black table bar has to be exactly as wide as the black reference bar below it. Both pages render the
+same and share identical goldens.
+
+`render/css21/table-layout-applies-to-005.htm` covers the other half of the property: `table-layout`
+does not apply to `display: inline-block`, so the anonymous table inside it uses the automatic
+algorithm and gives both columns the width of the longest cell (10 Ahem characters = 160 px). The
+320 px table overflows its 160 px inline-block and has to be as wide as the 20em blue reference bar.
+
+`render/css21/table-columns-example-001.htm` checks the HTML `rules` presentational hint (HTML 4.01
+§11.2.6) against the equivalent CSS: `.col1 { border-style: none solid }` in a `border-collapse:
+collapse; border-style: hidden` table versus `<table rules="cols">`. Both halves must draw the same
+vertical rules between the columns; the CSS half differs only in line width (3 px against 1 px).
+
+These pages use solid colour boxes and Ahem text, so their goldens come from `render2png`; the box
+geometry (table and bar widths, rule positions, cell sizes) is identical to Chrome, verified with
+`render.py -w 800 --no-bestfit --repo .`. One documented difference remains in
+`table-layout-applies-to-005`: litehtml sizes a line box that holds only atomic inline-level boxes by
+the boxes themselves, so the line under the `inline-block` is 4–5 px shorter than in browsers (the
+inline-block's baseline is its bottom margin edge here, and the block strut's descent — CSS 2.1
+§10.8 — is not added). The bar widths, which the test asserts, are the same in both engines.
+
+`render/css21/inline-table-002b.htm` (the `table-cell`-inside-`span` variant of
+`inline-table-002a.htm`) checks that the anonymous `inline-table` generated around the cell stays in
+the inline formatting context: `abcde` is one line, and a `display: block` box inside the cell does
+not split the inline boxes around the table (CSS 2.1 §9.2.1.1, §17.2.1). Its golden is identical to
+`inline-table-002a.htm.png`, like the `inline-table-zorder-002/005` pair.
+
 ## Table captions
 
 `render/css21/caption-vs-table-box-001.htm`, `caption-vs-table-box-002.htm`,
