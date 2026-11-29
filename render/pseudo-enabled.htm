@@ -1,0 +1,33 @@
+<!doctype html>
+<style>
+body { margin: 0; background: #ffffff; }
+.box {
+	display: inline-block;
+	width: 40px;
+	height: 16px;
+	margin: 4px;
+	vertical-align: top;
+	border-width: 2px;
+	border-style: solid;
+	/* border-color is intentionally omitted: the initial value is currentColor (gray). */
+	color: #808080;
+	background-color: #ffffff;
+}
+/*
+ * Every rule below keeps a class-only selector next to the :enabled one. A browser keeps the
+ * rule and the class selector applies; a selector list with an unknown pseudo-class would drop
+ * the whole rule instead.
+ */
+.box:enabled, .box.enabled-class { background-color: #00c000; border-color: #0000c0; }
+.box:enabled.quiet, .box.enabled-class.quiet { background-color: transparent; border-color: transparent; }
+/* Explicit lengths keep the layout independent of font metrics. */
+fieldset { margin: 4px; padding: 4px; border: 2px solid #808080; }
+</style>
+<div class="box enabled-class"></div>
+<div class="box enabled-class quiet"></div>
+<div class="box"></div>
+<label class="box enabled-class"></label>
+<input class="box" type="text">
+<input class="box" type="text" disabled>
+<textarea class="box"></textarea>
+<fieldset disabled><input class="box" type="text"></fieldset>
