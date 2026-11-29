@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SVG currentColor uses the computed CSS color</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-size: 0;
+            line-height: 0;
+        }
+
+        svg {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <rect x="0" y="0" width="16" height="16" />
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="color: #3366cc">
+        <rect x="0" y="0" width="16" height="16" />
+    </svg>
+</body>
+
+</html>

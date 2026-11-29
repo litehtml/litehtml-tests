@@ -366,7 +366,12 @@ container:
   gradient and stroke support;
 - `svg-hidpi.htm` — rendered with `scale: 1.75`, the icon is rasterized at the physical
   device resolution and snapped to the device pixel grid, so the circle edge stays crisp
-  (60×42 golden).
+  (60×42 golden);
+- `svg-current-color.htm` — `fill="currentColor"` resolves to black by default and to
+  `#3366cc` when the element sets `color: #3366cc`;
+- `svg-current-color-hover.htm` — with `:hover` changing `color` from red to blue and the
+  mouse positioned over the icon, the golden is blue, proving the container re-parses the
+  SVG for the new computed color.
 
 The pages use solid colours and no text, so the goldens do not depend on fonts. The
 viewBox/preserveAspectRatio geometry was cross-checked against headless Chrome.
