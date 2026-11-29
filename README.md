@@ -363,7 +363,10 @@ container:
 - `svg-no-viewbox.htm` — without a `viewBox`, user units stay 1:1, so a CSS-resized
   200×200 viewport still shows the 100×100 content in its top-left corner;
 - `svg-gradient.htm` — a `<linearGradient>` plus a stroked `<circle>` exercise nanosvg's
-  gradient and stroke support.
+  gradient and stroke support;
+- `svg-hidpi.htm` — rendered with `scale: 1.75`, the icon is rasterized at the physical
+  device resolution and snapped to the device pixel grid, so the circle edge stays crisp
+  (60×42 golden).
 
 The pages use solid colours and no text, so the goldens do not depend on fonts. The
 viewBox/preserveAspectRatio geometry was cross-checked against headless Chrome.
