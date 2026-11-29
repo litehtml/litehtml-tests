@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>opacity: creates a stacking context painted at stack level 0</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+        }
+
+        /* The opacity element is earlier in the tree but paints above the later in-flow sibling. */
+        #first {
+            width: 100px;
+            height: 100px;
+            background: #0000ff;
+            opacity: 0.2;
+        }
+
+        #second {
+            width: 100px;
+            height: 100px;
+            margin-top: -50px;
+            background: #ff0000;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="first"></div>
+    <div id="second"></div>
+</body>
+
+</html>

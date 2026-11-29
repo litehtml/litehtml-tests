@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>opacity: number value composites the layer over the content below</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+        }
+
+        #under {
+            width: 120px;
+            height: 100px;
+            background: #ff0000;
+        }
+
+        /* 20% blue over red gives #cc0033, over white #ccccff. */
+        #over {
+            width: 120px;
+            height: 100px;
+            margin-top: -60px;
+            margin-left: 40px;
+            background: #0000ff;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="under"></div>
+    <div id="over"></div>
+</body>
+
+</html>

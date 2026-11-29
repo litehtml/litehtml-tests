@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>opacity: 0 is invisible but still receives focus</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+        }
+
+        .wrap {
+            width: 200px;
+            height: 60px;
+            background: #ff0000;
+        }
+
+        #hidden {
+            display: block;
+            width: 200px;
+            height: 60px;
+            background: #0000ff;
+            color: #00ff00;
+            opacity: 0;
+        }
+
+        /* Only matches when the invisible link gets focus. */
+        .wrap:focus-within {
+            background: #ffff00;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap"><a id="hidden" href="#">invisible focus</a></div>
+</body>
+
+</html>

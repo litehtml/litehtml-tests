@@ -132,6 +132,25 @@ The pages only use solid colour boxes. The goldens of the two re-enabled tests w
 `render2png` and are pixel-identical to the `inline-table-zorder-001` and `inline-table-zorder-004`
 goldens, which their `rel=reference` links point at.
 
+## Opacity compositing
+
+`render/opacity/` covers the CSS `opacity` property, which is composited by the container (Cairo
+groups in `container_cairo`):
+
+- `opacity-001.htm` — the number form over a red sibling; the layer is 20% blue, so the overlap is
+  `#cc0033` (blue over red) and the uncovered part is `#ccccff` (blue over the white page);
+- `opacity-002.htm` — the `20%` form around two overlapping opaque children; the overlap is
+  `#ccccff`, proving the children are composited inside one layer and do not blend with each other;
+- `opacity-003.htm` — nested `opacity: .5` layers multiply, so black over white composites to
+  `#bfbfbf` (25%);
+- `opacity-004.htm` — the opacity element is earlier in the tree but paints in the stack-level-0
+  layer, above a later in-flow sibling (`#cc0033` in the overlap);
+- `opacity-005.htm` — `opacity: 0` hides the element but does not remove it from focus: the `.cfg`
+  focuses the invisible link and `.wrap:focus-within` turns the wrapper background yellow.
+
+The solid-colour boxes and fixed colours make the expected pixels independent of fonts and of the
+Cairo version, so the goldens can be checked against the values above.
+
 ## Fixed table layout
 
 `render/table-layout-fixed-*.htm` and the re-enabled
