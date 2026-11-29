@@ -1,0 +1,38 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.clip {
+	width: 200px;
+	height: 60px;
+	padding: 15px;
+	border: 8px solid #0000cc;
+	background: #cc0000;
+	mask-image: linear-gradient(to right, black, rgba(0, 0, 0, 0));
+	mask-mode: alpha;
+	mask-origin: border-box;
+	mask-size: 100% 100%;
+	mask-repeat: no-repeat;
+}
+#clip-border { mask-clip: border-box; }
+#clip-padding { mask-clip: padding-box; }
+#clip-content { mask-clip: content-box; }
+.origin {
+	width: 160px;
+	height: 80px;
+	padding: 10px;
+	border: 8px solid #0000cc;
+	background: #cc0000;
+	mask-image: url("mask-dot.png");
+	mask-mode: alpha;
+	mask-size: 20px 20px;
+	mask-repeat: repeat;
+	mask-clip: border-box;
+}
+#origin-border { mask-origin: border-box; }
+#origin-content { mask-origin: content-box; }
+</style>
+<div class="clip" id="clip-border"></div>
+<div class="clip" id="clip-padding"></div>
+<div class="clip" id="clip-content"></div>
+<div class="origin" id="origin-border"></div>
+<div class="origin" id="origin-content"></div>

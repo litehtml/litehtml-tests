@@ -1,0 +1,17 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+div {
+	width: 200px;
+	height: 100px;
+	background: #cc0000;
+	mask-image: url("mask-dot.png");
+	mask-mode: alpha;
+}
+#tiled { mask-size: 40px 40px; mask-repeat: repeat; mask-position: 10px 5px; }
+#centered { mask-size: 40px 40px; mask-repeat: no-repeat; mask-position: 50% 50%; }
+#stretched { mask-size: 60px 30px; mask-repeat: repeat-x; mask-position: 0 50%; }
+</style>
+<div id="tiled"></div>
+<div id="centered"></div>
+<div id="stretched"></div>

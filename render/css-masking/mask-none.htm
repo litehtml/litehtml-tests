@@ -1,0 +1,12 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+div { width: 200px; height: 80px; background: #cc0000; }
+#none { mask-image: none; }
+#mixed {
+	mask-image: none, linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+	mask-mode: alpha;
+}
+</style>
+<div id="none"></div>
+<div id="mixed"></div>

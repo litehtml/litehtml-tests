@@ -1,0 +1,25 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+div {
+	width: 180px;
+	height: 90px;
+	background: #cc0000;
+}
+#reset {
+	mask-repeat: no-repeat;
+	mask-position: 10px 10px;
+	mask: url("mask-dot.png") 0 0 / 30px 30px;
+}
+#explicit {
+	mask: url("mask-dot.png") 20px 10px / 40px 40px no-repeat alpha;
+}
+#clipmode {
+	padding: 10px;
+	border: 8px solid #0000cc;
+	mask: url("mask-dot.png") 0 0 / 30px 30px repeat content-box;
+}
+</style>
+<div id="reset"></div>
+<div id="explicit"></div>
+<div id="clipmode"></div>

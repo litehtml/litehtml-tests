@@ -1,0 +1,27 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.box {
+	position: relative;
+	width: 120px;
+	height: 60px;
+	background: #cc0000;
+	mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0));
+	mask-mode: alpha;
+	mask-origin: border-box;
+	mask-size: 300px 200px;
+	mask-repeat: no-repeat;
+}
+.box > div {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 300px;
+	height: 200px;
+	background: #00aa00;
+}
+#border { mask-clip: border-box; }
+#noclip { margin-top: 200px; mask-clip: no-clip; }
+</style>
+<div class="box" id="border"><div></div></div>
+<div class="box" id="noclip"><div></div></div>
