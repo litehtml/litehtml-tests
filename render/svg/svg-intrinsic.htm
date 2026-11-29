@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>An SVG without width and height uses the viewBox size</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+        }
+
+        svg {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <svg viewBox="0 0 50 40">
+        <rect x="0" y="0" width="50" height="40" fill="#ff8800" />
+    </svg>
+</body>
+
+</html>

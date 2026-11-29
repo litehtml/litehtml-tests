@@ -339,3 +339,31 @@ that establishes a new block formatting context must not overlap the floats in i
 These pages use solid colour boxes only, so their `render2png` goldens are pixel-identical to Chrome;
 the box geometry was cross-checked with `render.py --repo . -w 800 --no-bestfit` and with headless
 Firefox.
+
+## Inline SVG images
+
+`render/svg/` covers inline `<svg>` elements rendered as replaced images by the Cairo
+container:
+
+- `svg-basic.htm` — an SVG with `width`/`height` attributes uses its intrinsic size
+  (red 100×100 box);
+- `svg-intrinsic.htm` — an SVG without `width`/`height` gets its intrinsic size from the
+  `0 0 50 40` viewBox (orange 50×40 box);
+- `svg-viewbox-meet.htm` — the default `preserveAspectRatio` is `xMidYMid meet`, so a
+  `0 0 100 50` viewBox in a 100×100 viewport is centred vertically (blue band from
+  y=25 to y=74);
+- `svg-viewbox-align.htm` — `xMinYMin meet` aligns the same band at the top
+  (y=0 to y=49);
+- `svg-viewbox-slice.htm` — `xMidYMid slice` covers the viewport and crops the left/right
+  edges (green then blue halves);
+- `svg-viewbox-none.htm` — `preserveAspectRatio="none"` stretches a 20×20 user-space
+  square into 20×40 pixels;
+- `svg-css-size.htm` — CSS `width: 200px; height: 100px` sizes the viewport while the
+  `0 0 10 10` viewBox keeps the square content at 100×100, centred horizontally;
+- `svg-no-viewbox.htm` — without a `viewBox`, user units stay 1:1, so a CSS-resized
+  200×200 viewport still shows the 100×100 content in its top-left corner;
+- `svg-gradient.htm` — a `<linearGradient>` plus a stroked `<circle>` exercise nanosvg's
+  gradient and stroke support.
+
+The pages use solid colours and no text, so the goldens do not depend on fonts. The
+viewBox/preserveAspectRatio geometry was cross-checked against headless Chrome.
