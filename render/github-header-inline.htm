@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- GitHub marketing header without media queries: bar padding-inline + min-height and
+     inline-flex auth buttons with padding-inline + min-height (label vertically centered). -->
+<style>
+html, body { margin: 0; }
+body { font-family: Ahem; font-size: 16px; line-height: 24px; }
+.bar { display: flex; align-items: center; min-height: 68px; padding-inline: 16px; background: #0d1117; color: #ffffff; }
+.logo { width: 32px; height: 32px; background: #ffffff; flex-shrink: 0; }
+.menu { display: flex; flex: auto; align-items: center; width: 100%; margin-left: 8px; }
+.nav { display: flex; align-items: center; }
+.nav span { display: flex; align-items: center; height: 28px; padding-inline: 8px; }
+.cta { display: flex; align-items: center; margin-left: auto; }
+.signin { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding-inline: 12px; margin-right: 8px; white-space: nowrap; }
+.signup { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding-inline: 12px; border: 1px solid transparent; background: #f6f8fa; color: #24292f; white-space: nowrap; }
+.icon { width: 32px; height: 32px; margin-left: 8px; background: #ffffff; flex-shrink: 0; }
+</style>
+<div class="bar">
+  <div class="logo"></div>
+  <div class="menu">
+    <div class="nav"><span>Nav</span><span>Nav</span><span>Nav</span></div>
+    <div class="cta">
+      <span class="signin">Sign in</span>
+      <span class="signup">Sign up</span>
+      <span class="icon"></span>
+    </div>
+  </div>
+</div>

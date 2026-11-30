@@ -375,3 +375,22 @@ container:
 
 The pages use solid colours and no text, so the goldens do not depend on fonts. The
 viewBox/preserveAspectRatio geometry was cross-checked against headless Chrome.
+
+## Logical properties and flex min-height
+
+- `render/logical-properties.htm` covers the logical property aliases for the horizontal-tb/LTR
+  writing mode: `padding-inline`/`padding-block`, `margin-inline`/`margin-block`,
+  `inset-inline`/`inset-block` (including the two-value form of `inset-inline`),
+  `border-inline`/`border-block`, and `inline-size`/`block-size`. The `.override` box also checks
+  that a later `padding-block: 0` cancels earlier `padding-top`/`padding-bottom`.
+- `render/flex-min-height-align.htm` covers an auto-height flex container whose `min-height`
+  determines the cross size: `align-items: center`/`flex-end`/`flex-start` offset fixed-size
+  children inside the min-height box, a stretched child fills it, a `height:60px` container is
+  unaffected, and `align-content: center` distributes two wrapped lines in a `min-height:100px`
+  container.
+- `render/github-header-inline.htm` reproduces the GitHub marketing header at 800 px (no media
+  queries): the bar uses `padding-inline: 16px` and `min-height: 68px`, and the auth buttons are
+  inline-flex boxes with `min-height: 32px`, `padding-inline: 12px` and a centred Ahem label.
+
+The first two pages use only solid colour boxes, so their goldens are font-independent; the button
+geometry of the header page was cross-checked against Chrome.

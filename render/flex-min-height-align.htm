@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- An auto-height flex container uses its min-height as the cross size: align-content
+     distributes the extra space, align-items centers/ends within it, and stretched items fill it. -->
+<style>
+body { margin: 0; }
+.row { display: flex; min-height: 60px; width: 200px; background: #cccccc; margin-bottom: 10px; }
+.center { align-items: center; }
+.end { align-items: flex-end; }
+.start { align-items: flex-start; }
+.fixed { height: 60px; }
+.item20 { width: 40px; height: 20px; background: #ff0000; }
+.grow-item { width: 40px; background: #00aa00; }
+.wrap { display: flex; flex-wrap: wrap; min-height: 100px; width: 100px; align-content: center; background: #dddddd; }
+.wrap div { width: 40px; height: 20px; background: #aa00aa; }
+</style>
+<div class="row center"><div class="item20"></div></div>
+<div class="row end"><div class="item20"></div></div>
+<div class="row start"><div class="item20"></div></div>
+<div class="row"><div class="grow-item"></div></div>
+<div class="row fixed center"><div class="item20"></div></div>
+<div class="wrap"><div></div><div></div><div></div></div>
