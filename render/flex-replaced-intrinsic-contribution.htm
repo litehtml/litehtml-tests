@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Regression test for the intrinsic contribution of replaced elements: a padded button or
+     submit input contributes its border box (paddings and border included) to the flex base
+     size, to the max-content width of a flex container and to the max-content width of an
+     inline-block. -->
+<style>
+body { margin: 0; font: 16px serif; }
+.row { display: flex; width: 200px; height: 30px; margin-bottom: 5px; background: #eeeeee; }
+.fit { display: flex; width: max-content; margin-bottom: 5px; border: 1px solid #000000; background: #cccccc; }
+.inline-fit { display: inline-block; width: max-content; margin-bottom: 5px; border: 1px solid #000000; background: #cccccc; }
+.padded { box-sizing: border-box; padding: 0 10px; border: 2px solid #000000; background: #dddddd; font: bold 16px serif; }
+</style>
+<div class="row"><button class="padded">OK</button></div>
+<div class="fit"><button class="padded">OK</button></div>
+<div class="inline-fit"><button class="padded">OK</button></div>
+<div class="row"><input type="submit" class="padded" value="OK"></div>
+<div class="fit"><input type="submit" class="padded" value="OK"></div>
+<div class="inline-fit"><input type="submit" class="padded" value="OK"></div>

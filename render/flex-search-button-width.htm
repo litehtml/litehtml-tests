@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Regression test for the Wikipedia (Vector 2022) search field: a flex row with a growing
+     input wrapper and an auto-width "Search" button with horizontal paddings. The flex base
+     size of the button is its border box, so the paddings and the border must not be dropped;
+     otherwise the label is clipped to "Sear". -->
+<style>
+body { margin: 0; font: 16px serif; }
+.search { display: flex; width: 400px; height: 32px; border: 1px solid #a2a9b1; background: #ffffff; }
+.field { flex-grow: 1; }
+.field input { display: block; box-sizing: border-box; width: 100%; height: 30px; margin: 0; border: 0; font: 16px serif; }
+.end { flex-shrink: 0; box-sizing: border-box; height: 30px; padding: 0 11px; border: 1px solid #a2a9b1; background: #f8f9fa; font: bold 16px serif; }
+</style>
+<div class="search">
+  <div class="field"><input type="text"></div>
+  <button class="end">Search</button>
+</div>
