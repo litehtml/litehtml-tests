@@ -113,6 +113,26 @@ were checked against Chrome: in every row the control's label glyphs and the sur
 the same pixel rows. The golden of `render/button-inline-content.htm` was refreshed because its
 text-only `#wide` button now sits on the line baseline of the adjacent content buttons.
 
+## Text indent of replaced control labels
+
+`render/form-control-text-indent.htm` covers `text-indent` on a control that paints its label itself —
+a text-only `<button>` or a button-like `<input type=submit|reset|button>` — instead of laying the
+label out as inline content:
+
+- the label's first line box starts at the indent, so a `<length>` indent is part of the control's
+  shrink-to-fit width and moves the centred label by the full indent (a negative indent shrinks the
+  box and moves the label left);
+- with a definite width the label is centred in the line box left after the indent, so it moves by
+  half of the indent;
+- a percentage indent contributes nothing to the intrinsic size and resolves against the final
+  content width;
+- a button with visible overflow paints a label shifted outside its box, while a button with clipped
+  overflow and a button-like input clip it at the padding box.
+
+The boxes use explicit paddings, borders and fonts so their geometry can be compared with Chrome.
+The golden comes from `render2png`, because the page contains text; the label offsets relative to
+each control box were cross-checked with headless Chrome at the same 800 px viewport.
+
 ## Overflow clipping of out-of-flow boxes
 
 `render/overflow-hidden-*` and the re-enabled `render/css21/abspos-overflow-*` tests cover the

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Regression test for text-indent on replaced control labels. A text-only <button> and a
+     button-like <input> paint a centred label instead of laying it out as inline content, so they
+     have to apply text-indent themselves: the first line box starts at the indent, which widens the
+     shrink-to-fit box and shifts the centred label. A percentage indent does not contribute to the
+     intrinsic size and resolves against the final content width. -->
+<style>
+body { margin: 20px; font: 16px serif; }
+p { margin: 0 0 12px; }
+.ctl { font: 16px serif; box-sizing: border-box; padding: 0 8px; border: 1px solid #767676;
+       border-radius: 0; background: #e9e9e9; color: #000; }
+</style>
+
+<!-- Shrink-to-fit: the indent is added to the intrinsic width and the label moves by the full indent. -->
+<p><button class="ctl" type="button" style="text-indent: 20px">Submit</button></p>
+<p><button class="ctl" type="button" style="text-indent: -10px">Submit</button></p>
+
+<!-- A button with clipped overflow keeps the shifted label inside the padding box. -->
+<p><button class="ctl" type="button" style="text-indent: -10px; overflow: hidden">Submit</button></p>
+
+<!-- A definite width centres the label in the line box left after the indent: half of the indent. -->
+<p><button class="ctl" type="button" style="width: 200px; text-indent: 20px">Submit</button></p>
+<p><button class="ctl" type="button" style="width: 200px; text-indent: -20px">Submit</button></p>
+
+<!-- A percentage indent is left out of the intrinsic size and resolves against the content width. -->
+<p><button class="ctl" type="button" style="width: 200px; text-indent: 10%">Submit</button></p>
+
+<!-- Button-like inputs place their label the same way and clip it at the padding box. -->
+<p><input class="ctl" type="submit" value="Submit" style="text-indent: 20px"></p>
+<p><input class="ctl" type="submit" value="Submit" style="text-indent: -10px"></p>
