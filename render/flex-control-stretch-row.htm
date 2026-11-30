@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Regression test for stretched flex items that are form controls (GitHub "Go to file"
+     search field): a control with an auto height must fill the flex line like in Chrome,
+     while a replaced image keeps its intrinsic size. -->
+<style>
+html, body { margin: 0; }
+.row { display: flex; align-items: stretch; width: 200px; height: 40px; background: #eeeeee; }
+input { width: 60px; border: 0; border-radius: 0; padding: 0; margin: 0;
+        background: #ff0000; font: 16px serif; }
+img { display: block; width: 16px; height: 16px; }
+</style>
+<div class="row"><input type="text"><img src="blue16.png"></div>
