@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html, body { margin: 0; }
+/* The auto margin absorbs the free space, so the items stay inside the 400px row:
+   red 0..49, green 300..349, blue 350..399. */
+.row { display: flex; width: 400px; height: 30px; background: #eeeeee; justify-content: space-between; }
+.box { width: 50px; height: 20px; }
+.a { background: #ff0000; }
+.b { background: #00ff00; margin-left: auto; }
+.c { background: #0000ff; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box a"></div><div class="box b"></div><div class="box c"></div></div>
+</body>
+</html>

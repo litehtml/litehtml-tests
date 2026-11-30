@@ -1,5 +1,7 @@
 #include <filesystem>
 #include <fstream>
+#include <cctype>
+#include <locale>
 #include <vector>
 #include <string>
 #include <algorithm>
@@ -140,6 +142,39 @@ bool test(std::string filename)
 	std::string png_path = test_dir + "/" + filename + ".png";
 	std::string failed_png_path = test_dir + "/" + filename + "-FAILED.png";
 
+	// Some tests depend on locale-sensitive parsing. The sibling .cfg can request a
+	// comma-decimal/space-thousands numeric locale ("numeric_locale: space-thousands").
+	std::locale previous_locale;
+	bool locale_changed = false;
+	{
+		auto trim = [](std::string str) {
+			auto not_space = [](unsigned char c) { return !std::isspace(c); };
+			str.erase(str.begin(), std::find_if(str.begin(), str.end(), not_space));
+			str.erase(std::find_if(str.rbegin(), str.rend(), not_space).base(), str.end());
+			return str;
+		};
+		std::ifstream cfg(html_path + ".cfg");
+		for(std::string line; std::getline(cfg, line);)
+		{
+			auto colon = line.find(':');
+			if(colon == std::string::npos)
+				continue;
+			if(trim(line.substr(0, colon)) == "numeric_locale" &&
+			   trim(line.substr(colon + 1)) == "space-thousands")
+			{
+				struct space_thousands_numpunct : std::numpunct<char>
+				{
+					char        do_decimal_point() const override { return ','; }
+					char        do_thousands_sep() const override { return ' '; }
+					std::string do_grouping() const override { return "\3"; }
+				};
+				previous_locale = std::locale();
+				std::locale::global(std::locale(std::locale::classic(), new space_thousands_numpunct));
+				locale_changed = true;
+			}
+		}
+	}
+
 	auto font_options = prepare_fonts_for_testing();
 
 	html2png::converter converter(800, 600, 96, "serif", font_options);
@@ -148,6 +183,11 @@ bool test(std::string filename)
 	if(font_options)
 	{
 		cairo_font_options_destroy(font_options);
+	}
+
+	if(locale_changed)
+	{
+		std::locale::global(previous_locale);
 	}
 
 	bool res = html2png::pngcmp(pixbuf, png_path) == html2png::png_diff_same;

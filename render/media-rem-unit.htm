@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html, body { margin: 0; }
+.box { position: absolute; top: 0; width: 40px; height: 40px; background: #ff0000; }
+#min { left: 0; }
+#max { left: 50px; }
+
+/* 63.25rem == 1012px at the initial 16px font size, so both queries are evaluated
+   against the 800px viewport: (min) is false and (max) is true. */
+@media (width >= 63.25rem) { #min { background: #00ff00; } }
+@media (width <= 63.24rem) { #max { background: #0000ff; } }
+</style>
+</head>
+<body>
+<div id="min" class="box"></div>
+<div id="max" class="box"></div>
+</body>
+</html>
