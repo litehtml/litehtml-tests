@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Percentage widths are ignored for intrinsic sizing (CSS Flexbox 9.9.1): a width:100% flex
+     item contributes the size of its content, so the shrink-to-fit container keeps it. -->
+<style>
+body { margin: 0; }
+.row { display: flex; width: 200px; background: #cccccc; margin-bottom: 10px; }
+.fit { display: flex; }
+.outer { display: flex; width: 100%; }
+.inner { display: flex; width: 100%; }
+.box { width: 40px; height: 20px; background: #ff0000; }
+</style>
+<div class="row"><div class="fit"><div class="box"></div></div></div>
+<div class="row"><div class="fit"><div class="outer"><div class="box"></div></div></div></div>
+<div class="row"><div class="fit"><div class="outer"><div class="inner"><div class="box"></div></div></div></div></div>

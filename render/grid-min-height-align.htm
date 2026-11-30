@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- An auto-height grid container uses its min-height as the row sizing space: align-content
+     distributes the extra space and align-items centers/ends the items inside it. -->
+<style>
+body { margin: 0; }
+.grid { display: grid; grid-template-columns: 60px; min-height: 60px; width: 200px; background: #cccccc; margin-bottom: 10px; }
+.center { align-items: center; }
+.end { align-items: end; }
+.start { align-items: start; }
+.item20 { width: 40px; height: 20px; background: #ff0000; }
+.auto-item { width: 40px; background: #00aa00; }
+</style>
+<div class="grid center"><div class="item20"></div></div>
+<div class="grid end"><div class="item20"></div></div>
+<div class="grid start"><div class="item20"></div></div>
+<div class="grid"><div class="auto-item"></div></div>

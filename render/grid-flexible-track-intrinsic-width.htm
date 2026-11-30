@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Flexible tracks in an intrinsically sized grid use "find the size of an fr": the item's
+     max-content contribution minus the non-flexible tracks and spanned gaps, divided by
+     max(1, flex factor sum) and multiplied by the flex factor. The grid background shows the
+     resulting grid width below each 80px/90px item. -->
+<style>
+body { margin: 0; }
+.row { display: flex; align-items: start; width: 200px; margin-bottom: 10px; }
+.grid { display: grid; height: 20px; background: #cccccc; }
+.half { grid-template-columns: minmax(0, .5fr); }
+.one { grid-template-columns: minmax(0, 1fr); }
+.two { grid-template-columns: minmax(0, 2fr); }
+.gapped { grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; }
+.item { height: 10px; background: #ff0000; }
+.w80 { width: 80px; }
+.w90 { width: 90px; grid-column: span 2; }
+</style>
+<div class="row"><div class="grid half"><div class="item w80"></div></div></div>
+<div class="row"><div class="grid one"><div class="item w80"></div></div></div>
+<div class="row"><div class="grid two"><div class="item w80"></div></div></div>
+<div class="row"><div class="grid gapped"><div class="item w90"></div></div></div>

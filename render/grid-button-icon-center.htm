@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Regression test for the GitHub marketing header search trigger: a grid control with a
+     minmax(0, 1fr) track, min-height and align-items: center must stretch the row over min-height
+     and size the flexible track from the nested icon, so the icon ends up centered. -->
+<style>
+body { margin: 0; }
+.header { display: flex; align-items: center; width: 200px; height: 68px; background: #333333; padding: 0 16px; }
+.slot { width: auto; }
+.button { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; align-items: center;
+          width: 100%; min-width: 0; min-height: 36px; padding: 1px 12px; border: 1px solid #555555;
+          box-sizing: border-box; }
+.text { display: flex; width: 100%; position: relative; }
+.text-inner { display: block; width: 100%; }
+.content { display: flex; align-items: center; width: auto; }
+.icon { display: block; width: 16px; height: 16px; background: #eeeeee; }
+</style>
+<div class="header">
+  <div class="slot"><div class="button"><span class="text"><span class="text-inner"><span class="content"><span class="icon"></span></span></span></span></div></div>
+</div>
