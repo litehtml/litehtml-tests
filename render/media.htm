@@ -72,6 +72,34 @@
 	#j {color: blue}
 }
 
+/* Interaction media features: a desktop container reports hover/fine, see container_cairo::get_media_features */
+@media (hover)
+{
+	#k {color: blue}
+}
+@media (hover: none), (pointer: coarse), (any-pointer: coarse)
+{
+	#k {color: red}
+}
+
+@media (hover: hover) and (any-hover: hover)
+{
+	#l {color: blue}
+}
+@media (hover: none), (any-hover: none)
+{
+	#l {color: red}
+}
+
+@media (pointer: fine) and (any-pointer: fine)
+{
+	#m {color: blue}
+}
+@media (pointer: coarse), (any-pointer: coarse), (pointer: none), (any-pointer: none)
+{
+	#m {color: red}
+}
+
 </style>
 
 <p id=a>a. blue
@@ -84,3 +112,6 @@
 <p id=h>h. blue
 <p id=i>i. blue
 <p id=j>j. blue
+<p id=k>k. blue
+<p id=l>l. blue
+<p id=m>m. blue

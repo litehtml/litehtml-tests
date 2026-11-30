@@ -1,0 +1,22 @@
+<!doctype html>
+<style>
+body { margin: 0; font: 14px/24px sans-serif; }
+.box { width: 200px; height: 24px; background-color: #ff0000; color: #000; }
+@media (pointer: fine) {
+	.fine { background-color: #9be9a8; }
+	.coarse { background-color: #ffcccc; }
+}
+@media (pointer: coarse) {
+	.fine { background-color: #ffcccc; }
+	.coarse { background-color: #9be9a8; }
+}
+@media (any-pointer: fine) {
+	.any { background-color: #9be9a8; }
+}
+@media (any-pointer: coarse) {
+	.any { background-color: #ffcccc; }
+}
+</style>
+<div class="box fine">pointer: fine</div>
+<div class="box coarse">pointer: coarse</div>
+<div class="box any">any-pointer: fine</div>
