@@ -1,5 +1,5 @@
 {
-  "tests": 7291,
+  "tests": 7297,
   "name": "AllTests",
   "testsuites": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "name": "render_test",
-      "tests": 7290,
+      "tests": 7296,
       "testsuite": [
         {
           "name": "_\/0",
@@ -42385,1374 +42385,1410 @@
         },
         {
           "name": "_\/7061",
-          "value_param": "\"github-header-inline.htm\"",
+          "value_param": "\"form-control-baseline-padding.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7062",
-          "value_param": "\"gradient.htm\"",
+          "value_param": "\"form-control-baseline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7063",
-          "value_param": "\"grid-button-icon-center.htm\"",
+          "value_param": "\"github-header-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7064",
-          "value_param": "\"grid-flexible-track-intrinsic-width.htm\"",
+          "value_param": "\"gradient.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7065",
-          "value_param": "\"grid-min-height-align.htm\"",
+          "value_param": "\"grid-button-icon-center.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7066",
-          "value_param": "\"grid\/grid-alignment.htm\"",
+          "value_param": "\"grid-flexible-track-intrinsic-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7067",
-          "value_param": "\"grid\/grid-anonymous-text.htm\"",
+          "value_param": "\"grid-min-height-align.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7068",
-          "value_param": "\"grid\/grid-auto-fill-minmax.htm\"",
+          "value_param": "\"grid\/grid-alignment.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7069",
-          "value_param": "\"grid\/grid-auto-fill.htm\"",
+          "value_param": "\"grid\/grid-anonymous-text.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7070",
-          "value_param": "\"grid\/grid-auto-fit.htm\"",
+          "value_param": "\"grid\/grid-auto-fill-minmax.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7071",
-          "value_param": "\"grid\/grid-auto-flow-dense.htm\"",
+          "value_param": "\"grid\/grid-auto-fill.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7072",
-          "value_param": "\"grid\/grid-auto-pattern.htm\"",
+          "value_param": "\"grid\/grid-auto-fit.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7073",
-          "value_param": "\"grid\/grid-auto-repeat-gap.htm\"",
+          "value_param": "\"grid\/grid-auto-flow-dense.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7074",
-          "value_param": "\"grid\/grid-auto-repeat-named-lines.htm\"",
+          "value_param": "\"grid\/grid-auto-pattern.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7075",
-          "value_param": "\"grid\/grid-auto-track-stretch.htm\"",
+          "value_param": "\"grid\/grid-auto-repeat-gap.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7076",
-          "value_param": "\"grid\/grid-border-box-margins.htm\"",
+          "value_param": "\"grid\/grid-auto-repeat-named-lines.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7077",
-          "value_param": "\"grid\/grid-box-position.htm\"",
+          "value_param": "\"grid\/grid-auto-track-stretch.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7078",
-          "value_param": "\"grid\/grid-cascade-supports.htm\"",
+          "value_param": "\"grid\/grid-border-box-margins.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7079",
-          "value_param": "\"grid\/grid-content-alignment.htm\"",
+          "value_param": "\"grid\/grid-box-position.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7080",
-          "value_param": "\"grid\/grid-fit-content.htm\"",
+          "value_param": "\"grid\/grid-cascade-supports.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7081",
-          "value_param": "\"grid\/grid-fractional-tracks.htm\"",
+          "value_param": "\"grid\/grid-content-alignment.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7082",
-          "value_param": "\"grid\/grid-gaps.htm\"",
+          "value_param": "\"grid\/grid-fit-content.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7083",
-          "value_param": "\"grid\/grid-implicit-tracks.htm\"",
+          "value_param": "\"grid\/grid-fractional-tracks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7084",
-          "value_param": "\"grid\/grid-in-flex.htm\"",
+          "value_param": "\"grid\/grid-gaps.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7085",
-          "value_param": "\"grid\/grid-inherit-overlap.htm\"",
+          "value_param": "\"grid\/grid-implicit-tracks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7086",
-          "value_param": "\"grid\/grid-intrinsic-tracks.htm\"",
+          "value_param": "\"grid\/grid-in-flex.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7087",
-          "value_param": "\"grid\/grid-item-alignment.htm\"",
+          "value_param": "\"grid\/grid-inherit-overlap.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7088",
-          "value_param": "\"grid\/grid-line-placement.htm\"",
+          "value_param": "\"grid\/grid-intrinsic-tracks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7089",
-          "value_param": "\"grid\/grid-named-areas.htm\"",
+          "value_param": "\"grid\/grid-item-alignment.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7090",
-          "value_param": "\"grid\/grid-named-lines.htm\"",
+          "value_param": "\"grid\/grid-line-placement.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7091",
-          "value_param": "\"grid\/grid-nested-inline.htm\"",
+          "value_param": "\"grid\/grid-named-areas.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7092",
-          "value_param": "\"grid\/grid-overflow-alignment.htm\"",
+          "value_param": "\"grid\/grid-named-lines.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7093",
-          "value_param": "\"grid\/grid-placement-flow.htm\"",
+          "value_param": "\"grid\/grid-nested-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7094",
-          "value_param": "\"grid\/grid-responsive.htm\"",
+          "value_param": "\"grid\/grid-overflow-alignment.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7095",
-          "value_param": "\"grid\/grid-row-tracks.htm\"",
+          "value_param": "\"grid\/grid-placement-flow.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7096",
-          "value_param": "\"grid\/grid-shorthands.htm\"",
+          "value_param": "\"grid\/grid-responsive.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7097",
-          "value_param": "\"grid\/grid-sizing-bounds.htm\"",
+          "value_param": "\"grid\/grid-row-tracks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7098",
-          "value_param": "\"grid\/grid-subgrid-auto-span.htm\"",
+          "value_param": "\"grid\/grid-shorthands.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7099",
-          "value_param": "\"grid\/grid-subgrid-basic.htm\"",
+          "value_param": "\"grid\/grid-sizing-bounds.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7100",
-          "value_param": "\"grid\/grid-subgrid-intrinsic.htm\"",
+          "value_param": "\"grid\/grid-subgrid-auto-span.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7101",
-          "value_param": "\"grid\/grid-subgrid-rows-names.htm\"",
+          "value_param": "\"grid\/grid-subgrid-basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7102",
-          "value_param": "\"grid\/grid-track-limit.htm\"",
+          "value_param": "\"grid\/grid-subgrid-intrinsic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7103",
-          "value_param": "\"grid\/grid-track-sizes.htm\"",
+          "value_param": "\"grid\/grid-subgrid-rows-names.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7104",
-          "value_param": "\"grid\/grid-variable-shorthands.htm\"",
+          "value_param": "\"grid\/grid-track-limit.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7105",
-          "value_param": "\"grid\/table-caption-grid-item-stretch.htm\"",
+          "value_param": "\"grid\/grid-track-sizes.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7106",
-          "value_param": "\"has-selector.htm\"",
+          "value_param": "\"grid\/grid-variable-shorthands.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7107",
-          "value_param": "\"hover-ancestor.htm\"",
+          "value_param": "\"grid\/table-caption-grid-item-stretch.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7108",
-          "value_param": "\"hover-color.htm\"",
+          "value_param": "\"has-selector.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7109",
-          "value_param": "\"hover-font-size.htm\"",
+          "value_param": "\"hover-ancestor.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7110",
-          "value_param": "\"hover-inline-overflow.htm\"",
+          "value_param": "\"hover-color.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7111",
-          "value_param": "\"hover-no-definite-parent.htm\"",
+          "value_param": "\"hover-font-size.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7112",
-          "value_param": "\"hover-padding.htm\"",
+          "value_param": "\"hover-inline-overflow.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7113",
-          "value_param": "\"hover-positioned.htm\"",
+          "value_param": "\"hover-no-definite-parent.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7114",
-          "value_param": "\"hover-size-siblings.htm\"",
+          "value_param": "\"hover-padding.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7115",
-          "value_param": "\"hover-text-decoration.htm\"",
+          "value_param": "\"hover-positioned.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7116",
-          "value_param": "\"hover-var-border-leave.htm\"",
+          "value_param": "\"hover-size-siblings.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7117",
-          "value_param": "\"hover-var-border.htm\"",
+          "value_param": "\"hover-text-decoration.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7118",
-          "value_param": "\"inline-block-child-margin.htm\"",
+          "value_param": "\"hover-var-border-leave.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7119",
-          "value_param": "\"inline-break-heights-limited-quirks.htm\"",
+          "value_param": "\"hover-var-border.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7120",
-          "value_param": "\"inline-break-heights-quirks.htm\"",
+          "value_param": "\"inline-block-child-margin.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7121",
-          "value_param": "\"inline-break-heights-standards.htm\"",
+          "value_param": "\"inline-break-heights-limited-quirks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7122",
-          "value_param": "\"intrinsic-sizing-border-box.htm\"",
+          "value_param": "\"inline-break-heights-quirks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7123",
-          "value_param": "\"intrinsic-sizing-boxes.htm\"",
+          "value_param": "\"inline-break-heights-standards.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7124",
-          "value_param": "\"intrinsic-sizing-container-heights.htm\"",
+          "value_param": "\"intrinsic-sizing-border-box.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7125",
-          "value_param": "\"intrinsic-sizing-fit-function.htm\"",
+          "value_param": "\"intrinsic-sizing-boxes.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7126",
-          "value_param": "\"intrinsic-sizing-flex-grid.htm\"",
+          "value_param": "\"intrinsic-sizing-container-heights.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7127",
-          "value_param": "\"intrinsic-sizing-flex-heights.htm\"",
+          "value_param": "\"intrinsic-sizing-fit-function.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7128",
-          "value_param": "\"intrinsic-sizing-height.htm\"",
+          "value_param": "\"intrinsic-sizing-flex-grid.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7129",
-          "value_param": "\"intrinsic-sizing-images-mixed.htm\"",
+          "value_param": "\"intrinsic-sizing-flex-heights.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7130",
-          "value_param": "\"intrinsic-sizing-images.htm\"",
+          "value_param": "\"intrinsic-sizing-height.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7131",
-          "value_param": "\"intrinsic-sizing-layout.htm\"",
+          "value_param": "\"intrinsic-sizing-images-mixed.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7132",
-          "value_param": "\"intrinsic-sizing-measured-context.htm\"",
+          "value_param": "\"intrinsic-sizing-images.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7133",
-          "value_param": "\"intrinsic-sizing-nested-function.htm\"",
+          "value_param": "\"intrinsic-sizing-layout.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7134",
-          "value_param": "\"intrinsic-sizing-nested-images.htm\"",
+          "value_param": "\"intrinsic-sizing-measured-context.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7135",
-          "value_param": "\"intrinsic-sizing-nested-layout.htm\"",
+          "value_param": "\"intrinsic-sizing-nested-function.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7136",
-          "value_param": "\"intrinsic-sizing-percentage-heights.htm\"",
+          "value_param": "\"intrinsic-sizing-nested-images.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7137",
-          "value_param": "\"intrinsic-sizing-percentage-quirks.htm\"",
+          "value_param": "\"intrinsic-sizing-nested-layout.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7138",
-          "value_param": "\"intrinsic-sizing-positioned-edges.htm\"",
+          "value_param": "\"intrinsic-sizing-percentage-heights.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7139",
-          "value_param": "\"intrinsic-sizing-positioned.htm\"",
+          "value_param": "\"intrinsic-sizing-percentage-quirks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7140",
-          "value_param": "\"intrinsic-sizing-table-spans.htm\"",
+          "value_param": "\"intrinsic-sizing-positioned-edges.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7141",
-          "value_param": "\"intrinsic-sizing-tables.htm\"",
+          "value_param": "\"intrinsic-sizing-positioned.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7142",
-          "value_param": "\"intrinsic-sizing-width.htm\"",
+          "value_param": "\"intrinsic-sizing-table-spans.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7143",
-          "value_param": "\"issue-419-1.html\"",
+          "value_param": "\"intrinsic-sizing-tables.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7144",
-          "value_param": "\"issue-419-2.html\"",
+          "value_param": "\"intrinsic-sizing-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7145",
-          "value_param": "\"issue-419-4.html\"",
+          "value_param": "\"issue-419-1.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7146",
-          "value_param": "\"issue-440.html\"",
+          "value_param": "\"issue-419-2.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7147",
-          "value_param": "\"issue-459.html\"",
+          "value_param": "\"issue-419-4.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7148",
-          "value_param": "\"linear-gradient-1.htm\"",
+          "value_param": "\"issue-440.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7149",
-          "value_param": "\"linear-gradient-2.htm\"",
+          "value_param": "\"issue-459.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7150",
-          "value_param": "\"linear-gradient-3.htm\"",
+          "value_param": "\"linear-gradient-1.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7151",
-          "value_param": "\"logical-properties.htm\"",
+          "value_param": "\"linear-gradient-2.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7152",
-          "value_param": "\"media-rem-unit.htm\"",
+          "value_param": "\"linear-gradient-3.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7153",
-          "value_param": "\"media.htm\"",
+          "value_param": "\"list-marker-outside-hanging-indent.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7154",
-          "value_param": "\"nth-child.htm\"",
+          "value_param": "\"list-marker-outside-padding.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7155",
-          "value_param": "\"opacity\/opacity-001.htm\"",
+          "value_param": "\"logical-properties.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7156",
-          "value_param": "\"opacity\/opacity-002.htm\"",
+          "value_param": "\"media-hover.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7157",
-          "value_param": "\"opacity\/opacity-003.htm\"",
+          "value_param": "\"media-pointer.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7158",
-          "value_param": "\"opacity\/opacity-004.htm\"",
+          "value_param": "\"media-rem-unit.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7159",
-          "value_param": "\"opacity\/opacity-005.htm\"",
+          "value_param": "\"media.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7160",
-          "value_param": "\"outline-basic.htm\"",
+          "value_param": "\"nth-child.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7161",
-          "value_param": "\"outline-border-radius.htm\"",
+          "value_param": "\"opacity\/opacity-001.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7162",
-          "value_param": "\"outline-does-not-affect-layout.htm\"",
+          "value_param": "\"opacity\/opacity-002.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7163",
-          "value_param": "\"outline-inline.htm\"",
+          "value_param": "\"opacity\/opacity-003.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7164",
-          "value_param": "\"outline-none.htm\"",
+          "value_param": "\"opacity\/opacity-004.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7165",
-          "value_param": "\"outline-offset.htm\"",
+          "value_param": "\"opacity\/opacity-005.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7166",
-          "value_param": "\"outline-shorthand.htm\"",
+          "value_param": "\"outline-basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7167",
-          "value_param": "\"outline-styles.htm\"",
+          "value_param": "\"outline-border-radius.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7168",
-          "value_param": "\"outline-width-color.htm\"",
+          "value_param": "\"outline-does-not-affect-layout.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7169",
-          "value_param": "\"overflow-hidden-absolute-child.htm\"",
+          "value_param": "\"outline-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7170",
-          "value_param": "\"overflow-hidden-absolute-deep.htm\"",
+          "value_param": "\"outline-none.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7171",
-          "value_param": "\"overflow-hidden-absolute-positioned-ancestor.htm\"",
+          "value_param": "\"outline-offset.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7172",
-          "value_param": "\"overflow-hidden-fixed-child.htm\"",
+          "value_param": "\"outline-shorthand.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7173",
-          "value_param": "\"overflow-hidden-relative-child.htm\"",
+          "value_param": "\"outline-styles.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7174",
-          "value_param": "\"padding.htm\"",
+          "value_param": "\"outline-width-color.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7175",
-          "value_param": "\"percentage-min-max-height-quirks.htm\"",
+          "value_param": "\"overflow-hidden-absolute-child.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7176",
-          "value_param": "\"percentage-min-max-height-standards.htm\"",
+          "value_param": "\"overflow-hidden-absolute-deep.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7177",
-          "value_param": "\"placeholder-focus.htm\"",
+          "value_param": "\"overflow-hidden-absolute-positioned-ancestor.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7178",
-          "value_param": "\"placeholder-input.htm\"",
+          "value_param": "\"overflow-hidden-fixed-child.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7179",
-          "value_param": "\"placeholder-styles.htm\"",
+          "value_param": "\"overflow-hidden-relative-child.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7180",
-          "value_param": "\"placeholder-textarea.htm\"",
+          "value_param": "\"padding.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7181",
-          "value_param": "\"positioned-percentage-padding-quirks.htm\"",
+          "value_param": "\"percentage-min-max-height-quirks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7182",
-          "value_param": "\"positioned-percentage-padding-sizing.htm\"",
+          "value_param": "\"percentage-min-max-height-standards.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7183",
-          "value_param": "\"positioned-percentage-padding-standards.htm\"",
+          "value_param": "\"placeholder-focus.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7184",
-          "value_param": "\"pr-503.htm\"",
+          "value_param": "\"placeholder-input.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7185",
-          "value_param": "\"pr495.htm\"",
+          "value_param": "\"placeholder-styles.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7186",
-          "value_param": "\"pr498.htm\"",
+          "value_param": "\"placeholder-textarea.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7187",
-          "value_param": "\"prune-subtrees-pr485.htm\"",
+          "value_param": "\"positioned-percentage-padding-quirks.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7188",
-          "value_param": "\"pseudo-enabled.htm\"",
+          "value_param": "\"positioned-percentage-padding-sizing.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7189",
-          "value_param": "\"quotes-basic.htm\"",
+          "value_param": "\"positioned-percentage-padding-standards.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7190",
-          "value_param": "\"quotes-inheritance.htm\"",
+          "value_param": "\"pr-503.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7191",
-          "value_param": "\"quotes-keywords.htm\"",
+          "value_param": "\"pr495.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7192",
-          "value_param": "\"quotes-nesting.htm\"",
+          "value_param": "\"pr498.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7193",
-          "value_param": "\"radial-gradient-1.htm\"",
+          "value_param": "\"prune-subtrees-pr485.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7194",
-          "value_param": "\"render-1-inline.htm\"",
+          "value_param": "\"pseudo-enabled.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7195",
-          "value_param": "\"repeating-gradient.htm\"",
+          "value_param": "\"quotes-basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7196",
-          "value_param": "\"select-listbox-optgroup.htm\"",
+          "value_param": "\"quotes-inheritance.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7197",
-          "value_param": "\"select-listbox.htm\"",
+          "value_param": "\"quotes-keywords.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7198",
-          "value_param": "\"selectors.htm\"",
+          "value_param": "\"quotes-nesting.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7199",
-          "value_param": "\"stacking-context\/stacking-context-001.htm\"",
+          "value_param": "\"radial-gradient-1.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7200",
-          "value_param": "\"stacking-context\/stacking-context-002.htm\"",
+          "value_param": "\"render-1-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7201",
-          "value_param": "\"stacking-context\/stacking-context-003.htm\"",
+          "value_param": "\"repeating-gradient.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7202",
-          "value_param": "\"stacking-context\/stacking-context-004.htm\"",
+          "value_param": "\"select-listbox-optgroup.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7203",
-          "value_param": "\"stacking-context\/stacking-context-005.htm\"",
+          "value_param": "\"select-listbox.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7204",
-          "value_param": "\"stacking-context\/stacking-context-006.htm\"",
+          "value_param": "\"selectors.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7205",
-          "value_param": "\"svg-viewbox-css-size.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-001.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7206",
-          "value_param": "\"svg\/svg-basic.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-002.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7207",
-          "value_param": "\"svg\/svg-css-size.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-003.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7208",
-          "value_param": "\"svg\/svg-current-color-hover.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-004.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7209",
-          "value_param": "\"svg\/svg-current-color.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-005.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7210",
-          "value_param": "\"svg\/svg-gradient.htm\"",
+          "value_param": "\"stacking-context\/stacking-context-006.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7211",
-          "value_param": "\"svg\/svg-hidpi.htm\"",
+          "value_param": "\"svg-viewbox-css-size.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7212",
-          "value_param": "\"svg\/svg-intrinsic.htm\"",
+          "value_param": "\"svg\/svg-basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7213",
-          "value_param": "\"svg\/svg-no-viewbox.htm\"",
+          "value_param": "\"svg\/svg-css-size.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7214",
-          "value_param": "\"svg\/svg-viewbox-align.htm\"",
+          "value_param": "\"svg\/svg-current-color-hover.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7215",
-          "value_param": "\"svg\/svg-viewbox-meet.htm\"",
+          "value_param": "\"svg\/svg-current-color.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7216",
-          "value_param": "\"svg\/svg-viewbox-none.htm\"",
+          "value_param": "\"svg\/svg-gradient.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7217",
-          "value_param": "\"svg\/svg-viewbox-slice.htm\"",
+          "value_param": "\"svg\/svg-hidpi.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7218",
-          "value_param": "\"table-1-width.htm\"",
+          "value_param": "\"svg\/svg-intrinsic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7219",
-          "value_param": "\"table-2-width.htm\"",
+          "value_param": "\"svg\/svg-no-viewbox.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7220",
-          "value_param": "\"table-3-width.htm\"",
+          "value_param": "\"svg\/svg-viewbox-align.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7221",
-          "value_param": "\"table-4-td-width.htm\"",
+          "value_param": "\"svg\/svg-viewbox-meet.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7222",
-          "value_param": "\"table-auto-shrink-constraints.htm\"",
+          "value_param": "\"svg\/svg-viewbox-none.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7223",
-          "value_param": "\"table-auto-shrink-content.htm\"",
+          "value_param": "\"svg\/svg-viewbox-slice.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7224",
-          "value_param": "\"table-auto-shrink-widths.htm\"",
+          "value_param": "\"table-1-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7225",
-          "value_param": "\"table-baseline-nested-no-overlap.htm\"",
+          "value_param": "\"table-2-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7226",
-          "value_param": "\"table-border-0.htm\"",
+          "value_param": "\"table-3-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7227",
-          "value_param": "\"table-cell-child-margin.htm\"",
+          "value_param": "\"table-4-td-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7228",
-          "value_param": "\"table-cell-valign-block.htm\"",
+          "value_param": "\"table-auto-shrink-constraints.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7229",
-          "value_param": "\"table-col-width.htm\"",
+          "value_param": "\"table-auto-shrink-content.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7230",
-          "value_param": "\"table-flex-github.htm\"",
+          "value_param": "\"table-auto-shrink-widths.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7231",
-          "value_param": "\"table-flex-max-width.htm\"",
+          "value_param": "\"table-baseline-nested-no-overlap.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7232",
-          "value_param": "\"table-layout-fixed-auto-width.htm\"",
+          "value_param": "\"table-border-0.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7233",
-          "value_param": "\"table-layout-fixed-col-vs-cell.htm\"",
+          "value_param": "\"table-cell-child-margin.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7234",
-          "value_param": "\"table-layout-fixed-colgroup.htm\"",
+          "value_param": "\"table-cell-valign-block.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7235",
-          "value_param": "\"table-layout-fixed-colspan.htm\"",
+          "value_param": "\"table-col-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7236",
-          "value_param": "\"table-layout-fixed-first-row.htm\"",
+          "value_param": "\"table-flex-github.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7237",
-          "value_param": "\"table-layout-fixed-overflow-table.htm\"",
+          "value_param": "\"table-flex-max-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7238",
-          "value_param": "\"table-layout-fixed-percent.htm\"",
+          "value_param": "\"table-layout-fixed-auto-width.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7239",
-          "value_param": "\"table-percent-img-min-content.htm\"",
+          "value_param": "\"table-layout-fixed-col-vs-cell.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7240",
-          "value_param": "\"table_pr496.htm\"",
+          "value_param": "\"table-layout-fixed-colgroup.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7241",
-          "value_param": "\"test-nowrap-table.htm\"",
+          "value_param": "\"table-layout-fixed-colspan.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7242",
-          "value_param": "\"test1.htm\"",
+          "value_param": "\"table-layout-fixed-first-row.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7243",
-          "value_param": "\"test10.htm\"",
+          "value_param": "\"table-layout-fixed-overflow-table.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7244",
-          "value_param": "\"test11.htm\"",
+          "value_param": "\"table-layout-fixed-percent.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7245",
-          "value_param": "\"test12.htm\"",
+          "value_param": "\"table-percent-img-min-content.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7246",
-          "value_param": "\"test13.htm\"",
+          "value_param": "\"table_pr496.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7247",
-          "value_param": "\"test14.htm\"",
+          "value_param": "\"test-nowrap-table.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7248",
-          "value_param": "\"test15.htm\"",
+          "value_param": "\"test1.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7249",
-          "value_param": "\"test16.htm\"",
+          "value_param": "\"test10.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7250",
-          "value_param": "\"test17.htm\"",
+          "value_param": "\"test11.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7251",
-          "value_param": "\"test18.htm\"",
+          "value_param": "\"test12.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7252",
-          "value_param": "\"test19.htm\"",
+          "value_param": "\"test13.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7253",
-          "value_param": "\"test2.htm\"",
+          "value_param": "\"test14.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7254",
-          "value_param": "\"test20.htm\"",
+          "value_param": "\"test15.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7255",
-          "value_param": "\"test21.htm\"",
+          "value_param": "\"test16.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7256",
-          "value_param": "\"test22.htm\"",
+          "value_param": "\"test17.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7257",
-          "value_param": "\"test23.htm\"",
+          "value_param": "\"test18.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7258",
-          "value_param": "\"test24.htm\"",
+          "value_param": "\"test19.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7259",
-          "value_param": "\"test25.htm\"",
+          "value_param": "\"test2.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7260",
-          "value_param": "\"test26.htm\"",
+          "value_param": "\"test20.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7261",
-          "value_param": "\"test27.htm\"",
+          "value_param": "\"test21.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7262",
-          "value_param": "\"test28.htm\"",
+          "value_param": "\"test22.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7263",
-          "value_param": "\"test29.htm\"",
+          "value_param": "\"test23.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7264",
-          "value_param": "\"test3.htm\"",
+          "value_param": "\"test24.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7265",
-          "value_param": "\"test30.htm\"",
+          "value_param": "\"test25.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7266",
-          "value_param": "\"test31.htm\"",
+          "value_param": "\"test26.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7267",
-          "value_param": "\"test32.htm\"",
+          "value_param": "\"test27.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7268",
-          "value_param": "\"test33.htm\"",
+          "value_param": "\"test28.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7269",
-          "value_param": "\"test34.htm\"",
+          "value_param": "\"test29.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7270",
-          "value_param": "\"test35.htm\"",
+          "value_param": "\"test3.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7271",
-          "value_param": "\"test36.htm\"",
+          "value_param": "\"test30.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7272",
-          "value_param": "\"test37.htm\"",
+          "value_param": "\"test31.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7273",
-          "value_param": "\"test38.htm\"",
+          "value_param": "\"test32.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7274",
-          "value_param": "\"test39.htm\"",
+          "value_param": "\"test33.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7275",
-          "value_param": "\"test4.htm\"",
+          "value_param": "\"test34.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7276",
-          "value_param": "\"test40.htm\"",
+          "value_param": "\"test35.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7277",
-          "value_param": "\"test41.htm\"",
+          "value_param": "\"test36.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7278",
-          "value_param": "\"test42.htm\"",
+          "value_param": "\"test37.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7279",
-          "value_param": "\"test43.htm\"",
+          "value_param": "\"test38.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7280",
-          "value_param": "\"test5.htm\"",
+          "value_param": "\"test39.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7281",
-          "value_param": "\"test6.htm\"",
+          "value_param": "\"test4.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7282",
-          "value_param": "\"test7.htm\"",
+          "value_param": "\"test40.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7283",
-          "value_param": "\"test8.htm\"",
+          "value_param": "\"test41.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7284",
-          "value_param": "\"test9.htm\"",
+          "value_param": "\"test42.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7285",
-          "value_param": "\"text-before-after.htm\"",
+          "value_param": "\"test43.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7286",
-          "value_param": "\"text-decoration.htm\"",
+          "value_param": "\"test5.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7287",
-          "value_param": "\"text-justify.htm\"",
+          "value_param": "\"test6.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7288",
-          "value_param": "\"top_bottom_va1.html\"",
+          "value_param": "\"test7.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/7289",
+          "value_param": "\"test8.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7290",
+          "value_param": "\"test9.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7291",
+          "value_param": "\"text-before-after.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7292",
+          "value_param": "\"text-decoration.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7293",
+          "value_param": "\"text-justify.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7294",
+          "value_param": "\"top_bottom_va1.html\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7295",
           "value_param": "\"top_bottom_va2.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99

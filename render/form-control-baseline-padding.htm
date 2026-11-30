@@ -1,0 +1,23 @@
+<!doctype html>
+<style>
+body {
+	margin: 20px;
+	font: 16px serif;
+}
+
+p {
+	margin: 0 0 18px;
+}
+</style>
+
+<!-- The centred label sits in the content box, so borders and paddings move the text baseline used
+	for alignment by the same amount and the label stays on the line baseline. -->
+<p>Text <button style="padding: 10px">Submit</button> text</p>
+
+<p>Text <button style="padding: 4px 14px; border-width: 6px">Submit</button> text</p>
+
+<p>Text <input type="submit" style="padding: 10px"> text</p>
+
+<p>Text <input type="text" value="Input" size="6" style="padding: 10px"> text</p>
+
+<p>Text <input type="button" value="Button" style="padding: 4px 12px; border: 6px solid #808080"> text</p>

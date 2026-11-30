@@ -95,6 +95,24 @@ against Chrome and refreshed with the test renderer. These retain the test
 renderer's font rasterization and whole-pixel font metrics; they do not
 rebaseline unrelated Chrome/litehtml differences.
 
+## Baseline of inline-level form controls
+
+`render/form-control-baseline.htm` and `render/form-control-baseline-padding.htm` cover the baseline
+of a replaced form control in an inline formatting context (CSS 2.1 §10.8):
+
+- a control that paints a vertically centred text label is aligned by the text baseline of that label,
+  so `<button>` and `<input type=submit>` share a line and `<button>`, `input[type=submit|reset|button]`,
+  text-like inputs and combobox selects use the same baseline;
+- the label sits in the content box, so borders and paddings move the alignment baseline by the same
+  amount and a padded control stays on the line baseline;
+- controls without such a label — checkbox, radio, textarea, image input and listbox select — keep the
+  replaced-element baseline at their bottom margin edge.
+
+The second page uses the same label next to plain text with large paddings and borders. Both goldens
+were checked against Chrome: in every row the control's label glyphs and the surrounding text occupy
+the same pixel rows. The golden of `render/button-inline-content.htm` was refreshed because its
+text-only `#wide` button now sits on the line baseline of the adjacent content buttons.
+
 ## Overflow clipping of out-of-flow boxes
 
 `render/overflow-hidden-*` and the re-enabled `render/css21/abspos-overflow-*` tests cover the

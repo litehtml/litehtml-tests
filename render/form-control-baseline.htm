@@ -1,0 +1,33 @@
+<!doctype html>
+<style>
+body {
+	margin: 20px;
+	font: 16px serif;
+}
+
+p {
+	margin: 0 0 14px;
+}
+</style>
+
+<!-- A <button> and an <input type=submit> are inline-level controls that both paint their label
+	vertically centred. They share one line and are aligned by the text baseline of the label; the
+	input used to be aligned by its bottom margin edge and sat above the button. -->
+<p><button type="submit">Submit</button> <input type="submit"></p>
+
+<!-- Every control that paints a centred text label uses the same baseline: buttons, the
+	button-like inputs, the text-like inputs and the combobox. -->
+<p>
+	<button type="button">Button</button>
+	<input type="button" value="Input button">
+	<input type="reset">
+	<input type="text" value="Text" size="8">
+	<select><option>Select</option></select>
+</p>
+
+<!-- The label baseline is the line baseline, so surrounding text stays aligned with the controls. -->
+<p>Text <button type="submit">Submit</button> <input type="submit"> text</p>
+
+<!-- Controls without a centred label keep the replaced-element baseline: their bottom margin edge
+	meets the text baseline. -->
+<p>Text <input type="checkbox"> <input type="radio"> <textarea rows="2" cols="8">Text</textarea></p>
