@@ -1,0 +1,58 @@
+<!doctype html>
+<title>Theme switch variables preserve constrained content side margins</title>
+<link rel="match" href="support/custom-property-theme-width-ref.htm">
+<style>
+    :root {
+        --true: initial;
+        --false: "";
+        --container-width: min(100%, var(--container-base));
+        --container-base: calc(var(--edge-spacing, 90vw) - var(--frame-size, 0px) * 2);
+        --normal-max: 1290px;
+    }
+    body { margin: 0; }
+    .frame { width: 800px; height: 100px; background: #ddd; }
+    article {
+        --has-wide: var(--true);
+        --has-boxed: var(--false);
+        --block-width: var(--has-wide, var(--container-width));
+        --block-max: var(--has-wide, var(--normal-max));
+        width: var(--has-boxed, var(--container-width));
+        max-width: var(--has-boxed, var(--normal-max));
+        margin-inline: var(--has-boxed, auto);
+    }
+    .content > :where(:not(.alignfull)) {
+        width: var(--block-width);
+        max-width: var(--block-max);
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .heading { height: 20px; background: #3a6; }
+    .images { display: flex; gap: 12px; margin-top: 8px; }
+    img { display: block; flex: 1; width: 0; height: 48px; }
+    .capped { --normal-max: 660px; }
+    .percentage { width: 600px; --container-width: min(100%, 90%); }
+</style>
+<div class="frame"><article><div class="content"><div class="wrapper">
+    <div class="heading"></div>
+    <div class="images">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+    </div>
+</div></div></article></div>
+<div class="frame capped"><article><div class="content"><div class="wrapper">
+    <div class="heading"></div>
+    <div class="images">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+    </div>
+</div></div></article></div>
+<div class="frame percentage"><article><div class="content"><div class="wrapper">
+    <div class="heading"></div>
+    <div class="images">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+        <img src="support/custom-property-tile.svg">
+    </div>
+</div></div></article></div>

@@ -1,0 +1,37 @@
+<!doctype html>
+<title>Initial custom properties trigger var fallbacks without inheriting</title>
+<link rel="match" href="support/custom-property-initial-ref.htm">
+<style>
+    body { margin: 0; }
+    .scope { width: 400px; --value: 100px; --alias: 80px; }
+    .row { height: 30px; background: #ddd; }
+    .box { height: 20px; background: #36c; }
+    .initial { --value: initial; width: var(--value, 200px); }
+    .alias { --value: initial; --alias: var(--value); width: var(--alias, 200px); }
+    .nested { --value: initial; --alias: var(--value, 200px); width: var(--alias, 300px); }
+    .reset { --value: initial; }
+    .descendant { width: var(--value, 200px); }
+    .inherit { --value: inherit; width: var(--value, 200px); }
+    .empty { --value: ; width: var(--value, 200px); }
+    .string { --value: ""; width: var(--value, 200px); }
+    .missing { width: var(--missing, 200px); }
+    .important { --value: initial !important; --value: 100px; width: var(--value, 200px); }
+    .no-fallback { --value: initial; width: 80px; width: var(--value); }
+    .case { --value: InItIaL; width: var(--value, 200px); }
+    .invalid-alias { --value: initial; --alias: var(--value); }
+    .alias-descendant { width: var(--alias, 200px); }
+</style>
+<div class="scope">
+    <div class="row"><div class="box initial"></div></div>
+    <div class="row"><div class="box alias"></div></div>
+    <div class="row"><div class="box nested"></div></div>
+    <div class="row reset"><div class="box descendant"></div></div>
+    <div class="row"><div class="box inherit"></div></div>
+    <div class="row"><div class="box empty"></div></div>
+    <div class="row"><div class="box string"></div></div>
+    <div class="row"><div class="box missing"></div></div>
+    <div class="row"><div class="box important"></div></div>
+    <div class="row"><div class="box no-fallback"></div></div>
+    <div class="row"><div class="box case"></div></div>
+    <div class="row invalid-alias"><div class="box alias-descendant"></div></div>
+</div>

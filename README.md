@@ -87,6 +87,26 @@ under test. Their golden images come from those references through `render2png`.
 The geometry was cross-checked against Chrome; only border-corner antialiasing
 differs in the margin test.
 
+## Custom-property initial values and constrained content
+
+`render/custom-property-initial.htm` covers the guaranteed-invalid initial value
+of a custom property: direct and aliased `initial` values select `var()` fallbacks
+and block inherited values, including when an invalid alias is used by a
+descendant. It also checks inheritance, cascade priority, missing variables,
+case-insensitive `initial`, and valid empty/string values that must not select
+fallbacks.
+
+`render/custom-property-theme-width.htm` reduces the Linuxiac theme's
+`--true: initial` / `--false: ""` switch pattern. Its heading and image rows
+check centered viewport/percentage widths and a maximum-width clamp.
+
+Both use fixed 800x600 viewports. Their golden images come from independent
+explicit-width reference pages in `render/support/`, rendered with `render2png`;
+the geometry was cross-checked against Chrome. The untouched Linuxiac fixture
+was also checked with actual engine viewports of 1200, 1400, and 1600px. At
+1400px both content blocks are 1260px wide with 70px side margins, matching
+Chrome.
+
 ## Positioned percentage-padding regressions
 
 `render/positioned-percentage-padding-*.htm` and
