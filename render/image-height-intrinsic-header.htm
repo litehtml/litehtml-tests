@@ -1,0 +1,33 @@
+<!doctype html>
+<title>Height-scaled logo must not squeeze a nested wrapping icon strip</title>
+<link rel="match" href="support/image-height-intrinsic-header-ref.htm">
+<style>
+    body { margin: 0; font-size: 0; }
+    .header { width: 300px; height: 64px; margin-bottom: 8px; background: #ddd; }
+    .grid { display: grid; grid-template-columns: auto auto; }
+    .flex { display: flex; }
+    .column { min-width: 0; }
+    .items { display: flex; align-items: center; width: 100%; height: 64px; }
+    .end { justify-content: flex-end; }
+    .logo { height: 40px; line-height: 0; }
+    .wide-logo .logo { height: 20px; }
+    .logo img { height: inherit; width: auto; max-width: none; }
+    .menu { width: 100px; height: 24px; flex-shrink: 0; background: #36c; }
+    .socials { margin: 0 4px; }
+    .icons { display: flex; flex-wrap: wrap; gap: 4px; }
+    .icons span { display: block; width: 16px; height: 16px; background: #000; }
+    .narrow { width: 100px; height: 36px; margin-bottom: 8px; background: #ddd; }
+</style>
+<div class="header grid">
+    <div class="column"><div class="items"><a class="logo"><img src="css-grid/alignment/support/100x100-green.png"></a></div></div>
+    <div class="column"><div class="items end"><div class="menu"></div><div class="socials"><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+</div>
+<div class="header flex">
+    <a class="logo"><img src="css-grid/alignment/support/100x100-green.png"></a>
+    <div class="items end"><div class="menu"></div><div class="socials"><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+</div>
+<div class="header grid wide-logo">
+    <div class="column"><div class="items"><a class="logo"><img src="flex/support/blue-200x100.png"></a></div></div>
+    <div class="column"><div class="items end"><div class="menu"></div><div class="socials"><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+</div>
+<div class="narrow icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>

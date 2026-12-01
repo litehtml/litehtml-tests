@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Reference: fixed logo, menu and icon positions</title>
+<style>
+    body { margin: 0; }
+    .header { position: relative; width: 300px; height: 64px; margin-bottom: 8px; background: #ddd; }
+    img { position: absolute; left: 0; top: 12px; width: 40px; height: 40px; }
+    .second img { top: 0; }
+    .wide-logo img { top: 22px; height: 20px; }
+    .menu { position: absolute; left: 56px; top: 20px; width: 100px; height: 24px; background: #36c; }
+    .icons { position: absolute; left: 160px; top: 24px; width: 136px; height: 16px; }
+    .icons span { float: left; width: 16px; height: 16px; margin-right: 4px; background: #000; }
+    .icons span:last-child { margin-right: 0; }
+    .narrow { position: relative; width: 100px; height: 36px; background: #ddd; }
+    .narrow .icons { left: 0; top: 0; width: 100px; height: 36px; }
+    .narrow .icons span:nth-child(5) { margin-right: 0; }
+    .narrow .icons span:nth-child(6), .narrow .icons span:nth-child(7) { margin-top: 4px; }
+</style>
+<div class="header"><img src="../css-grid/alignment/support/100x100-green.png"><div class="menu"></div><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="header second"><img src="../css-grid/alignment/support/100x100-green.png"><div class="menu"></div><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="header wide-logo"><img src="../flex/support/blue-200x100.png"><div class="menu"></div><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="narrow"><div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>

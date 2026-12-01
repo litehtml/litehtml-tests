@@ -1,0 +1,29 @@
+<!doctype html>
+<title>Reference: explicitly positioned container boxes</title>
+<style>
+    body { margin: 0; }
+    .row { width: 400px; height: 32px; background: #ddd; }
+    .box { width: 200px; height: 24px; background: #36c; margin-left: 100px; }
+    .left { margin-left: 180px; }
+    .right { margin-left: 20px; }
+    .border { box-sizing: border-box; padding: 2px 10px; border: 2px solid #000; }
+    .clamped { width: 240px; margin-left: 80px; }
+    .wide { width: 420px; margin-left: 0; }
+    .start { margin-left: 0; }
+</style>
+<div class="row"><div class="box"></div></div>
+<div class="row"><div class="box"></div></div>
+<div class="row"><div class="box left"></div></div>
+<div class="row"><div class="box left"></div></div>
+<div class="row"><div class="box right"></div></div>
+<div class="row"><div class="box right"></div></div>
+<div class="row"><div class="box border"></div></div>
+<div class="row"><div class="box border"></div></div>
+<div class="row"><div class="box clamped"></div></div>
+<div class="row"><div class="box clamped"></div></div>
+<div class="row"><div class="box wide"></div></div>
+<div class="row"><div class="box wide"></div></div>
+<div class="row"><div class="box start"></div></div>
+<div class="row"><div class="box start"></div></div>
+<div class="row"><div class="box start"></div></div>
+<div class="row"><div class="box start"></div></div>

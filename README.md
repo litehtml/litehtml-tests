@@ -68,6 +68,25 @@ This workflow fetches a pinned commit of this repository, so it does not use
 local or newly published changes until the pin is updated. Build this checkout
 directly as described above to test local changes.
 
+## Linuxiac header layout regressions
+
+`render/container-auto-margins.htm` covers horizontal auto margins on block-level
+grid and flex containers: centering, a single auto margin, border-box sizing,
+max-width constraints, and overflowing widths. Inline-level and floating
+containers remain start-aligned.
+
+`render/image-height-intrinsic-header.htm` covers an auto-width logo whose
+definite height is inherited from its link. Its intrinsic width must reflect
+that height and its aspect ratio, so nested grid/flex headers leave enough room
+for an adjacent wrapping icon strip. Square and non-square logos are covered;
+a narrower strip must still wrap.
+
+Both use fixed 800x600 viewports and independent reference pages in
+`render/support/`, with explicit margins or positions rather than the behavior
+under test. Their golden images come from those references through `render2png`.
+The geometry was cross-checked against Chrome; only border-corner antialiasing
+differs in the margin test.
+
 ## Positioned percentage-padding regressions
 
 `render/positioned-percentage-padding-*.htm` and
