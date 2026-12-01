@@ -1,0 +1,27 @@
+<!doctype html>
+<title>Explicit windows onto an unbroken block decoration</title>
+<link rel="stylesheet" href="fragment-decorations.css">
+<style>
+.clip { position: absolute; overflow: hidden; width: 130px; }
+.strip { position: absolute; box-sizing: border-box; width: 130px; height: 192px; }
+.ink { position: absolute; width: 40px; height: 20px; background: black; }
+.image { background: #ffd url("../css21/support/blue15x15.png") no-repeat right bottom; }
+.gradient { background: linear-gradient(to bottom, red 0px, red 100px, green 100px, green 300px); background-origin: border-box; }
+.repeat { background: #ffd url("../css21/support/blue15x15.png") repeat-y right top; border-radius: 12px; }
+</style>
+<div class="extent"></div>
+<div class="columns"></div>
+<div class="clip" style="left: 20px; top: 20px; height: 100px"><div class="block strip image"></div></div>
+<div class="clip" style="left: 170px; top: 20px; height: 92px"><div class="block strip image" style="top: -100px"></div></div>
+<div class="ink" style="left: 32px; top: 42px"></div><div class="ink" style="left: 32px; top: 82px"></div>
+<div class="ink" style="left: 182px; top: 30px"></div><div class="ink" style="left: 182px; top: 70px"></div>
+<div class="columns" style="top: 200px"></div>
+<div class="clip" style="left: 20px; top: 200px; height: 100px"><div class="block strip gradient"></div></div>
+<div class="clip" style="left: 170px; top: 200px; height: 92px"><div class="block strip gradient" style="top: -100px"></div></div>
+<div class="ink" style="left: 32px; top: 222px"></div><div class="ink" style="left: 32px; top: 262px"></div>
+<div class="ink" style="left: 182px; top: 210px"></div><div class="ink" style="left: 182px; top: 250px"></div>
+<div class="columns" style="top: 380px"></div>
+<div class="clip" style="left: 20px; top: 380px; height: 100px"><div class="block strip repeat"></div></div>
+<div class="clip" style="left: 170px; top: 380px; height: 92px"><div class="block strip repeat" style="top: -100px"></div></div>
+<div class="ink" style="left: 32px; top: 402px"></div><div class="ink" style="left: 32px; top: 442px"></div>
+<div class="ink" style="left: 182px; top: 390px"></div><div class="ink" style="left: 182px; top: 430px"></div>

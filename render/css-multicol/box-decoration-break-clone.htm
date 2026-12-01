@@ -1,0 +1,10 @@
+<!doctype html>
+<title>Cloned block decorations participate in column filling and balancing</title>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#break-decoration">
+<link rel="stylesheet" href="../support/fragment-decorations.css">
+<div class="extent"></div>
+<link rel="match" href="../support/box-decoration-break-clone-ref.htm">
+<div class="columns"><div class="block clone" style="background: #ffd url(../css21/support/blue15x15.png) no-repeat right bottom">XX<br>XX<br>XX<br>XX</div></div>
+<div class="columns" style="top: 200px; height: auto; column-fill: balance"><div class="block clone" style="border-radius: 12px">XX<br>XX<br>XX<br>XX</div></div>
+<div class="columns" style="top: 380px; height: 100px"><div class="block clone" style="padding: 4px"><div class="block clone" style="padding: 4px; background: #cdf">XX<br>XX<br>XX</div></div></div>
+<div class="columns" style="left: 440px; top: 200px; width: 260px; height: 30px"><div class="block clone">X<br>X</div></div>

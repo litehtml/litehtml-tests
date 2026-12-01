@@ -95,6 +95,33 @@ against Chrome and refreshed with the test renderer. These retain the test
 renderer's font rasterization and whole-pixel font metrics; they do not
 rebaseline unrelated Chrome/litehtml differences.
 
+## Fragmented backgrounds and box-decoration-break
+
+`render/inline-background-{slice,continuity}.htm`,
+`render/inline-decoration-break-clone.htm`, and
+`render/css-multicol/box-decoration-break-{slice,clone}.htm` cover continuous
+background positioning under the default `slice` value and independent
+decorations under `clone`. Coverage includes images crossing a line break,
+repeat phase, percentage sizing, contain/cover, gradients, multiple layers,
+origin/clip boxes, nested and empty inlines, forced breaks, margins, rounded
+borders, shadows, and nested column fragments. Clone tests also check that
+repeated padding and borders affect line fitting and column balancing.
+
+The pages use Ahem and fixed 800x600 viewports. The continuity golden comes
+directly from Chrome and matches litehtml exactly. The other four goldens
+come from independent, unfragmented reference pages in `render/support/`:
+explicit windows onto one long decorated box for slice, and individually
+sized decorated boxes for clone. They use the test renderer's existing
+border/shadow rasterization. Their geometry was cross-checked against Chrome;
+Chrome currently fails to paint bottom-aligned background images in cloned
+column fragments, so that case follows the independent reference instead.
+The runner compares PNGs; it does not follow the HTML `rel=match` links.
+
+The existing `css-multicol/breaking-blocks.htm.png` reference was refreshed
+for the continuous dotted-border phase and sliced inline borders; its text
+and layout are unchanged. Page fragmentation/pagination remains unsupported
+and is not covered by these tests.
+
 ## Baseline of inline-level form controls
 
 `render/form-control-baseline.htm` and `render/form-control-baseline-padding.htm` cover the baseline

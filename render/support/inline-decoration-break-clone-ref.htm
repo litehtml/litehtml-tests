@@ -1,0 +1,51 @@
+<!doctype html>
+<title>Independent unfragmented boxes for cloned inline decorations</title>
+<link rel="stylesheet" href="fragment-decorations.css">
+<style>
+.paint { position: absolute; display: block; width: 40px; height: 20px; font: 20px/20px Ahem; background-image: url("../css21/support/blue15x15.png"); white-space: nowrap; }
+.inner { position: absolute; top: 0; height: 20px; padding: 0 4px; font: 20px/20px Ahem; }
+</style>
+<div class="extent"></div>
+<div class="case" style="height: 80px">
+ <div class="paint" style="top: 6px; width: 100px">XX XX</div>
+ <div class="paint" style="top: 46px">XX</div>
+</div>
+<div class="case" style="left: 220px; height: 80px">
+ <div class="paint border" style="top: 2px; width: 100px">XX XX</div>
+ <div class="paint border" style="top: 42px">XX</div>
+</div>
+<div class="case" style="top: 160px; width: 110px; height: 120px">
+ <div class="paint border" style="left: 4px; top: 2px">XX</div>
+ <div class="paint border" style="left: 4px; top: 42px">XX</div>
+ <div class="paint border" style="left: 4px; top: 82px">XX</div>
+</div>
+<div class="case" style="left: 220px; top: 160px; height: 120px">
+ <div class="paint border" style="top: 2px; border-radius: 12px; box-shadow: 4px 4px #888">XX</div>
+ <div class="paint border" style="top: 42px; border-radius: 12px; box-shadow: 4px 4px #888">XX</div>
+ <div class="paint border" style="top: 82px; border-radius: 12px; box-shadow: 4px 4px #888">XX</div>
+</div>
+<div class="case" style="left: 420px; top: 160px; height: 120px">
+ <div class="paint border" style="top: 2px; border-radius: 12px; box-shadow: inset 4px 4px #888">XX</div>
+ <div class="paint border" style="top: 42px; border-radius: 12px; box-shadow: inset 4px 4px #888">XX</div>
+ <div class="paint border" style="top: 82px; border-radius: 12px; box-shadow: inset 4px 4px #888">XX</div>
+</div>
+<div class="case" style="top: 320px; width: 150px; height: 80px">
+ <div class="paint" style="top: 6px; width: 116px">X <div class="border inner" style="left: 50px; width: 60px">X X</div></div>
+ <div class="paint" style="top: 46px; width: 76px"><div class="border inner" style="left: 10px; width: 20px">X</div><div style="position: absolute; left: 66px">X</div></div>
+</div>
+<div class="case" style="left: 220px; top: 320px; height: 80px">
+ <div class="paint" style="top: 6px; width: 100px; padding-right: 0; background-image: none">XX XX</div>
+ <div class="paint" style="top: 46px; padding-left: 0; background-position: right center">XX</div>
+</div>
+<div class="case" style="left: 420px; top: 320px; height: 80px">
+ <div class="paint" style="top: 6px; width: 100px">XX XX</div>
+ <div class="paint" style="top: 46px">XX</div>
+</div>
+<div class="case" style="top: 480px; height: 120px">
+ <div class="paint border" style="top: 2px; width: 20px">X</div>
+ <div class="paint border" style="top: 42px; width: 0"></div>
+ <div class="paint border" style="top: 82px; width: 20px">X</div>
+</div>
+<div class="case" style="left: 220px; top: 480px; height: 40px">
+ <div class="paint border" style="top: 2px; width: 0"></div>
+</div>

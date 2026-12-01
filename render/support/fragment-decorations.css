@@ -1,0 +1,10 @@
+@font-face { font-family: Ahem; src: url("../../fonts/ahem.ttf"); }
+html { background: white; }
+body { margin: 0; width: 800px; height: 600px; font: 20px/40px Ahem; }
+.extent { position: absolute; left: 799px; top: 599px; width: 1px; height: 1px; background: white; }
+.case { position: absolute; left: 20px; top: 20px; width: 130px; background: #eee; }
+.paint { padding: 4px 10px; background: #ffd none no-repeat right center; }
+.clone { box-decoration-break: clone; }
+.border { border: 4px solid #080; }
+.columns { position: absolute; left: 20px; top: 20px; width: 280px; height: 100px; columns: 2; column-gap: 20px; column-fill: auto; background: #eee; }
+.block { padding: 8px; border: 4px solid #080; background: #ffd; }

@@ -1,0 +1,17 @@
+<!doctype html>
+<title>Cloned inline decorations reserve space on every line</title>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#break-decoration">
+<link rel="stylesheet" href="support/fragment-decorations.css">
+<div class="extent"></div>
+<style>.paint { background-image: url(css21/support/blue15x15.png); }</style>
+<link rel="match" href="support/inline-decoration-break-clone-ref.htm">
+<div class="case"><span class="paint clone">XX XX XX</span></div>
+<div class="case" style="left: 220px"><span class="paint clone border">XX XX XX</span></div>
+<div class="case" style="top: 160px; width: 110px"><span class="paint clone border" style="margin: 0 4px">XX XX XX</span></div>
+<div class="case" style="left: 220px; top: 160px"><span class="paint clone border" style="border-radius: 12px; box-shadow: 4px 4px #888">XX<br>XX<br>XX</span></div>
+<div class="case" style="left: 420px; top: 160px"><span class="paint clone border" style="border-radius: 12px; box-shadow: inset 4px 4px #888">XX<br>XX<br>XX</span></div>
+<div class="case" style="top: 320px; width: 150px"><span class="paint clone">X <span class="border clone" style="padding: 0 4px">X X X</span> X</span></div>
+<div class="case clone" style="left: 220px; top: 320px"><span class="paint">XX XX XX</span></div>
+<div class="case clone" style="left: 420px; top: 320px"><span class="paint" style="box-decoration-break: inherit">XX XX XX</span></div>
+<div class="case" style="top: 480px"><span class="paint clone border">X<br><br>X</span></div>
+<div class="case" style="left: 220px; top: 480px"><span class="paint clone border"></span></div>

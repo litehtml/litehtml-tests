@@ -1,0 +1,24 @@
+<!doctype html>
+<title>Independent unfragmented boxes for cloned column decorations</title>
+<link rel="stylesheet" href="fragment-decorations.css">
+<style>
+.piece { position: absolute; box-sizing: border-box; width: 130px; }
+.image { background: #ffd url("../css21/support/blue15x15.png") no-repeat right bottom; }
+.nested { box-sizing: border-box; width: 100%; padding: 4px; background: #cdf; }
+</style>
+<div class="extent"></div>
+<div class="columns"></div>
+<div class="block piece image" style="left: 20px; top: 20px; height: 100px">XX</div>
+<div class="block piece image" style="left: 170px; top: 20px; height: 100px">XX</div>
+<div class="block piece image" style="left: 320px; top: 20px; height: 100px">XX</div>
+<div class="block piece image" style="left: 470px; top: 20px; height: 64px">XX</div>
+<div class="columns" style="top: 200px; height: 104px"></div>
+<div class="columns" style="left: 440px; top: 200px; width: 260px; height: 30px"></div>
+<div class="block piece" style="left: 20px; top: 200px; height: 104px; border-radius: 12px">XX<br>XX</div>
+<div class="block piece" style="left: 170px; top: 200px; height: 104px; border-radius: 12px">XX<br>XX</div>
+<div class="block piece" style="left: 440px; top: 200px; width: 120px; height: 64px">X</div>
+<div class="block piece" style="left: 580px; top: 200px; width: 120px; height: 64px">X</div>
+<div class="columns" style="top: 380px"></div>
+<div class="block piece" style="left: 20px; top: 380px; height: 100px; padding: 4px"><div class="block nested" style="height: 84px">XX</div></div>
+<div class="block piece" style="left: 170px; top: 380px; height: 100px; padding: 4px"><div class="block nested" style="height: 84px">XX</div></div>
+<div class="block piece" style="left: 320px; top: 380px; height: 72px; padding: 4px"><div class="block nested" style="height: 56px">XX</div></div>

@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Sliced inline backgrounds use the entire wrapped inline</title>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#joining-boxes">
+<link rel="match" href="support/inline-background-slice-ref.htm">
+<link rel="stylesheet" href="support/fragment-decorations.css">
+<div class="extent"></div>
+<style>.paint { background-image: url(css21/support/blue15x15.png); }</style>
+<div class="case"><span class="paint">XX XX XX</span></div>
+<div class="case" style="left: 220px"><span class="paint border">XX XX XX</span></div>
+<div class="case" style="top: 160px"><span class="paint" style="background-position: left center">XX XX XX</span></div>
+<div class="case" style="left: 220px; top: 160px"><span class="paint" style="background-position: center">XX XX XX</span></div>
+<div class="case" style="top: 300px; width: 220px"><span class="paint border">XX XX</span></div>
+<div class="case" style="left: 320px; top: 300px; width: 220px"><span class="paint border" style="display: inline-block">XX XX</span></div>
+<div class="case" style="top: 440px"><span class="paint" style="position: relative; left: 8px">XX<br>XX<br>XX</span></div>
+<div class="case" style="left: 220px; top: 440px"><span class="paint">XX <span>XX XX</span></span></div>

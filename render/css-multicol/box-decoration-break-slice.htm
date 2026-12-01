@@ -1,0 +1,9 @@
+<!doctype html>
+<title>Column fragments slice a continuous block background</title>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#joining-boxes">
+<link rel="match" href="../support/box-decoration-break-slice-ref.htm">
+<link rel="stylesheet" href="../support/fragment-decorations.css">
+<div class="extent"></div>
+<div class="columns"><div class="block" style="background: #ffd url(../css21/support/blue15x15.png) no-repeat right bottom">XX<br>XX<br>XX<br>XX</div></div>
+<div class="columns" style="top: 200px"><div class="block" style="background: linear-gradient(to bottom, red 0px, red 100px, green 100px, green 300px); background-origin: border-box">XX<br>XX<br>XX<br>XX</div></div>
+<div class="columns" style="top: 380px"><div class="block" style="background: #ffd url(../css21/support/blue15x15.png) repeat-y right top; border-radius: 12px">XX<br>XX<br>XX<br>XX</div></div>

@@ -1,0 +1,14 @@
+<!doctype html>
+<title>Background images crossing inline slices retain position, size and repeat phase</title>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#joining-boxes">
+<link rel="stylesheet" href="support/fragment-decorations.css">
+<div class="extent"></div>
+<style>.paint { background-image: url(css21/support/blue15x15.png); }</style>
+<div class="case"><span class="paint" style="background-position: 105px center">XX XX XX</span></div>
+<div class="case" style="left: 220px"><span class="paint" style="background-repeat: repeat-x; background-position: 0 center">XX XX XX</span></div>
+<div class="case" style="top: 160px"><span class="paint" style="background-size: 50% 10px; background-position: center">XX XX XX</span></div>
+<div class="case" style="left: 220px; top: 160px"><span class="paint" style="background-size: contain">XX XX XX</span></div>
+<div class="case" style="top: 300px"><span class="paint" style="background-size: cover">XX XX XX</span></div>
+<div class="case" style="left: 220px; top: 300px"><span class="paint" style="background-image: linear-gradient(to right, red 0px, red 64px, green 64px, green 200px)">XX XX XX</span></div>
+<div class="case" style="top: 440px"><span class="paint" style="background-image: url(css21/support/blue15x15.png), linear-gradient(to right, red 0px, red 64px, green 64px, green 200px); background-position: right center, left top; background-repeat: no-repeat">XX XX XX</span></div>
+<div class="case" style="left: 220px; top: 440px"><span class="paint" style="background-origin: content-box; background-clip: content-box">XX XX XX</span></div>
