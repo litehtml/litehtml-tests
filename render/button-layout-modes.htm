@@ -1,0 +1,27 @@
+<!doctype html>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/rendering.html#button-layout">
+<style>
+html, body { margin: 0; width: 800px; height: 600px; }
+body { padding: 20px; box-sizing: border-box; font: 20px/24px Ahem; }
+.row { margin-bottom: 12px; }
+button {
+  appearance: none; font: 20px/24px Ahem; padding: 2px 6px;
+  border: 2px solid lime; border-radius: 0; background: lime; color: black;
+  margin: 0 8px 0 0; vertical-align: top;
+}
+.flex { display: inline-flex; width: 136px; height: 64px; justify-content: center; align-items: center; }
+.grid { display: inline-grid; width: 136px; height: 64px; justify-items: center; align-items: center; }
+.generated::before { content: "X"; }
+.parent { display: flex; width: 300px; height: 64px; margin-bottom: 12px; background: silver; }
+.grid-parent { display: grid; grid-template-columns: 100px 100px; height: 64px; width: 200px; margin-bottom: 12px; background: silver; }
+.positioned { position: relative; width: 300px; height: 64px; background: silver; }
+.positioned button { position: absolute; top: 0; left: 0; }
+.opposed button { right: 0; bottom: 0; }
+</style>
+<div class="row"><button class="flex">XX</button><button class="flex"><span>XX</span></button><button class="grid">XX</button><button class="grid"><span>XX</span></button></div>
+<div class="row"><button style="display:flex">XX</button><button style="display:grid">XX</button></div>
+<div class="row"><button class="generated"></button><button class="generated">X</button><button style="display:contents"><span>XX</span></button></div>
+<div class="parent"><button>XX</button><button><span>XX</span></button></div>
+<div class="grid-parent"><button>XX</button><button><span>XX</span></button></div>
+<div class="positioned"><button>XX XX</button></div>
+<div class="positioned opposed"><button>XX XX</button></div>

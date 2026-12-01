@@ -125,11 +125,10 @@ and is not covered by these tests.
 ## Baseline of inline-level form controls
 
 `render/form-control-baseline.htm` and `render/form-control-baseline-padding.htm` cover the baseline
-of a replaced form control in an inline formatting context (CSS 2.1 §10.8):
+of form controls in an inline formatting context (CSS 2.1 §10.8):
 
-- a control that paints a vertically centred text label is aligned by the text baseline of that label,
-  so `<button>` and `<input type=submit>` share a line and `<button>`, `input[type=submit|reset|button]`,
-  text-like inputs and combobox selects use the same baseline;
+- a `<button>` uses its content baseline, while a replaced control that paints a vertically centred
+  label uses the baseline of that label; both align their text with surrounding inline text;
 - the label sits in the content box, so borders and paddings move the alignment baseline by the same
   amount and a padded control stays on the line baseline;
 - controls without such a label — checkbox, radio, textarea, image input and listbox select — keep the
@@ -140,11 +139,10 @@ were checked against Chrome: in every row the control's label glyphs and the sur
 the same pixel rows. The golden of `render/button-inline-content.htm` was refreshed because its
 text-only `#wide` button now sits on the line baseline of the adjacent content buttons.
 
-## Text indent of replaced control labels
+## Text indent of buttons and replaced control labels
 
-`render/form-control-text-indent.htm` covers `text-indent` on a control that paints its label itself —
-a text-only `<button>` or a button-like `<input type=submit|reset|button>` — instead of laying the
-label out as inline content:
+`render/form-control-text-indent.htm` covers `text-indent` in normal `<button>` content layout
+and in the label painter of a button-like `<input type=submit|reset|button>`:
 
 - the label's first line box starts at the indent, so a `<length>` indent is part of the control's
   shrink-to-fit width and moves the centred label by the full indent (a negative indent shrinks the
@@ -159,6 +157,38 @@ label out as inline content:
 The boxes use explicit paddings, borders and fonts so their geometry can be compared with Chrome.
 The golden comes from `render2png`, because the page contains text; the label offsets relative to
 each control box were cross-checked with headless Chrome at the same 800 px viewport.
+
+## Button content layout
+
+The [HTML button definition](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element)
+labels a button by its contents, not by its type or submission value. The
+[suggested rendering rules](https://html.spec.whatwg.org/multipage/rendering.html#button-layout)
+require a formatting context, button-specific display behavior and fit-content auto sizing.
+
+- `render/button-empty-content.htm` covers all button types, comments, collapsed whitespace,
+  empty/hidden descendants, preserved spaces, breaks and submission values.
+- `render/button-default-empty{,-quirks}.htm` checks the default 16x6 empty-button box in
+  standards and quirks modes, with native painting replaced by a solid fill.
+- `render/button-content-layout.htm` compares plain and nested text, whitespace, wrapping,
+  line-height, vertical centering, overflow, text-indent and actual/empty content baselines.
+- `render/button-layout-modes.htm` covers display normalization, generated content, contents,
+  flex/grid content and item sizing, and absolute positioning with opposing insets.
+
+These five goldens come directly from system Chrome at device scale 1, using `render.py --repo . -w 800`,
+and are padded with white to the fixed 800x600 viewport and converted to RGBA.
+Explicit Ahem metrics and solid fills avoid font and border-rasterization differences; border and
+background colors match so Cairo's border joins cannot change corner pixels.
+
+Existing button-content, focus, form-control, flex intrinsic-contribution and table-height references
+affected by the corrected layout were refreshed with `render2png` after reviewing the button
+geometry against Chrome. These retain Cairo/Pango text and border rasterization; the focus
+references also retain their configured keyboard/mouse actions.
+
+The default `<button>` theme approximates Chrome on Linux: its one-pixel painted border plus padding
+reserves the same space as Chrome's native border area. Native painting is not a CSS conformance
+requirement, and author overrides use ordinary CSS boxes. Buttons, inputs, selects and textareas
+share a default of 13.333333px Arial. In `render/form-control-default-font.htm` the first two
+rows should look identical; the last row uses an explicit author font.
 
 ## Overflow clipping of out-of-flow boxes
 

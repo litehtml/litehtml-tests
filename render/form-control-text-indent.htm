@@ -1,9 +1,7 @@
 <!doctype html>
-<!-- Regression test for text-indent on replaced control labels. A text-only <button> and a
-     button-like <input> paint a centred label instead of laying it out as inline content, so they
-     have to apply text-indent themselves: the first line box starts at the indent, which widens the
-     shrink-to-fit box and shifts the centred label. A percentage indent does not contribute to the
-     intrinsic size and resolves against the final content width. -->
+<!-- A button lays out its text normally; a button-like input paints its label itself.
+     Both include text-indent in the first line box and in shrink-to-fit sizing.
+     A percentage indent resolves against the final content width, not the intrinsic size. -->
 <style>
 body { margin: 20px; font: 16px serif; }
 p { margin: 0 0 12px; }

@@ -1,0 +1,26 @@
+<!doctype html>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/rendering.html#button-layout">
+<style>
+html, body { margin: 0; width: 800px; height: 600px; }
+body { padding: 20px; box-sizing: border-box; font: 20px/24px Ahem; }
+.row { margin-bottom: 12px; font-size: 0; line-height: 0; }
+.baseline { font: 20px/24px Ahem; }
+button {
+  appearance: none; font: 20px/24px Ahem; padding: 2px 6px;
+  border: 2px solid lime; border-radius: 0; background: lime; color: black;
+  margin: 0 8px 0 0; vertical-align: top;
+}
+.wide { width: 136px; height: 64px; }
+.wrap { width: 96px; }
+.block { display: block; }
+.tall { height: 64px; }
+</style>
+<div class="row"><button>  XX  </button><button><span>XX</span></button><button style="white-space:pre"> XX </button></div>
+<div class="row"><button class="wrap">XX XX XX</button><button class="wrap"><span>XX XX XX</span></button><button class="wrap" style="white-space:nowrap">XX XX XX</button></div>
+<div class="row"><button class="wide">XX</button><button class="wide"><span>XX</span></button><button class="wide"><span class="block">XX</span></button></div>
+<div class="row"><button style="line-height:40px">XX</button><button style="line-height:40px"><span>XX</span></button><button class="wide" style="text-align:left;text-indent:20px">XX</button></div>
+<div class="row"><button style="height:20px">XX<br>XX</button><button style="height:20px;overflow:hidden">XX<br>XX</button></div>
+<div class="row"><button style="text-indent:20px">XX</button><button style="text-indent:-10px">XX</button><button style="width:136px;text-indent:10%">XX</button></div>
+<!-- Baselines come from actual content, or the empty control's bottom content edge. -->
+<div class="row baseline">X<button style="vertical-align:baseline">X</button><button class="tall" style="vertical-align:baseline">X</button><button style="vertical-align:baseline"></button>X</div>
+<div class="row"><button style="display:inline">XX</button><button class="block">XX</button></div>

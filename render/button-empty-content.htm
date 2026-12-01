@@ -1,0 +1,21 @@
+<!doctype html>
+<link rel="help" href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element">
+<style>
+html, body { margin: 0; width: 800px; height: 600px; }
+body { padding: 20px; box-sizing: border-box; }
+.row { height: 40px; }
+[hidden] { display: none; }
+button {
+  appearance: none; font: 20px/24px Ahem; padding: 2px 6px;
+  border: 2px solid lime; border-radius: 0; background: lime; color: black;
+  margin: 0 8px 0 0; vertical-align: top;
+}
+</style>
+<!-- All controls in the first two rows are empty, regardless of type or value. -->
+<div class="row"><button></button><button type="submit"></button><button type="reset"></button><button type="button"></button><button type="invalid"></button><button value="Submit"></button><button disabled></button></div>
+<div class="row"><button><!-- comment --></button><button> 
+  </button><button><span></span></button><button><span hidden>Submit</span></button><button><span style="display:none">Reset</span></button></div>
+<!-- Preserved spaces and breaks generate a line; collapsed spaces do not. -->
+<div class="row"><button style="white-space:pre"> </button><button><br></button><button>X</button><button><span>X</span></button></div>
+<!-- A value is submitted, not displayed. -->
+<div class="row"><button type="submit" value="Not a label">X</button><button type="reset" value="Not a label"><span>X</span></button></div>
