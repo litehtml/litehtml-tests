@@ -1,0 +1,13 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#the-multi-column-model">
+<title>nested multi-column containers</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+#outer { columns: 2; column-gap: 16px; width: 340px; border: 1px solid #000; padding: 4px; }
+#inner { columns: 2; column-gap: 6px; border: 1px solid #c00; background: #ffe; column-rule: 1px solid #c00; }
+p { margin: 0 0 4px; }
+</style>
+<div id="outer">
+<p>outer content alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma</p>
+<div id="inner">nested multicol alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu</div>
+</div>

@@ -1,0 +1,15 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#pseudo-algorithm">
+<title>used column count and width</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+div { margin-bottom: 6px; background: #eef; }
+#narrow { column-width: 200px; width: 150px; }
+#fit { column-width: 100px; column-gap: 10px; width: 340px; }
+#capped { column-count: 2; column-width: 50px; width: 340px; }
+#zero-count { column-count: 1; width: 200px; }
+</style>
+<div id="narrow">column-width 200px in 150px: one narrower column alpha beta gamma delta epsilon</div>
+<div id="fit">column-width 100px, gap 10px, 340px: three columns alpha beta gamma delta epsilon zeta eta</div>
+<div id="capped">column-count 2, column-width 50px, 340px: the count caps the width alpha beta gamma</div>
+<div id="zero-count">column-count 1: no columns alpha beta gamma delta</div>

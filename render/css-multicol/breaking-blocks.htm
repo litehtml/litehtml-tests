@@ -1,0 +1,14 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#the-multi-column-model">
+<title>fragmentation of block and inline boxes</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+#multicol { columns: 2; column-gap: 20px; width: 360px; }
+#sliced { background: #fd8; border: 2px dotted #a40; margin: 0; }
+#spanned { background: #8df; border: 2px solid #06c; }
+p { margin: 0 0 6px; }
+</style>
+<div id="multicol">
+<p id="sliced">A block box with a background and a border that is split between the columns of its multi-column parent. Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron.</p>
+<p>An inline element that is split between the columns: <span id="spanned">alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega</span> and the paragraph ends here.</p>
+</div>

@@ -1,0 +1,13 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#column-fill">
+<title>column-fill</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+div { margin-bottom: 6px; }
+#balance { columns: 2; width: 300px; background: #eef; }
+#auto { columns: 2; width: 300px; height: 64px; column-fill: auto; background: #fee; }
+#overflow { columns: 2; width: 260px; height: 48px; column-fill: auto; background: #efe; }
+</style>
+<div id="balance">balance is the initial value: alpha beta gamma delta epsilon zeta eta theta iota kappa lambda</div>
+<div id="auto">fill sequentially: alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu</div>
+<div id="overflow">overflowing content creates extra columns: alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau</div>

@@ -1,0 +1,15 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#column-gap">
+<title>column-gap</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+div { margin-bottom: 6px; background: #efe; }
+#normal { columns: 2; width: 300px; }
+#zero { columns: 2; width: 300px; column-gap: 0; }
+#long { columns: 2; width: 300px; column-gap: 40px; }
+#percent { columns: 2; width: 300px; column-gap: 10%; }
+</style>
+<div id="normal">normal gap is 1em alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="zero">zero gap alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="long">40px gap alpha beta gamma delta epsilon zeta eta theta iota</div>
+<div id="percent">10% gap alpha beta gamma delta epsilon zeta eta theta iota kappa</div>

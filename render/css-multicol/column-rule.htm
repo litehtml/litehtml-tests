@@ -1,0 +1,19 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-multicol-1/#column-rule">
+<title>column-rule</title>
+<style>
+body { margin: 8px; font: 12px/16px monospace; }
+div { margin-bottom: 6px; }
+#shorthand { columns: 2; width: 300px; column-gap: 16px; column-rule: 4px double #900; }
+#longhands { columns: 2; width: 300px; column-gap: 16px; column-rule-width: 3px; column-rule-style: dashed; column-rule-color: #090; }
+#dotted { columns: 2; width: 300px; column-gap: 12px; column-rule: 4px dotted #009; }
+#nogap { columns: 2; width: 300px; column-gap: 0; column-rule: 2px solid #c00; }
+#single { columns: 2; width: 300px; column-gap: 16px; column-rule: 4px solid #000; }
+#fixed { columns: 2; width: 300px; height: 90px; column-gap: 16px; column-rule: 2px solid #000; background: #eef; }
+</style>
+<div id="shorthand">double rule alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="longhands">dashed rule alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="dotted">dotted rule alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="nogap">no gap alpha beta gamma delta epsilon zeta eta theta iota kappa</div>
+<div id="single">one column only, no rule alpha</div>
+<div id="fixed">a fixed height container: the rule spans the whole column box alpha beta</div>
