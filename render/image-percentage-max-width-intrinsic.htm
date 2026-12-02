@@ -1,0 +1,16 @@
+<!doctype html>
+<title>Cyclic image max-width contributions retain outlines and minimum sizes</title>
+<link rel="match" href="support/image-percentage-max-width-intrinsic-ref.htm">
+<style>
+body { margin: 0; }
+body { font-size: 0; }
+.case { width: min-content; margin-right: 40px; background: #ccc; display: inline-block; vertical-align: top; }
+img { display: block; max-width: 100%; padding: 10px; margin: 10px; }
+.minimum img { min-width: 40px; }
+.fixed img { max-width: 80px; }
+.maximum { width: max-content; }
+</style>
+<div class="case"><img src="flex/support/blue-200x100.png"></div>
+<div class="case minimum"><img src="flex/support/blue-200x100.png"></div>
+<div class="case fixed"><img src="flex/support/blue-200x100.png"></div>
+<div class="case maximum"><img src="flex/support/blue-200x100.png"></div>

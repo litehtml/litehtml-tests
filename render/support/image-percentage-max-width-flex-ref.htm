@@ -1,0 +1,18 @@
+<!doctype html>
+<title>Reference for percentage max-width images in nested flex containers</title>
+<style>
+body { margin: 0; }
+.row { position: relative; width: 200px; height: 40px; margin-bottom: 10px; background: #ccc; }
+img { display: block; width: 80px; height: 40px; }
+.text { position: absolute; left: 100px; top: 0; width: 40px; height: 20px; background: #000; }
+.narrow { width: 150px; height: 30px; }
+.narrow img { width: 60px; height: 30px; }
+.narrow .text { left: 80px; }
+.square, .square img { height: 64px; }
+.square img { width: 64px; }
+.square .text { left: 84px; }
+</style>
+<div class="row"><img src="../flex/support/blue-200x100.png"><div class="text"></div></div>
+<div class="row narrow"><img src="../flex/support/blue-200x100.png"><div class="text"></div></div>
+<div class="row"><img src="../flex/support/blue-200x100.png"><div class="text"></div></div>
+<div class="row square"><img src="../css-grid/alignment/support/100x100-green.png"><div class="text"></div></div>

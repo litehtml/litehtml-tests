@@ -87,6 +87,22 @@ under test. Their golden images come from those references through `render2png`.
 The geometry was cross-checked against Chrome; only border-corner antialiasing
 differs in the margin test.
 
+## Percentage max-width image regressions
+
+`render/image-percentage-max-width-flex.htm` reduces the Linuxiac article-list
+layout: a percentage-capped image wrapper inside nested flex containers must
+not force its ancestors to the image's natural width. It covers two available
+widths, an enclosing grid, and a square-image control.
+
+`render/image-percentage-max-width-intrinsic.htm` checks that cyclic percentage
+maximum widths allow replaced content to shrink while retaining padding,
+margins, and an explicit minimum width in its min-content contribution.
+Fixed maximum widths and max-content sizing remain unchanged.
+
+Both use fixed 800x600 viewports and independent explicit-size reference pages
+in `render/support/`. Their golden PNGs are generated from those references
+with `build/render2png`; subject/reference geometry was checked in Chrome.
+
 ## Custom-property initial values and constrained content
 
 `render/custom-property-initial.htm` covers the guaranteed-invalid initial value

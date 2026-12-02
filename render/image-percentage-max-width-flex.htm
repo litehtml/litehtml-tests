@@ -1,0 +1,18 @@
+<!doctype html>
+<title>Percentage max-width images must not inflate nested flex minimum widths</title>
+<link rel="match" href="support/image-percentage-max-width-flex-ref.htm">
+<style>
+body { margin: 0; }
+.row { width: 200px; margin-bottom: 10px; background: #ccc; }
+.row, .inner { display: flex; }
+.narrow { width: 150px; }
+.grid { display: grid; grid-template-columns: 1fr; }
+.media { max-width: 40%; height: fit-content; margin-right: 20px; }
+a, img { display: block; }
+img { max-width: 100%; }
+.text { width: 40px; height: 20px; flex-shrink: 0; background: #000; }
+</style>
+<div class="row"><div class="inner"><div class="media"><a><img src="flex/support/blue-200x100.png"></a></div><div class="text"></div></div></div>
+<div class="row narrow"><div class="inner"><div class="media"><a><img src="flex/support/blue-200x100.png"></a></div><div class="text"></div></div></div>
+<div class="row grid"><div class="inner"><div class="inner"><div class="media"><a><img src="flex/support/blue-200x100.png"></a></div><div class="text"></div></div></div></div>
+<div class="row"><div class="inner"><div class="media"><a><img src="css-grid/alignment/support/100x100-green.png"></a></div><div class="text"></div></div></div>
