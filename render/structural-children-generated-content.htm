@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Generated content does not participate in child indexing</title>
+    <link rel="match" href="support/structural-children-generated-content-ref.htm">
+    <style>
+        body { margin: 0; width: 800px; height: 600px; }
+        .parent { position: absolute; top: 0; width: 100px; padding: 1px; background: #ddd; }
+        .parent::before, .parent::after { content: ""; display: table; }
+        .parent > * { height: 20px; background: #c33; }
+        .edges > * { margin: 15px 0; }
+        .edges > :first-child { margin-top: 0; background: #3a6; }
+        .edges > :last-child { margin-bottom: 0; background: #36c; }
+        .only { left: 120px; }
+        .only > * { margin: 15px 0; }
+        .only > :only-child { margin: 0; background: #3a6; }
+        .nth { left: 240px; }
+        .nth > :nth-child(2n+1) { background: #3a6; }
+        .nth > :nth-last-child(1) { background: #36c; }
+        .filtered { left: 360px; }
+        .filtered > :nth-child(1 of *) { background: #3a6; }
+        .filtered > :nth-last-child(1 of *) { background: #36c; }
+    </style>
+</head>
+<body>
+    <div class="parent edges"><div></div><div></div></div>
+    <div class="parent only"><div></div></div>
+    <div class="parent nth"><div></div><div></div><div></div></div>
+    <div class="parent filtered"><div></div><div></div></div>
+</body>
+</html>

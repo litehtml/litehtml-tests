@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Reference: child indexing excludes generated content</title>
+    <style>
+        body { margin: 0; width: 800px; height: 600px; }
+        .parent { position: absolute; top: 0; width: 100px; padding: 1px; background: #ddd; }
+        .parent > div { height: 20px; background: #c33; }
+        .green { background: #3a6 !important; }
+        .blue { background: #36c !important; }
+        .edges .blue { margin-top: 15px; }
+        .only { left: 120px; }
+        .nth { left: 240px; }
+        .filtered { left: 360px; }
+    </style>
+</head>
+<body>
+    <div class="parent edges"><div class="green"></div><div class="blue"></div></div>
+    <div class="parent only"><div class="green"></div></div>
+    <div class="parent nth"><div class="green"></div><div></div><div class="blue"></div></div>
+    <div class="parent filtered"><div class="green"></div><div class="blue"></div></div>
+</body>
+</html>

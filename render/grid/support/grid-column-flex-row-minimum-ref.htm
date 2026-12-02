@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Reference: intrinsic grid row heights</title>
+    <style>
+        body { margin: 0; width: 800px; height: 600px; }
+        .grid { position: absolute; top: 0; width: 100px; height: 80px; background: #ddd; }
+        .fixed { left: 120px; }
+        .spanning { left: 240px; height: 90px; }
+        .a, .b, .c, .d { position: absolute; width: 50px; }
+        .a { height: 20px; background: #36c; }
+        .b { left: 50px; height: 40px; background: #3a6; }
+        .c { top: 50px; height: 30px; background: #c63; }
+        .d { left: 50px; height: 10px; background: #fc0; }
+        .last { top: 50px; }
+        .spanning .a { height: 90px; }
+        .marker { position: absolute; top: 80px; width: 100px; height: 10px; background: #639; }
+        .spanning .marker { top: 90px; }
+        .collapsed { left: 360px; height: 60px; }
+        .inner { position: absolute; top: 20px; width: 100px; height: 20px; background: #3a6; }
+        .collapsed .marker { top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="grid"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d last"></div><div class="marker"></div></div>
+    <div class="grid fixed"><div class="a"></div><div class="d"></div><div class="marker"></div></div>
+    <div class="grid spanning"><div class="a"></div><div class="d"></div><div class="d last"></div><div class="marker"></div></div>
+    <div class="grid collapsed"><div class="inner"></div><div class="marker"></div></div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Grid rows must not inflate a column flex page's minimum height</title>
+    <link rel="match" href="support/grid-column-flex-page-height-ref.htm">
+    <style>
+        body { margin: 0; width: 800px; height: 600px; }
+        .page { display: flex; flex-direction: column; width: 200px; min-height: 200px; float: left; margin-right: 20px; }
+        .tall { min-height: 120px; }
+        .header { display: grid; grid-template-columns: 100px 100px; }
+        .header > div { height: 40px; background: #36c; }
+        .main { flex-grow: 1; background: #ddd; }
+        .no-grow .main { flex-grow: 0; }
+        .heading { height: 20px; margin-top: 10px; background: #fc0; }
+        .images { display: grid; grid-template-columns: 100px 100px; }
+        .large { grid-row: span 2; height: 60px; background: #3a6; }
+        .small { height: 30px; background: #c63; }
+        .footer { height: 20px; background: #639; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header"><div></div><div></div></div>
+        <div class="main">
+            <div class="heading"></div>
+            <div class="images"><div class="large"></div><div class="small"></div><div class="small"></div></div>
+        </div>
+        <div class="footer"></div>
+    </div>
+    <div class="page tall">
+        <div class="header"><div></div><div></div></div>
+        <div class="main">
+            <div class="heading"></div>
+            <div class="images"><div class="large"></div><div class="small"></div><div class="small"></div></div>
+        </div>
+        <div class="footer"></div>
+    </div>
+    <div class="page no-grow">
+        <div class="header"><div></div><div></div></div>
+        <div class="main">
+            <div class="heading"></div>
+            <div class="images"><div class="large"></div><div class="small"></div><div class="small"></div></div>
+        </div>
+        <div class="footer"></div>
+    </div>
+</body>
+</html>

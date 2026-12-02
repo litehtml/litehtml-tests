@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Reference: grid column flex page heights</title>
+    <style>
+        body { margin: 0; width: 800px; height: 600px; }
+        .page { position: absolute; top: 0; width: 200px; height: 200px; background: #ddd; }
+        .tall { left: 220px; height: 150px; }
+        .no-grow { left: 440px; background: white; }
+        .no-grow .content { height: 90px; background: #ddd; }
+        .no-grow .footer { top: 130px; bottom: auto; }
+        .header { height: 40px; background: #36c; }
+        .heading { position: absolute; top: 50px; width: 200px; height: 20px; background: #fc0; }
+        .large { position: absolute; top: 70px; width: 100px; height: 60px; background: #3a6; }
+        .small { position: absolute; left: 100px; top: 70px; width: 100px; height: 60px; background: #c63; }
+        .footer { position: absolute; bottom: 0; width: 200px; height: 20px; background: #639; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header"></div><div class="heading"></div>
+        <div class="large"></div><div class="small"></div><div class="footer"></div>
+    </div>
+    <div class="page tall">
+        <div class="header"></div><div class="heading"></div>
+        <div class="large"></div><div class="small"></div><div class="footer"></div>
+    </div>
+    <div class="page no-grow">
+        <div class="header"></div><div class="content"></div><div class="heading"></div>
+        <div class="large"></div><div class="small"></div><div class="footer"></div>
+    </div>
+</body>
+</html>
