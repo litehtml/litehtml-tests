@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Specified image widths retain compressible percentage max-width minimums</title>
+<link rel="match" href="support/image-percentage-max-width-specified-ref.htm">
+<style>
+body { margin: 0; font-size: 0; }
+.case { width: 100px; margin-bottom: 10px; background: #ccc; }
+.container { display: table; }
+.link { display: inline-block; vertical-align: top; }
+img { display: block; height: auto; max-width: 100%; }
+.css-width { width: 300px; }
+.smaller { width: 120px; }
+.minimum { min-width: 140px; }
+.maximum { width: max-content; }
+.fixed { max-width: 80px; }
+</style>
+<div class="case"><div class="container"><a class="link"><img width="300" height="150" src="flex/support/blue-200x100.png"></a></div></div>
+<div class="case"><a class="link"><img class="css-width" src="flex/support/blue-200x100.png"></a></div>
+<div class="case"><div class="container"><a class="link"><img class="smaller" src="flex/support/blue-200x100.png"></a></div></div>
+<div class="case"><div class="container"><a class="link"><img class="css-width minimum" src="flex/support/blue-200x100.png"></a></div></div>
+<div class="case maximum"><a class="link"><img class="smaller" src="flex/support/blue-200x100.png"></a></div>
+<div class="case"><div class="container"><a class="link"><img class="fixed" src="flex/support/blue-200x100.png"></a></div></div>

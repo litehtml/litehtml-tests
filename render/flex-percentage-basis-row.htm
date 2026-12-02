@@ -1,0 +1,27 @@
+<!doctype html>
+<title>Row percentage flex bases use the resolved inner container width</title>
+<link rel="match" href="support/flex-percentage-basis-row-ref.htm">
+<style>
+body { margin: 0; }
+.case { width: 320px; margin-bottom: 10px; }
+.container { display: flex; background: #ccc; }
+.item { flex: 0 0 50%; min-width: 0; height: 24px; box-sizing: border-box; border: solid #000; border-width: 0 4px; background: #0c0; }
+.item + .item { background: #00c; }
+.percentage { width: 75%; }
+.padded { width: 320px; box-sizing: border-box; padding: 16px; border: 4px solid #888; }
+.maximum { max-width: 240px; }
+.calculated .item { flex-basis: calc(25% + 20px); }
+.calculated .item + .item { flex-basis: calc(75% - 20px); }
+.controls .item { flex-basis: 80px; }
+.controls .auto { flex-basis: auto; width: 80px; }
+.controls .content { flex-basis: content; }
+.intrinsic { width: 72px; height: 24px; }
+.inline { display: inline-flex; vertical-align: top; }
+</style>
+<div class="case"><div class="container"><div class="item"></div><div class="item"></div></div></div>
+<div class="case"><div class="container percentage"><div class="item"></div><div class="item"></div></div></div>
+<div class="case"><div class="container padded"><div class="item"></div><div class="item"></div></div></div>
+<div class="case"><div class="container maximum"><div class="item"></div><div class="item"></div></div></div>
+<div class="case"><div class="container calculated"><div class="item"></div><div class="item"></div></div></div>
+<div class="case"><div class="container controls"><div class="item"></div><div class="item auto"></div><div class="item content"><div class="intrinsic"></div></div></div></div>
+<div class="case"><div class="container inline"><div class="item"><div class="intrinsic"></div></div><div class="item"><div class="intrinsic"></div></div></div></div>

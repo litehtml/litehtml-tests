@@ -99,9 +99,41 @@ maximum widths allow replaced content to shrink while retaining padding,
 margins, and an explicit minimum width in its min-content contribution.
 Fixed maximum widths and max-content sizing remain unchanged.
 
-Both use fixed 800x600 viewports and independent explicit-size reference pages
+`render/image-percentage-max-width-specified.htm` checks that an explicit
+CSS width or HTML width attribute does not overwrite that compressible
+min-content contribution. It covers table/inline-block ancestors, widths
+larger and smaller than the natural image width, an explicit minimum width,
+and unchanged max-content and fixed-max-width controls.
+
+All three use fixed 800x600 viewports and independent explicit-size reference pages
 in `render/support/`. Their golden PNGs are generated from those references
 with `build/render2png`; subject/reference geometry was checked in Chrome.
+
+## Percentage flex-basis in row containers
+
+`render/flex-percentage-basis-support-box.htm` reduces the Linuxiac Support Me
+box at two sidebar widths. A non-growing `flex-basis:100%` item with
+`min-width:0`, border-box sizing, padding, and dashed borders must fill its
+auto-width block flex container without collapsing or wrapping one word per line.
+Its percentage-capped, explicitly sized image must also shrink inside its
+table figure and inline-block link instead of covering the box's right border.
+
+`render/flex-percentage-basis-row.htm` checks fractional and calculated
+percentage bases in auto-width, percentage-width, padded border-box, and
+max-width-constrained containers. Fixed, auto, content, and shrink-to-fit
+inline-flex controls preserve the other sizing paths. Percentage bases use the
+container's resolved inner width, even when its CSS width is not an absolute
+length.
+
+Both use fixed 800x600 viewports. Their golden PNGs come from independent
+explicit-width, non-flex reference pages in `render/support/`, rendered with
+`build/render2png`. Subject/reference geometry was cross-checked in Chrome.
+The support-box reference uses integer-pixel image sizes; Chrome's border
+rounding at fractional display scales can differ by less than one pixel.
+The untouched Linuxiac fixture was also checked at actual 1200, 1400, and
+1600px viewports: the support box is 320px wide, matching the sidebar and
+neighboring widgets, with a 268px content width after padding and borders
+and a 268x134px image contained within it.
 
 ## Custom-property initial values and constrained content
 

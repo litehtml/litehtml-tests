@@ -1,0 +1,24 @@
+<!doctype html>
+<title>A percentage flex basis fills an auto-width sidebar container</title>
+<link rel="match" href="support/flex-percentage-basis-support-box-ref.htm">
+<style>
+body { margin: 0; font: 16px/20px Ahem; }
+.sidebar { display: inline-block; vertical-align: top; width: 320px; margin-right: 20px; }
+.narrow { width: 240px; }
+.neighbor { height: 20px; margin-bottom: 10px; background: #ccc; }
+.columns { display: flex; align-items: flex-start; }
+.box { flex: 0 1 100%; min-width: 0; box-sizing: border-box; padding: 24px; border: 2px dashed #000; background: #cfc; }
+h2, p { margin: 0; font: inherit; }
+h2 { margin-bottom: 20px; }
+figure { display: table; margin: 10px 0 0; }
+a { display: inline-block; vertical-align: top; }
+img { display: block; max-width: 100%; height: auto; }
+</style>
+<div class="sidebar"><div class="neighbor"></div><div class="columns"><div class="box">
+<h2>SUPPORT ME</h2><p>Enjoy the article? A little support keeps the writing going every day.</p>
+<figure><a><img width="300" height="150" src="flex/support/blue-200x100.png"></a></figure>
+</div></div></div>
+<div class="sidebar narrow"><div class="neighbor"></div><div class="columns"><div class="box">
+<h2>SUPPORT ME</h2><p>Enjoy the article? A little support keeps the writing going every day.</p>
+<figure><a><img width="300" height="150" src="flex/support/blue-200x100.png"></a></figure>
+</div></div></div>
