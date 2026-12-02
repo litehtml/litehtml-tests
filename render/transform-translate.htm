@@ -1,0 +1,43 @@
+<!doctype html>
+<title>Translation syntax, units, cascade, and unchanged normal flow</title>
+<style>
+    body { margin: 0; font-size: 16px; }
+    .row { position: relative; width: 240px; height: 32px; background: #ddd; }
+    .box { position: absolute; left: 40px; top: 8px; width: 40px; height: 16px; background: #36c; }
+    .x { transform: translateX(20px); }
+    .y { transform: translateY(-4px); }
+    .xy { transform: translate(20px, 4px); }
+    .single { transform: translate(50%); }
+    .percent { margin-left: 10px; transform: translate(-50%, 50%); }
+    .chain { transform: translateX(50%) translateY(-25%) translate(4px, 2px); }
+    .units { transform: translate(1em, .25em); }
+    .math { --shift: 50%; transform: translate(calc(var(--shift) - 4px), calc(50% - 4px)); }
+    .none { transform: translateX(20px); transform: none; }
+    .invalid { transform: translateX(20px); transform: translate(10px 20px); }
+    .unsupported { transform: translateX(20px); transform: translateY(8px) rotate(45deg); }
+    .arity { transform: translateX(20px); transform: translateY(2px, 3px); }
+    .unitless { transform: translateX(20px); transform: translateX(5); }
+    .zero { transform: translate(0, 0); }
+    .flow { position: static; transform: translateX(40px); }
+    .next { width: 40px; height: 16px; background: #080; }
+    .inline { transform: translateX(40px); background: #36c; }
+    .inherit { transform: translateX(20px); }
+    .inherit .box { transform: inherit; }
+</style>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box y"></div></div>
+<div class="row"><div class="box xy"></div></div>
+<div class="row"><div class="box single"></div></div>
+<div class="row"><div class="box percent"></div></div>
+<div class="row"><div class="box chain"></div></div>
+<div class="row"><div class="box units"></div></div>
+<div class="row"><div class="box math"></div></div>
+<div class="row"><div class="box none"></div></div>
+<div class="row"><div class="box invalid"></div></div>
+<div class="row"><div class="box unsupported"></div></div>
+<div class="row"><div class="box arity"></div></div>
+<div class="row"><div class="box unitless"></div></div>
+<div class="row"><div class="box zero"></div></div>
+<div class="row"><div class="box flow"></div><div class="next"></div></div>
+<div class="row"><span class="inline">&nbsp;&nbsp;</span></div>
+<div class="row inherit"><div class="box"></div></div>

@@ -1,0 +1,35 @@
+<!doctype html>
+<title>Reference: explicit offsets without transforms</title>
+<style>
+    body { margin: 0; font-size: 16px; }
+    .row { position: relative; width: 240px; height: 32px; background: #ddd; }
+    .box { position: absolute; left: 40px; top: 8px; width: 40px; height: 16px; background: #36c; }
+    .x { left: 60px; }
+    .y { top: 4px; }
+    .xy { left: 60px; top: 12px; }
+    .percent { left: 30px; top: 16px; }
+    .chain { left: 64px; top: 6px; }
+    .units { left: 56px; top: 12px; }
+    .math { left: 56px; top: 12px; }
+    .flow { position: relative; left: 40px; top: 0; }
+    .next { width: 40px; height: 16px; background: #080; }
+    .inline { background: #36c; }
+    .inherit { left: 20px; }
+</style>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box y"></div></div>
+<div class="row"><div class="box xy"></div></div>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box percent"></div></div>
+<div class="row"><div class="box chain"></div></div>
+<div class="row"><div class="box units"></div></div>
+<div class="row"><div class="box math"></div></div>
+<div class="row"><div class="box"></div></div>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box x"></div></div>
+<div class="row"><div class="box"></div></div>
+<div class="row"><div class="box flow"></div><div class="next"></div></div>
+<div class="row"><span class="inline">&nbsp;&nbsp;</span></div>
+<div class="row inherit"><div class="box x"></div></div>

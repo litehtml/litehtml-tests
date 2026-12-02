@@ -1,5 +1,5 @@
 {
-  "tests": 7331,
+  "tests": 7334,
   "name": "AllTests",
   "testsuites": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "name": "render_test",
-      "tests": 7330,
+      "tests": 7333,
       "testsuite": [
         {
           "name": "_\/0",
@@ -43994,6 +43994,24 @@
         {
           "name": "_\/7329",
           "value_param": "\"top_bottom_va2.html\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7330",
+          "value_param": "\"transform-search-icon.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7331",
+          "value_param": "\"transform-translate-context.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/7332",
+          "value_param": "\"transform-translate.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         }

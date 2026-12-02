@@ -68,6 +68,28 @@ This workflow fetches a pinned commit of this repository, so it does not use
 local or newly published changes until the pin is updated. Build this checkout
 directly as described above to test local changes.
 
+## Translation and search-icon alignment regressions
+
+`render/transform-search-icon.htm` reduces the Harvard search field's
+`top:50%; transform:translateY(-50%)` centering. It covers different field/icon
+sizes, auto-height wrappers, padding/borders, and a custom-property/math offset.
+
+`render/transform-translate.htm` covers 2D translation syntax, lengths,
+percentages, relative units, math, chained functions, inheritance, unchanged
+normal flow, and `none`/invalid-declaration controls. Its unsupported-function
+case checks litehtml's translation-only scope: a mixed translation/rotation list
+is ignored entirely, rather than partly applied. Chrome supports rotation, so
+that one case is intentionally excluded from subject/reference geometry checks.
+
+`render/transform-translate-context.htm` covers nested translation, clipping,
+stacking, and absolute/fixed descendants of transformed containing blocks,
+including zero translations and padded/bordered ancestors.
+
+All three use independent, explicitly positioned reference pages in
+`render/support/`, without transforms. Generate their golden PNGs from those
+references with `build/render2png`. Supported-case subject/reference geometry
+was cross-checked in Chrome.
+
 ## Linuxiac header layout regressions
 
 `render/container-auto-margins.htm` covers horizontal auto margins on block-level

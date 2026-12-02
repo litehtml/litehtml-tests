@@ -1,0 +1,28 @@
+<!doctype html>
+<title>Reference: positioned descendants and explicit offsets</title>
+<style>
+    body { margin: 0; }
+    .row { position: relative; height: 70px; width: 240px; background: #ddd; }
+    .parent { position: relative; left: 24px; top: 8px; width: 80px; height: 48px; background: #aaa; z-index: 0; }
+    .child { position: relative; left: 20px; top: 10px; width: 40px; height: 20px; background: #36c; z-index: 0; }
+    .clip { overflow: hidden; width: 60px; height: 36px; }
+    .clip .child { left: 40px; top: 24px; }
+    .positioned { position: absolute; left: 4px; top: 4px; width: 20px; height: 16px; background: #080; }
+    .fixed { left: 32px; }
+    .zero { left: 0; top: 0; }
+    .intermediate { position: relative; margin-left: 8px; top: 8px; }
+    .intermediate .fixed { left: 24px; top: -4px; }
+    .overlap { position: relative; top: -32px; left: 40px; width: 40px; height: 20px; background: #080; }
+    .high { z-index: 20; }
+    .clipper { width: 60px; height: 36px; overflow: hidden; }
+    .padded { padding: 4px; border: 2px solid #000; }
+    .narrow { width: 8px; height: 8px; }
+</style>
+<div class="row"><div class="parent"><div class="child"></div></div></div>
+<div class="row"><div class="parent clip"><div class="child"></div></div></div>
+<div class="row"><div class="parent"><div class="positioned"></div><div class="positioned fixed"></div></div></div>
+<div class="row"><div class="parent zero"><div class="intermediate"><div class="positioned fixed"></div></div></div></div>
+<div class="row"><div class="parent"><div class="child high"></div></div><div class="overlap"></div></div>
+<div class="row"><div class="clipper"><div class="parent"><div class="child"></div></div></div></div>
+<div class="row"><div class="parent padded"><div class="positioned"></div><div class="positioned fixed"></div></div></div>
+<div class="row"><div class="parent"><div class="intermediate narrow"><div class="positioned fixed"></div></div></div></div>

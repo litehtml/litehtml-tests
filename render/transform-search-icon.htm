@@ -1,0 +1,18 @@
+<!doctype html>
+<title>Search icons centered using percentage translations</title>
+<style>
+    body { margin: 0; }
+    .field { position: relative; width: 256px; margin: 16px; overflow: hidden; }
+    .input { height: 32px; background: #ddd; }
+    .icon { position: absolute; top: 50%; left: 8px; width: 20px; height: 20px;
+            background: #36c; transform: translateY(-50%); }
+    .large .input { height: 48px; }
+    .large .icon { width: 24px; height: 24px; }
+    .outlined .input { height: 60px; }
+    .outlined .icon { padding: 3px; border: 2px solid #000; margin-top: 0; }
+    .calculated .icon { --shift: -50%; transform: translateY(calc(var(--shift) + 0px)); }
+</style>
+<div class="field"><div class="input"></div><span class="icon"></span></div>
+<div class="field large"><div class="input"></div><span class="icon"></span></div>
+<div class="field outlined"><div class="input"></div><span class="icon"></span></div>
+<div class="field calculated"><div class="input"></div><span class="icon"></span></div>
