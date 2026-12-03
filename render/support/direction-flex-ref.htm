@@ -1,0 +1,33 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.host { position: absolute; width: 180px; height: 60px; background: #ddd; }
+.item { position: absolute; height: 20px; }
+.a { width: 30px; background: #d33; }
+.b { width: 40px; background: #3a3; }
+#row { left: 10px; top: 10px; }
+#row .a { left: 150px; }
+#row .b { left: 105px; }
+#reverse { left: 210px; top: 10px; }
+#reverse .a { left: 0; }
+#reverse .b { left: 35px; }
+#physical { left: 410px; top: 10px; }
+#physical .a { left: 45px; }
+#physical .b { left: 0; }
+#column { left: 10px; top: 90px; }
+#column .a { left: 150px; }
+#column .b { left: 140px; top: 25px; }
+#wrapped { left: 210px; top: 90px; height: 50px; }
+#wrapped .item { height: 30px; }
+#wrapped .a { left: 0; }
+#wrapped .b { left: 40px; }
+#wrapped .c { left: 90px; width: 50px; background: #36c; }
+#positioned { left: 410px; top: 90px; }
+#positioned .item { left: 155px; top: 25px; width: 25px; height: 10px; background: #36c; }
+</style>
+<div class="host" id="row"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="reverse"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="physical"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="column"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="wrapped"><div class="item a"></div><div class="item b"></div><div class="item c"></div></div>
+<div class="host" id="positioned"><div class="item"></div></div>

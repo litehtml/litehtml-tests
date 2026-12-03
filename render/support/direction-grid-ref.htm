@@ -1,0 +1,28 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.host { position: absolute; width: 180px; height: 70px; background: #ddd; }
+.item { position: absolute; top: 0; height: 20px; }
+.a { width: 30px; background: #d33; }
+.b { width: 50px; background: #3a3; }
+.c { width: 40px; background: #36c; }
+#automatic { left: 10px; top: 10px; }
+#automatic .a { left: 150px; }
+#automatic .b { left: 95px; }
+#automatic .c { left: 50px; }
+#automatic .span { left: 125px; top: 25px; width: 20px; background: #d3a; }
+#physical { left: 210px; top: 10px; }
+#physical .a { left: 100px; }
+#physical .b { left: 45px; }
+#physical .c { left: 0; }
+#self { left: 410px; top: 10px; }
+#self .item { left: 150px; width: 15px; background: #d33; }
+#parent { left: 10px; top: 100px; }
+#parent .item { left: 95px; width: 50px; background: #d3a; }
+</style>
+<div class="host" id="automatic">
+  <div class="item a"></div><div class="item b"></div><div class="item c"></div><div class="item span"></div>
+</div>
+<div class="host" id="physical"><div class="item a"></div><div class="item b"></div><div class="item c"></div></div>
+<div class="host" id="self"><div class="item"></div></div>
+<div class="host" id="parent"><div class="item"></div></div>

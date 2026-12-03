@@ -1,0 +1,28 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+table { position: absolute; top: 10px; width: 136px; table-layout: fixed; border-spacing: 4px; background: #ddd; }
+col.first { width: 30px; }
+col.second { width: 40px; }
+col.third { width: 50px; }
+td { padding: 0; height: 20px; }
+.a { background: #d33; }
+.b { background: #3a3; }
+.c { background: #36c; }
+.d { background: #d3a; }
+.e { background: #e90; }
+#rtl { left: 10px; }
+#ltr { left: 170px; }
+</style>
+<table id="rtl" dir="RTL">
+  <colgroup><col class="first"><col class="second"><col class="third"></colgroup>
+  <tbody>
+    <tr><td class="a"></td><td class="b"></td><td class="c"></td></tr>
+    <tr><td class="d" colspan="2"></td><td class="e" rowspan="2"></td></tr>
+    <tr><td class="a"></td><td class="b"></td></tr>
+  </tbody>
+</table>
+<table id="ltr" dir="rtl" style="direction:ltr">
+  <colgroup><col class="first"><col class="second"><col class="third"></colgroup>
+  <tbody><tr><td class="a"></td><td class="b"></td><td class="c"></td></tr></tbody>
+</table>

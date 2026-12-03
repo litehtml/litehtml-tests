@@ -109,6 +109,28 @@ under test. Their golden images come from those references through `render2png`.
 The geometry was cross-checked against Chrome; only border-corner antialiasing
 differs in the margin test.
 
+## Horizontal direction regressions
+
+`render/direction-flex.htm`, `render/direction-grid.htm`, `render/direction-table.htm`, and
+`render/direction-logical.htm` cover RTL layout, LTR overrides, and logical/physical property
+precedence. Their goldens come from independent positioned reference pages in `render/support/`;
+subject and reference images were cross-checked in Chrome. Text and vertical writing are excluded.
+Scrolling, collapsed borders, positioned grid areas, and dynamic direction changes are covered by
+the litehtml native tests.
+
+## Physical overflow regressions
+
+`render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed
+values, shorthand order and validation, cascade and custom-property substitution, float
+containment with `clip` versus `hidden`, and flex/grid automatic minimum sizing on each axis.
+`render/overflow-axes-wheel.htm` sends a diagonal wheel event to an `overlay`/`clip` box and checks
+that only the horizontal axis scrolls.
+Generate the 800x600 goldens by rendering the explicit-geometry references in `render/support/`.
+
+Two existing goldens reflect the new behavior: `css21/fixed-table-layout-009.htm` clips text
+at the padding edge, and `css-grid/grid-items/grid-item-minimum-size-single-axis-scroll-container.html`
+no longer includes an extra 100px of blank height from the scrollable grid row.
+
 ## Percentage max-width image regressions
 
 `render/image-percentage-max-width-flex.htm` reduces the Linuxiac article-list

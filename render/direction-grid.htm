@@ -1,0 +1,24 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.host { position: absolute; width: 180px; height: 70px; display: grid; direction: rtl;
+        grid-template-columns: 30px 50px 40px; grid-template-rows: 20px 20px; gap: 5px;
+        justify-content: start; align-content: start; background: #ddd; }
+.a { background: #d33; }
+.b { background: #3a3; }
+.c { background: #36c; }
+#automatic { left: 10px; top: 10px; }
+#automatic .span { grid-column: 2 / 4; width: 20px; justify-self: start; background: #d3a; }
+#physical { left: 210px; top: 10px; justify-content: left; }
+#self { left: 410px; top: 10px; }
+#self .item { width: 15px; direction: ltr; justify-self: self-start; background: #d33; }
+#parent { left: 10px; top: 100px; }
+#parent .sub { display: grid; direction: ltr; grid-column: 1 / 3; grid-template-columns: subgrid; }
+#parent .sub > div { grid-column: 1; background: #d3a; }
+</style>
+<div class="host" id="automatic">
+  <div class="a"></div><div class="b"></div><div class="c"></div><div class="span"></div>
+</div>
+<div class="host" id="physical"><div class="a"></div><div class="b"></div><div class="c"></div></div>
+<div class="host" id="self"><div class="item"></div></div>
+<div class="host" id="parent"><div class="sub"><div></div></div></div>

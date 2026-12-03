@@ -1,0 +1,24 @@
+<!doctype html>
+<style>
+body { margin: 0; }
+.host { position: absolute; width: 180px; height: 60px; display: flex; direction: rtl; gap: 5px; background: #ddd; }
+.item { flex: none; height: 20px; }
+.a { width: 30px; background: #d33; }
+.b { width: 40px; background: #3a3; }
+#row { left: 10px; top: 10px; }
+#reverse { left: 210px; top: 10px; flex-direction: row-reverse; }
+#physical { left: 410px; top: 10px; justify-content: left; }
+#column { left: 10px; top: 90px; flex-direction: column; align-items: flex-start; }
+#wrapped { left: 210px; top: 90px; height: 50px; flex-direction: column; flex-wrap: wrap-reverse;
+           align-content: flex-start; align-items: flex-start; row-gap: 5px; column-gap: 10px; }
+#wrapped .item { height: 30px; }
+#wrapped .c { width: 50px; background: #36c; }
+#positioned { left: 410px; top: 90px; align-items: center; justify-content: flex-start; }
+#positioned .item { position: absolute; width: 25px; height: 10px; background: #36c; }
+</style>
+<div class="host" id="row"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="reverse"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="physical"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="column"><div class="item a"></div><div class="item b"></div></div>
+<div class="host" id="wrapped"><div class="item a"></div><div class="item b"></div><div class="item c"></div></div>
+<div class="host" id="positioned"><div class="item"></div></div>

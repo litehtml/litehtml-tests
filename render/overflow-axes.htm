@@ -1,0 +1,80 @@
+<!doctype html>
+<title>Physical overflow longhands and shorthand</title>
+<link rel="help" href="https://drafts.csswg.org/css-overflow-3/#overflow-control">
+<link rel="match" href="support/overflow-axes-ref.htm">
+<style>
+body { margin: 0 }
+.case {
+    position: absolute;
+    width: 48px;
+    height: 40px;
+    padding: 8px;
+    border: 4px solid transparent;
+}
+.case div {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 90px;
+    height: 72px;
+    background: #24854a;
+}
+.x { overflow-x: clip; border-radius: 24px }
+.y { overflow: visible clip; border-radius: 24px }
+.both { overflow: clip }
+.paired-visible { overflow-x: hidden }
+.paired-clip { overflow: clip auto }
+.invalid {
+    overflow: visible clip;
+    overflow: clip bogus;
+    overflow-x: scroll hidden;
+    overflow: no-content;
+    overflow: no-display;
+}
+.custom { --axes: clip visible; overflow: var(--axes); overflow-x: visible }
+.initial { overflow-x: clip; overflow: initial }
+.unset { overflow: hidden; overflow-x: unset; overflow-y: initial }
+.order { overflow-y: clip; overflow: clip visible !important; overflow-x: visible }
+.priority { overflow-y: clip !important; overflow: visible }
+.invalid-custom { --axes: clip bogus; overflow: clip; overflow: var(--axes) }
+
+.float-case { position: absolute; top: 236px; width: 48px }
+.float-case .box { background: #24854a }
+.float-case i { float: left; width: 12px; height: 24px; background: #24618b }
+.float-case b { display: block; width: 8px; height: 4px; background: #222 }
+.float-case .after { clear: both }
+
+.sizing { position: absolute; top: 306px; width: 24px; height: 24px }
+.col { display: flex; flex-direction: column }
+.row { display: flex }
+.grid { display: grid }
+.item { background: #24854a }
+.item div { width: 40px; height: 40px }
+</style>
+<div class="case x" style="left:16px; top:16px"><div></div></div>
+<div class="case y" style="left:136px; top:16px"><div></div></div>
+<div class="case both" style="left:256px; top:16px"><div></div></div>
+<div class="case paired-visible" style="left:376px; top:16px"><div></div></div>
+<div class="case paired-clip" style="left:496px; top:16px"><div></div></div>
+<div class="case invalid" style="left:616px; top:16px"><div></div></div>
+
+<div class="case custom" style="left:16px; top:126px"><div></div></div>
+<div class="case initial" style="left:136px; top:126px"><div></div></div>
+<div class="case unset" style="left:256px; top:126px"><div></div></div>
+<div class="case order" style="left:376px; top:126px"><div></div></div>
+<div class="case priority" style="left:496px; top:126px"><div></div></div>
+<div class="case invalid-custom" style="left:616px; top:126px"><div></div></div>
+
+<div class="float-case" style="left:20px">
+    <div class="box" style="overflow: clip"><i></i></div><b class="after"></b>
+</div>
+<div class="float-case" style="left:140px">
+    <div class="box" style="overflow-y: hidden"><i></i></div><b class="after"></b>
+</div>
+
+<div class="sizing col" style="left:20px"><div class="item" style="overflow:auto clip"><div></div></div></div>
+<div class="sizing col" style="left:80px"><div class="item" style="overflow:clip auto"><div></div></div></div>
+<div class="sizing row" style="left:140px"><div class="item" style="overflow:auto clip"><div></div></div></div>
+<div class="sizing row" style="left:200px"><div class="item" style="overflow:clip auto"><div></div></div></div>
+<div class="sizing grid" style="left:260px"><div class="item" style="overflow:auto clip"><div></div></div></div>
+<div class="sizing grid" style="left:320px"><div class="item" style="overflow:clip auto"><div></div></div></div>

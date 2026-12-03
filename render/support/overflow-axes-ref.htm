@@ -1,0 +1,39 @@
+<!doctype html>
+<title>Physical overflow reference</title>
+<style>
+body { margin: 0 }
+div { position: absolute; width: 90px; height: 72px; background: #24854a }
+.w { width: 64px }
+.h { height: 56px }
+.blue { width: 12px; height: 24px; background: #24618b }
+.float-bg { width: 48px; height: 24px }
+.after { width: 8px; height: 4px; background: #222 }
+.sizing { top: 306px; width: 24px; height: 24px }
+.tall { height: 40px }
+.wide { width: 40px }
+</style>
+<div class="w" style="left:20px; top:20px"></div>
+<div class="h" style="left:140px; top:20px"></div>
+<div class="w h" style="left:260px; top:20px"></div>
+<div class="w h" style="left:380px; top:20px"></div>
+<div class="w h" style="left:500px; top:20px"></div>
+<div class="h" style="left:620px; top:20px"></div>
+
+<div style="left:20px; top:130px"></div>
+<div style="left:140px; top:130px"></div>
+<div style="left:260px; top:130px"></div>
+<div class="w" style="left:380px; top:130px"></div>
+<div class="h" style="left:500px; top:130px"></div>
+<div style="left:620px; top:130px"></div>
+
+<div class="float-bg" style="left:140px; top:236px"></div>
+<div class="blue" style="left:140px; top:236px"></div>
+<div class="after" style="left:20px; top:260px"></div>
+<div class="after" style="left:140px; top:260px"></div>
+
+<div class="sizing tall" style="left:20px"></div>
+<div class="sizing" style="left:80px"></div>
+<div class="sizing" style="left:140px"></div>
+<div class="sizing wide" style="left:200px"></div>
+<div class="sizing tall" style="left:260px"></div>
+<div class="sizing wide" style="left:320px"></div>
