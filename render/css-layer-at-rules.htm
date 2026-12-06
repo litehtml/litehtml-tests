@@ -1,0 +1,68 @@
+<!doctype html>
+<style>
+/* @layer statements are allowed before @import and keep the imports allowed. */
+@layer imported, later, base, nested.outer;
+@import url("support/css-layer-blue.css") layer(imported);
+@import url("support/css-layer-red.css") layer(later);
+@import url("support/css-layer-base-blue.css") layer( base );
+@import url("support/css-layer-anon-blue.css") layer;
+@import url("support/css-layer-plain-blue.css");
+@import url("support/css-layer-dotted-blue.css") layer(nested.outer);
+</style>
+<style>
+body { margin: 4px; }
+.case { width: 760px; height: 34px; margin: 4px 0; font: 14px serif; }
+
+/* The later import layer wins: a green rule added later to the earlier imported layer loses. */
+@layer imported { .imp-order { background: rgb(160, 255, 160); } }
+
+/* Same layer as the import: the later rule wins. */
+@layer base { .imp-base { background: rgb(160, 255, 160); } }
+
+/* A block in a new anonymous layer comes after the anonymous layer of the import. */
+@layer { .imp-anon { background: rgb(255, 160, 160); } }
+
+/* The dotted import layer is the same layer as the nested block, the block is later. */
+@layer nested { @layer outer { .imp-dotted { background: rgb(160, 255, 160); } } }
+
+/* Unlayered imported rules beat layered rules. */
+@layer x { .imp-plain { background: rgb(255, 160, 160); } }
+
+/* A layer declared inside a matching @media takes part in the global order. */
+@media screen { @layer mfirst { .a1 { background: rgb(255, 160, 160); } } }
+@layer msecond { .a1 { background: rgb(160, 255, 160); } }
+
+/* A layer declared inside a matching @supports takes part in the global order. */
+@supports (display: block) { @layer sfirst { .a2 { background: rgb(255, 160, 160); } } }
+@layer ssecond { .a2 { background: rgb(160, 255, 160); } }
+
+/* A layer inside a non-matching @supports does not apply. */
+@supports (display: nonsense) { @layer nope { .a3 { background: rgb(255, 160, 160); } } }
+.a3 { background: rgb(160, 160, 255); }
+
+/* A @media inside a layer keeps the rules in that layer. */
+@layer mediaLayer { @media screen { .a5 { background: rgb(255, 160, 160); } } }
+@layer media2 { .a5 { background: rgb(160, 255, 160); } }
+
+/* CSS-wide keywords and malformed names invalidate the @layer rule. */
+@layer inherit { .a4 { background: rgb(255, 160, 160); } }
+@layer initial, unset { .a4 { background: rgb(255, 160, 160); } }
+@layer bad name { .a4 { background: rgb(255, 160, 160); } }
+.a4 { background: rgb(160, 255, 160); }
+</style>
+<div class="case imp-order">1. later import layer wins - red</div>
+<div class="case imp-base">2. later rule in the imported layer - green</div>
+<div class="case imp-anon">3. block after an anonymous imported layer - red</div>
+<div class="case imp-dotted">4. dotted import layer equals nested block layer - green</div>
+<div class="case imp-plain">5. unlayered import beats a layered rule - blue</div>
+<div class="case a1">6. layer inside @media - green</div>
+<div class="case a2">7. layer inside @supports - green</div>
+<div class="case a3">8. layer inside a false @supports - blue</div>
+<div class="case a4">9. invalid layer names are ignored - green</div>
+<div class="case a5">10. @media inside a layer keeps the layer - green</div>
+<div class="case imp-late">11. @import after a layer statement is ignored - red</div>
+<style>
+@import url("support/css-layer-late-red.css") layer(first-late);
+@layer between;
+@import url("support/css-layer-late-blue.css") layer(second-late);
+</style>

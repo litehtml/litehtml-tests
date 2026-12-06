@@ -1,0 +1,46 @@
+<!doctype html>
+<style>
+body { margin: 4px; }
+.case { width: 760px; height: 34px; margin: 4px 0; font: 14px serif; }
+
+/* A layer's own rules are sorted after its nested layers (the implicit sub-layer). */
+@layer outer { @layer inner { .n1 { background: rgb(255, 160, 160); } } .n1 { background: rgb(160, 255, 160); } }
+
+/* Nested layers are ordered by declaration. */
+@layer outer2 { @layer first { .n2 { background: rgb(255, 160, 160); } } @layer second { .n2 { background: rgb(160, 255, 160); } } }
+
+/* A dotted layer name creates the same nested layers. */
+@layer outer3 { @layer inner { .n3 { background: rgb(255, 160, 160); } } }
+@layer outer3.inner { .n3 { background: rgb(160, 255, 160); } }
+
+/* A top-level layer can share its name with a nested layer; framework.base sorts after base. */
+@layer base { .n4 { background: rgb(255, 160, 160); } }
+@layer framework { @layer base { .n4 { background: rgb(160, 255, 160); } } }
+
+/* Nested layers of separate anonymous parent layers are different layers. */
+@layer { @layer foo { .n5 { background: rgb(255, 160, 160); } } }
+@layer { @layer foo { .n5 { background: rgb(160, 160, 255); } } }
+
+/* Anonymous layers are ordered like named layers. */
+@layer { .n6 { background: rgb(255, 160, 160); } }
+@layer named { .n6 { background: rgb(160, 255, 160); } }
+
+/* A named layer declared after an anonymous one comes later. */
+@layer { .n7 { background: rgb(160, 255, 160); } }
+@layer named2 { .n7 { background: rgb(255, 160, 160); } }
+
+/* A parent layer's rules win over a more specific rule in its nested layer. */
+@layer outer8 { @layer inner { #n8 { background: rgb(255, 160, 160); } } .n8 { background: rgb(160, 255, 160); } }
+
+/* A layer statement inside a layer declares its nested layers in that order. */
+@layer parent9 { @layer q, r; @layer r { .n9 { background: rgb(255, 160, 160); } } @layer q { .n9 { background: rgb(160, 255, 160); } } }
+</style>
+<div class="case n1">1. parent layer after its nested layer - green</div>
+<div class="case n2">2. nested layers in declaration order - green</div>
+<div class="case n3">3. dotted name is the nested layer - green</div>
+<div class="case n4">4. framework.base is after base - green</div>
+<div class="case n5">5. anonymous parents do not share children - blue</div>
+<div class="case n6">6. later named layer after anonymous - green</div>
+<div class="case n7">7. later named layer after anonymous, named wins - red</div>
+<div class="case n8" id="n8">8. parent layer beats nested #id - green</div>
+<div class="case n9">9. statement inside a layer declares nested order - red</div>

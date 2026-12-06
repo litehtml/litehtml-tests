@@ -1,0 +1,47 @@
+<!doctype html>
+<style>
+body { margin: 4px; }
+.case { width: 760px; height: 34px; margin: 4px 0; font: 14px serif; }
+@layer a, b;
+
+/* For !important declarations the layer order is reversed: the earlier layer wins. */
+@layer a { .i1 { background: rgb(160, 255, 160) !important; } }
+@layer b { .i1 { background: rgb(255, 160, 160) !important; } }
+
+/* Important declarations in a layer beat unlayered important declarations. */
+@layer a { .i2 { background: rgb(160, 255, 160) !important; } }
+.i2 { background: rgb(255, 160, 160) !important; }
+
+/* Important declarations beat normal declarations, whatever the layer order. */
+@layer a { .i3 { background: rgb(160, 255, 160) !important; } }
+@layer b { .i3 { background: rgb(255, 160, 160); } }
+
+/* Inline !important declarations take precedence over layered !important ones. */
+@layer a { .i4 { background: rgb(255, 160, 160) !important; } }
+
+/* Inline normal declarations also win over layered normal declarations. */
+@layer a { .i5 { background: rgb(255, 160, 160); } }
+
+/* Within one layer, specificity and order still apply to important declarations. */
+@layer a { .i6 { background: rgb(255, 160, 160) !important; } .i6 { background: rgb(160, 255, 160) !important; } }
+
+/* Unlayered important declarations beat layered normal declarations. */
+@layer a { .i7 { background: rgb(255, 160, 160); } }
+.i7 { background: rgb(160, 255, 160) !important; }
+
+/* The nested layer is earlier than its parent, so it wins for important declarations. */
+@layer outer { @layer inner { .i8 { background: rgb(255, 160, 160) !important; } } .i8 { background: rgb(160, 255, 160) !important; } }
+
+/* The first of two anonymous layers wins for important declarations. */
+@layer { .i9 { background: rgb(255, 160, 160) !important; } }
+@layer { .i9 { background: rgb(160, 255, 160) !important; } }
+</style>
+<div class="case i1">1. earlier layer wins for important - green</div>
+<div class="case i2">2. layered important beats unlayered important - green</div>
+<div class="case i3">3. important beats normal regardless of layer - green</div>
+<div class="case i4" style="background: rgb(160, 160, 255) !important">4. inline important wins - blue</div>
+<div class="case i5" style="background: rgb(160, 160, 255)">5. inline normal wins - blue</div>
+<div class="case i6">6. order still applies inside a layer - green</div>
+<div class="case i7">7. unlayered important beats layered normal - green</div>
+<div class="case i8">8. nested layer is earlier for important - red</div>
+<div class="case i9">9. first anonymous layer wins for important - red</div>

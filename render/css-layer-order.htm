@@ -1,0 +1,49 @@
+<!doctype html>
+<style>
+body { margin: 4px; }
+.case { width: 760px; height: 34px; margin: 4px 0; font: 14px serif; }
+
+/* https://drafts.csswg.org/css-cascade-5/#layer-ordering */
+@layer reset, theme, components;
+
+/* The later layer wins even when the earlier layer is more specific. */
+@layer theme { #c1 { background: rgb(255, 160, 160); } }
+@layer components { .c1 { background: rgb(160, 255, 160); } }
+
+/* Unlayered declarations win over layered declarations. */
+@layer reset { #c2 { background: rgb(255, 160, 160); } }
+#c2 { background: rgb(160, 160, 255); }
+
+/* Specificity still applies within a layer. */
+@layer theme { #c3 { background: rgb(255, 160, 160); } .c3 { background: rgb(160, 255, 160); } }
+
+/* A layer statement declares the order regardless of the block order. */
+@layer first, second;
+@layer second { .c4 { background: rgb(160, 255, 160); } }
+@layer first { .c4 { background: rgb(255, 160, 160); } }
+
+/* Layers are ordered globally across style sheets: the layer of the later sheet comes last. */
+@layer early { .c5 { background: rgb(255, 160, 160); } }
+
+/* Within one layer the later declaration wins at equal specificity. */
+@layer theme { .c6 { background: rgb(255, 160, 160); } .c6 { background: rgb(160, 255, 160); } }
+
+/* Layers are ordered by their first declaration, not by the layer statement. */
+@layer zeta { .c7 { background: rgb(255, 160, 160); } }
+@layer alpha { .c7 { background: rgb(160, 255, 160); } }
+
+/* components is declared before reset by the statement, so it still wins here. */
+@layer components { .c8 { background: rgb(255, 160, 160); } }
+@layer reset { .c8 { background: rgb(160, 255, 160); } }
+</style>
+<style>
+@layer late { .c5 { background: rgb(160, 160, 255); } }
+</style>
+<div class="case c1" id="c1">1. later layer beats an id in an earlier layer - green</div>
+<div class="case c2" id="c2">2. unlayered beats a layered id - blue</div>
+<div class="case c3" id="c3">3. specificity applies within a layer - red</div>
+<div class="case c4">4. statement order, not block order - green</div>
+<div class="case c5">5. global order across sheets - blue</div>
+<div class="case c6">6. later declaration in one layer - green</div>
+<div class="case c7">7. first declaration orders layers - green</div>
+<div class="case c8">8. layered by the statement, not the block - red</div>
