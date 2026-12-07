@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Colour stop positions: a stop placed at 0 after an earlier stop is fixed up to that stop's
+     position (a hard edge), and stops without a position are spread evenly between their placed
+     neighbours. -->
+<style>
+body { margin: 0; }
+div { width: 200px; height: 40px; margin-bottom: 10px; }
+</style>
+<div style="background: linear-gradient(to right, red 0 50%, blue 0 100%)"></div>
+<div style="background: linear-gradient(to right, red 50%, blue 0)"></div>
+<div style="background: linear-gradient(to right, red 20%, yellow, lime, blue 80%)"></div>
+<div style="background: linear-gradient(to right, red, yellow 0, blue)"></div>
+<div style="background: repeating-linear-gradient(to right, red 0 10px, blue 0 20px)"></div>

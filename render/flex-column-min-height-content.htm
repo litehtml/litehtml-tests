@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- An auto-height column flex container with a min-height grows to fit items taller than that
+     min-height: the items start inside the box and the next block follows the content. -->
+<style>
+body { margin: 0; }
+.col { display: flex; flex-direction: column; min-height: 50px; width: 200px; background: #cccccc; }
+.center { justify-content: center; }
+.end { justify-content: flex-end; }
+.tall { height: 120px; flex-shrink: 0; width: 40px; background: #ff0000; }
+.short { height: 20px; width: 40px; background: #00aa00; }
+.after { height: 10px; width: 200px; background: #0000ff; margin-bottom: 10px; }
+</style>
+<div class="col center"><div class="tall"></div></div><div class="after"></div>
+<div class="col end"><div class="tall"></div></div><div class="after"></div>
+<div class="col center"><div class="short"></div></div><div class="after"></div>
