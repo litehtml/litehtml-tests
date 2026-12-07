@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- An inline-flex box with overflow: hidden keeps the min-content width of its content. Inside a
+     shrink-to-fit flex item it is as wide as its label, not collapsed to its padding. -->
+<style>
+body { margin: 0; font: 16px/20px sans-serif; }
+.row { display: flex; width: 400px; background: #cccccc; margin-bottom: 10px; }
+.grow { flex: 1; min-width: 0; }
+.btn { display: inline-flex; overflow: hidden; background: #ff0000; }
+.padded { padding: 0 12px; }
+.face { flex: 1; white-space: nowrap; background: #ffcc33; }
+</style>
+<div class="row"><div class="grow">text</div><div><div class="btn"><span class="face">Go to the track</span></div></div></div>
+<div class="row"><div class="grow">text</div><div><div class="btn padded"><span class="face">Go to the track</span></div></div></div>
+<div class="row"><div class="grow">text</div><div><div class="btn" style="overflow: visible"><span class="face">Go to the track</span></div></div></div>

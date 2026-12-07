@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- An auto-height grid item with a definite min-height contributes that min-height, not its content,
+     as the minimum of an auto row: in a grid of definite height the row is as tall as the grid
+     (first two), and in an auto-height grid it still fits the content (third). -->
+<style>
+body { margin: 0; }
+.grid { display: grid; width: 90px; background: #cccccc; float: left; margin-right: 10px; }
+.item { background: #ff0000; overflow: hidden; }
+.content { height: 500px; width: 40px; background: #00aa00; }
+</style>
+<div class="grid" style="height: 180px"><div class="item" style="min-height: 0"><div class="content"></div></div></div>
+<div class="grid" style="height: 100px"><div class="item" style="min-height: 120px"><div class="content"></div></div></div>
+<div class="grid"><div class="item" style="min-height: 0"><div class="content"></div></div></div>
