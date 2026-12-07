@@ -179,6 +179,18 @@ The untouched Linuxiac fixture was also checked at actual 1200, 1400, and
 neighboring widgets, with a 268px content width after padding and borders
 and a 268x134px image contained within it.
 
+## Flex percentage content-box sizing
+
+`render/flex-percentage-width-column.htm` reduces the GitHub issues page: a
+column flex container with percentage width, border-box sizing, padding, and
+non-stretched items must resolve a `width:100%` child against its content box,
+not its border box, so the child does not overflow into the padding.
+
+`render/flex-percentage-min-max-row.htm` covers percentage `min-width` and
+`max-width` on row flex items inside a padded border-box container. Both use
+fixed 800x600 viewports. Their golden PNGs are generated with
+`build/render2png`; the geometry was cross-checked in Chrome.
+
 ## Custom-property initial values and constrained content
 
 `render/custom-property-initial.htm` covers the guaranteed-invalid initial value
