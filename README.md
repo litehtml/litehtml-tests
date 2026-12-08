@@ -609,10 +609,19 @@ container:
   `#3366cc` when the element sets `color: #3366cc`;
 - `svg-current-color-hover.htm` — with `:hover` changing `color` from red to blue and the
   mouse positioned over the icon, the golden is blue, proving the container re-parses the
-  SVG for the new computed color.
+  SVG for the new computed color;
+- `svg-fill.htm` — the computed CSS `fill` of the `<svg>` element is applied as the root fill of
+  the image: a stylesheet rule beats `fill="currentColor"` on the element (the `html/test.html` case),
+  an attribute-only `currentColor` follows `color`, `fill` is inherited from an ancestor, an inline
+  style beats the stylesheet, `fill: none` is not painted, inner shapes keep their own fill, an
+  invalid value falls back to the presentation attribute, `fill: url(#grad)` paints a gradient, and
+  an alpha color is applied through `fill-opacity`;
+- `svg-fill-hover.htm` — with `:hover` changing `fill` from red to blue and the mouse positioned
+  over the icon, the golden is blue, proving the container re-parses the SVG for the new fill.
 
 The pages use solid colours and no text, so the goldens do not depend on fonts. The
-viewBox/preserveAspectRatio geometry was cross-checked against headless Chrome.
+viewBox/preserveAspectRatio geometry and the `svg-fill` colours were cross-checked against
+headless Chrome.
 
 ## Logical properties and flex min-height
 

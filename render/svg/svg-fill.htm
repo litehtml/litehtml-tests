@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>CSS fill applies to inline SVG and overrides the fill presentation attribute</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            background: #ffffff;
+            font-size: 0;
+            line-height: 0;
+        }
+
+        svg {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            margin: 8px;
+            vertical-align: top;
+        }
+
+        /* A stylesheet rule beats the fill presentation attribute (html/test.html case). */
+        .rule {
+            fill: #ff0000;
+        }
+
+        .styled {
+            fill: #ff0000;
+        }
+
+        .none {
+            fill: none;
+        }
+
+        .invalid {
+            fill: notacolor;
+        }
+
+        .alpha {
+            fill: rgba(0, 0, 255, 0.5);
+        }
+
+        .host {
+            display: inline-block;
+            fill: #008000;
+        }
+
+        .gradient {
+            fill: url(#grad);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- A stylesheet fill overrides fill="currentColor" and is inherited by the shape. -->
+    <svg class="rule" viewBox="0 0 16 16" fill="currentColor">
+        <rect width="16" height="16" />
+    </svg>
+    <!-- An attribute-only currentColor follows the computed color. -->
+    <svg viewBox="0 0 16 16" fill="currentColor" style="color: #0000ff">
+        <rect width="16" height="16" />
+    </svg>
+    <!-- fill is inherited from an ancestor. -->
+    <div class="host">
+        <svg viewBox="0 0 16 16">
+            <rect width="16" height="16" />
+        </svg>
+    </div>
+    <!-- An inline style beats the stylesheet. -->
+    <svg class="styled" style="fill: #800080" viewBox="0 0 16 16" fill="lime">
+        <rect width="16" height="16" />
+    </svg>
+    <!-- Single-quoted attributes keep their other declarations when the fill is replaced. -->
+    <svg class="rule" viewBox='0 0 16 16' style='fill: #008000; stroke: none' fill='lime'>
+        <rect width='16' height='16' />
+    </svg>
+    <!-- fill: none is not painted. -->
+    <svg class="none" viewBox="0 0 16 16" fill="#ff0000">
+        <rect width="16" height="16" />
+    </svg>
+    <!-- Inner shapes keep their own fill. -->
+    <svg class="rule" viewBox="0 0 16 16">
+        <rect width="16" height="16" fill="#00ffff" />
+    </svg>
+    <!-- An invalid value falls back to the presentation attribute. -->
+    <svg class="invalid" viewBox="0 0 16 16" fill="#ffa500">
+        <rect width="16" height="16" />
+    </svg>
+    <!-- A gradient url comes from CSS. -->
+    <svg class="gradient" viewBox="0 0 16 16">
+        <defs>
+            <linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="0">
+                <stop offset="0" stop-color="#ff0000" />
+                <stop offset="1" stop-color="#0000ff" />
+            </linearGradient>
+        </defs>
+        <rect width="16" height="16" />
+    </svg>
+    <!-- Alpha colors are applied through fill-opacity. -->
+    <svg class="alpha" viewBox="0 0 16 16" fill="#000000">
+        <rect width="16" height="16" />
+    </svg>
+</body>
+
+</html>

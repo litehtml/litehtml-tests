@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>CSS fill follows a hover color change</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            background: #ffffff;
+            font-size: 0;
+            line-height: 0;
+        }
+
+        svg {
+            display: block;
+            width: 16px;
+            height: 16px;
+            fill: #ff0000;
+        }
+
+        svg:hover {
+            fill: #0000ff;
+        }
+    </style>
+</head>
+
+<body>
+    <svg viewBox="0 0 16 16" fill="currentColor">
+        <rect width="16" height="16" />
+    </svg>
+</body>
+
+</html>
