@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- vertical-align in a table cell must be idempotent when the table is laid out more than once
+     in one render: a floated table inside a cell is measured and then laid out again with the
+     cell's laid out children kept (layout cache). apply_vertical_align() then moves the already
+     shifted content a second time, so the header cell is drawn over the rows below (the bug seen
+     in mail newsletters). The paragraph fills its middle/bottom aligned cell, so it must stay at
+     the top; render2png renders twice (bestfit), exercising the repeated layout. -->
+<style>
+body { margin: 0; font: 12px/16px sans-serif; }
+table { border-spacing: 0; margin-bottom: 8px; }
+td { padding: 0; vertical-align: middle; }
+.outer td { border: 1px solid #888; }
+.inner td { border: 1px solid #ccc; }
+.cell { background: #eef; }
+p { margin: 16px 0; border-top: 2px solid #d00; background: #ffd; }
+.row2 { width: 600px; height: 40px; background: #efe; }
+</style>
+<div>middle aligned cell of a floated table</div>
+<table class="outer"><tr><td>
+<div><table class="inner" align="left">
+<tr><td class="cell"><p></p></td></tr>
+<tr><td class="row2">row two</td></tr>
+</table></div>
+</td></tr></table>
+<div>bottom aligned cell of a floated table</div>
+<table class="outer"><tr><td style="vertical-align: bottom">
+<div><table class="inner" align="left">
+<tr><td class="cell"><p></p></td></tr>
+<tr><td class="row2">row two</td></tr>
+</table></div>
+</td></tr></table>

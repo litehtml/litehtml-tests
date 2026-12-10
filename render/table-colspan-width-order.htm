@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The minimum and maximum widths of cells spanning several columns are distributed narrowest
+     span first (grid order otherwise), so a wide span only adds what its columns still lack.
+     Table 1: a colspan=4 cell of 400px over a colspan=2 cell of 300px makes a 400px table (it was
+     500px wide when the widths were distributed in grid order: the wide span was spread over all
+     four columns first, then the narrow one added to two of them again).
+     Table 2: the same with colspan=8 over colspan=2 (the image cell over a price cell of a mail
+     newsletter). Table 3: equal spans stay in grid order; the first row's 300px wins and the
+     table is 300px wide, the second row is 200px inside it. -->
+<style>
+body { margin: 0; font: 12px/16px sans-serif; }
+table { border-spacing: 0; margin-bottom: 12px; }
+td { padding: 0; }
+td div { height: 20px; }
+.w400 { width: 400px; background: #4a90d9; }
+.w300 { width: 300px; background: #d9a04a; }
+.w200 { width: 200px; background: #7ac47a; }
+.sp { background: #cde; }
+.pad { background: #eee; }
+</style>
+<table><tr><td colspan="4" class="sp"><div class="w400"></div></td></tr>
+<tr><td colspan="2" class="sp"><div class="w300"></div></td><td class="pad"></td><td class="pad"></td></tr></table>
+<table><tr><td colspan="8" class="sp"><div class="w400"></div></td></tr>
+<tr><td colspan="2" class="sp"><div class="w300"></div></td><td class="pad"></td><td class="pad"></td><td class="pad"></td><td class="pad"></td><td class="pad"></td><td class="pad"></td></tr></table>
+<table><tr><td colspan="2" class="sp"><div class="w300"></div></td><td class="pad"></td><td class="pad"></td></tr>
+<tr><td colspan="2" class="sp"><div class="w200"></div></td><td class="pad"></td><td class="pad"></td></tr></table>

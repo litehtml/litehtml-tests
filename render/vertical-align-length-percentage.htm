@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- vertical-align: <length-percentage> (CSS 2.1 10.8.1) raises an inline box above the baseline
+     and a negative value lowers it. A percentage is of the element's own line-height, a length of
+     its own font (em). A raised box makes its line taller, like any box above the line's strut.
+     Table cells still align at the baseline for a length (CSS 2.1 17.5.3): the last row keeps the
+     length cell at the top, like vertical-align: top, next to the top/middle/bottom controls. -->
+<style>
+body { margin: 0; font: 16px/24px sans-serif; }
+.line { height: 88px; margin-bottom: 8px; background: #eef; padding-left: 8px; }
+.up { vertical-align: 8px; background: #cfe; }
+.down { vertical-align: -6px; background: #fdd; }
+.pct { vertical-align: 25%; background: #ffc; }
+.own { line-height: 64px; vertical-align: 25%; background: #ddf; }
+sup { font-size: 10px; vertical-align: 0.4em; background: #cfc; }
+.ib { display: inline-block; width: 30px; height: 16px; background: #b33; vertical-align: 10px; }
+.tall { font-size: 16px; line-height: 20px; background: #efe; }
+.tall span { vertical-align: 30px; background: #fcf; }
+.next { background: #fec; width: 300px; }
+table { border-spacing: 0; font: 14px/20px sans-serif; }
+td { width: 120px; height: 60px; }
+td div { height: 12px; background: #00b; }
+</style>
+<div class="line">x<span class="up">8px up</span>x<span class="down">6px down</span>x</div>
+<div class="line">x<span class="pct">25%</span>x<span class="own">own line-height</span>x</div>
+<div class="line">price<sup>$9</sup><span class="ib"></span> x tail</div>
+<div class="tall">x<span>raised 30px</span>x</div>
+<div class="next">after the tall line</div>
+<table>
+<tr>
+  <td style="background: #def; vertical-align: 20px"><div></div></td>
+  <td style="background: #fed; vertical-align: top"><div></div></td>
+  <td style="background: #efd; vertical-align: middle"><div></div></td>
+  <td style="background: #dff; vertical-align: bottom"><div></div></td>
+</tr>
+</table>

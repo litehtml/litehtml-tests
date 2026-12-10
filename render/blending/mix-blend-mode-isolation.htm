@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- mix-blend-mode layers (https://drafts.fxtf.org/compositing-1/#mix-blend-mode):
+     1) An element paints into one isolated group: its children are opaque inside the group (they
+        do not blend with each other, the overlap stays green) and the group as a whole is blended
+        with the backdrop. mix-blend-mode is not inherited.
+     2) An element with a mix-blend-mode is a stacking context painted at stack level 0, so it is
+        painted above a later in-flow sibling: the blue box screens over the red one (magenta).
+     3) Blending happens after opacity: the element is half transparent and then multiplied, so
+        its result is half the multiplied colour and half the backdrop.
+     4) Inside an opacity group the child blends with the group's own backdrop; the group is
+        composited as a whole afterwards (its opacity applies to the blended result). -->
+<style>
+body { margin: 0; font: 12px/16px sans-serif; }
+.scene { position: relative; width: 160px; height: 80px; margin: 0 8px 8px 0; background: #99bbdd;
+         display: inline-block; vertical-align: top; }
+.group { position: absolute; left: 20px; top: 20px; width: 100px; height: 40px; mix-blend-mode: multiply; }
+.group div { position: absolute; top: 0; height: 40px; }
+.group .a { left: 0; width: 70px; background: #dd0000; }
+.group .b { left: 40px; width: 60px; background: #00bb00; }
+.first { width: 100px; height: 40px; margin: 20px 0 0 20px; background: #0000ff; mix-blend-mode: screen; }
+.second { width: 100px; height: 40px; margin: -20px 0 0 60px; background: #ff0000; }
+.op { position: absolute; left: 20px; top: 20px; width: 100px; height: 40px; background: #336600;
+      opacity: .5; mix-blend-mode: multiply; }
+.iso { position: absolute; left: 20px; top: 20px; width: 100px; height: 40px; background: #99bbdd; opacity: .5; }
+.iso div { width: 60px; height: 40px; background: #336600; mix-blend-mode: multiply; }
+</style>
+<div class="scene"><div class="group"><div class="a"></div><div class="b"></div></div></div>
+<div class="scene"><div class="first"></div><div class="second"></div></div>
+<div class="scene"><div class="op"></div></div>
+<div class="scene"><div class="iso"><div></div></div></div>

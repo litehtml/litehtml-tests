@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- mix-blend-mode (https://drafts.fxtf.org/compositing-1/#mix-blend-mode): an element with a
+     keyword other than normal is painted into an isolated layer that is composited onto the
+     backdrop with that mode. normal paints as usual, plus-lighter adds and plus-darker has no
+     Cairo operator, so it is drawn normally too. An invalid value is ignored (the swatch paints
+     as normal). Swatches, left to right and top to bottom: normal, multiply, screen, overlay,
+     darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion,
+     hue, saturation, color, luminosity, plus-darker, plus-lighter, invalid. -->
+<style>
+body { margin: 0; font: 12px/16px sans-serif; }
+.sw { position: relative; display: inline-block; width: 140px; height: 70px; margin: 0 8px 8px 0;
+      vertical-align: top; background: #3366cc; }
+.box { position: absolute; left: 35px; top: 8px; width: 70px; height: 40px; background: #cc8833; }
+.lbl { position: absolute; left: 4px; bottom: 2px; font: 10px/12px sans-serif; color: #ffffff; }
+</style>
+<div class="sw"><div class="box" style="mix-blend-mode: normal"></div><span class="lbl">normal</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: multiply"></div><span class="lbl">multiply</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: screen"></div><span class="lbl">screen</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: overlay"></div><span class="lbl">overlay</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: darken"></div><span class="lbl">darken</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: lighten"></div><span class="lbl">lighten</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: color-dodge"></div><span class="lbl">color-dodge</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: color-burn"></div><span class="lbl">color-burn</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: hard-light"></div><span class="lbl">hard-light</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: soft-light"></div><span class="lbl">soft-light</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: difference"></div><span class="lbl">difference</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: exclusion"></div><span class="lbl">exclusion</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: hue"></div><span class="lbl">hue</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: saturation"></div><span class="lbl">saturation</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: color"></div><span class="lbl">color</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: luminosity"></div><span class="lbl">luminosity</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: plus-darker"></div><span class="lbl">plus-darker</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: plus-lighter"></div><span class="lbl">plus-lighter</span></div>
+<div class="sw"><div class="box" style="mix-blend-mode: sideways"></div><span class="lbl">invalid</span></div>

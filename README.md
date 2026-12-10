@@ -389,6 +389,37 @@ groups in `container_cairo`):
 The solid-colour boxes and fixed colours make the expected pixels independent of fonts and of the
 Cairo version, so the goldens can be checked against the values above.
 
+## Blend modes
+
+`render/blending/` covers `mix-blend-mode` (Compositing 1), which is composited by the container
+(Cairo groups in `container_cairo`):
+
+- `mix-blend-mode.htm` — all 18 keywords over a solid `#3366cc` backdrop with a `#cc8833` box, plus a
+  swatch whose invalid `sideways` value is ignored and paints like `normal`; `plus-lighter` adds and
+  `plus-darker`, which has no Cairo operator, is drawn normally;
+- `mix-blend-mode-isolation.htm` — an element paints into one isolated group, so its children do not
+  blend with each other; a blend mode creates a stacking context painted above a later in-flow
+  sibling; blending happens after opacity; and a child blends with its opacity group's own backdrop.
+
+The blend regions are solid-colour boxes, so their expected pixels are independent of fonts and of
+the Cairo version, and the results match Chrome within ±1 per channel; the labels use the bundled
+Noto fonts, and the new tests render byte-identically in the Docker image.
+
+## Inline `vertical-align` with a length or percentage
+
+`render/vertical-align-length-percentage.htm` covers CSS 2.1 §10.8.1: `vertical-align: 8px` raises an
+inline box and a negative value lowers it, a percentage refers to the element's own `line-height`
+(the page compares `25%` of the inherited line-height with `25%` of a 64px own line-height), a
+`<sup style="vertical-align: 0.4em">` is raised by its own font size (the mail-newsletter superscript
+case), an inline-block with `10px` moves its box, and a raised box makes its line taller, moving the
+following block. The last row checks that a table cell still aligns at the baseline for a length
+(CSS 2.1 §17.5.3), next to `top`, `middle` and `bottom` controls.
+
+The CSS 2.1 nominal-length tests
+`css21/vertical-align-{007,008,019,020,031,032,043,044,055,056,067,068,091,092}.htm` (px, pt, pc,
+cm, mm, in, ex and their `+` forms) were enabled; their Ahem box geometry matches Chrome exactly.
+The nominal-percentage tests `css21/--vertical-align-103/104.htm` still fail and stay disabled.
+
 ## Fixed table layout
 
 `render/table-layout-fixed-*.htm` and the re-enabled
@@ -418,6 +449,22 @@ A table cell's `height` is now a minimum row height (CSS 2.1 §17.5.3), so empty
 declared height get painted backgrounds/borders and rows no longer collapse. Goldens in the
 `css21/*-applies-to-*` family that relied on `td { height: … }` were refreshed for this corrected
 behavior; their box heights were cross-checked against Chrome.
+
+## Automatic table layout: spanning cells and repeated layout
+
+- `render/table-colspan-width-order.htm` — the minimum and maximum widths of cells spanning several
+  columns are distributed narrowest span first (grid order otherwise), so a wide span only adds what
+  its columns still lack: a colspan=4 cell of 400px over a colspan=2 cell of 300px makes a 400px
+  table, as does colspan=8 over colspan=2, and equal spans keep grid order. The first table was
+  500px wide when the widths were distributed in grid order.
+- `render/table-cell-valign-repeated-layout.htm` — a floated table inside a middle or bottom aligned
+  cell is measured and then laid out again with the cell's laid out children kept; the vertical
+  alignment must move the content from where it is instead of shifting it twice, so the header
+  paragraph stays at the top of its cell and is not drawn over the rows below (the mail-newsletter
+  header case). The `.cfg` keeps `bestfit` on so `render2png` renders the document twice.
+
+Their box geometry is pixel-identical to Chrome, and the new tests render byte-identically in the
+Docker image.
 
 ## Table overflow clipping and the `rules` attribute
 
