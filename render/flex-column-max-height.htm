@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- An auto-height column flex container with a max-height: without flex-wrap it stays one column,
+     its items shrinking to the max-height when they hold more and not growing when they hold less;
+     with flex-wrap its lines break at the max-height. -->
+<style>
+body { margin: 0; }
+.col { display: flex; flex-direction: column; max-height: 100px; width: 100px; background: #cccccc; float: left; margin-right: 10px; }
+.wrap { flex-wrap: wrap; align-content: flex-start; }
+.head { height: 20px; flex-shrink: 0; background: #ff0000; }
+.scroll { overflow: hidden; background: #00aa00; }
+.tall { height: 300px; }
+.a { height: 50px; min-height: 0; background: #ff0000; }
+.b { height: 150px; min-height: 0; background: #00aa00; }
+.grow { flex: 1; background: #00aa00; }
+.short { height: 30px; }
+.item { height: 60px; width: 30px; background: #0000ff; }
+.item + .item { background: #ff8800; }
+.item.short { height: 30px; background: #aa00aa; }
+.after { clear: left; height: 10px; width: 430px; background: #0000ff; }
+</style>
+<div class="col"><div class="head"></div><div class="scroll"><div class="tall"></div></div></div>
+<div class="col"><div class="a"></div><div class="b"></div></div>
+<div class="col"><div class="head"></div><div class="grow"><div class="short"></div></div></div>
+<div class="col wrap"><div class="item"></div><div class="item"></div><div class="item short"></div></div>
+<div class="after"></div>
