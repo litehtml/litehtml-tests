@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>multiple text shadows</title>
+<style>
+    body { margin: 0; background: #fff; font: 22px serif; }
+    p { margin: 24px; line-height: 2; }
+    .forward { text-shadow: 2px 2px 0 #f00, 4px 4px 0 #0f0, 6px 6px 0 #00f; }
+    .reverse { text-shadow: 6px 6px 0 #00f, 4px 4px 0 #0f0, 2px 2px 0 #f00; }
+    .blurred { text-shadow: 0 0 4px #000, 0 0 10px #c00; }
+    .tinted { color: #036; text-shadow: 1px 1px #c00, 2px 2px #0a0, 3px 3px #00c; }
+</style>
+</head>
+<body>
+<p class="forward">first listed is on top</p>
+<p class="reverse">last listed is on top</p>
+<p class="blurred">two blurred shadows</p>
+<p class="tinted">three colored shadows</p>
+</body>
+</html>

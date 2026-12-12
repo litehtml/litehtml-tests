@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>text-shadow none and invalid values</title>
+<style>
+    body { margin: 0; background: #fff; font: 20px serif; }
+    p { margin: 16px 20px; line-height: 2; }
+    .valid { text-shadow: 2px 2px #00f; }
+    .initial { text-shadow: 2px 2px #00f; text-shadow: initial; }
+    .unset { text-shadow: 2px 2px #00f; text-shadow: unset; }
+    .one-length { text-shadow: 2px 2px #00f; text-shadow: 3px; }
+    .negative-blur { text-shadow: 2px 2px #00f; text-shadow: 1px 2px -2px #000; }
+    .four-lengths { text-shadow: 2px 2px #00f; text-shadow: 1px 2px 3px 4px #000; }
+    .unknown-token { text-shadow: 2px 2px #00f; text-shadow: 1px foo #000; }
+    .inset { text-shadow: 2px 2px #00f; text-shadow: inset 1px 2px #000; }
+    .parent { text-shadow: 2px 2px #c00; }
+    .parent .cleared { text-shadow: none; }
+</style>
+</head>
+<body>
+<p class="valid">valid control</p>
+<p class="initial">initial clears the shadow</p>
+<p class="unset">unset clears the shadow</p>
+<p class="one-length">one length is ignored</p>
+<p class="negative-blur">negative blur is ignored</p>
+<p class="four-lengths">four lengths are ignored</p>
+<p class="unknown-token">unknown token is ignored</p>
+<p class="inset">inset is ignored</p>
+<div class="parent">
+    <p class="cleared">child clears the inherited shadow</p>
+    <p>child inherits the red shadow</p>
+</div>
+</body>
+</html>

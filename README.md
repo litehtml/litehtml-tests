@@ -688,3 +688,23 @@ headless Chrome.
 
 The first two pages use only solid colour boxes, so their goldens are font-independent; the button
 geometry of the header page was cross-checked against Chrome.
+
+## Text shadow
+
+`render/text-shadow/` covers CSS `text-shadow`:
+
+- `basic.htm` — positive and negative offsets, blur, an explicit color, a color before the
+  lengths, an omitted color (`currentColor`), `em` lengths, zero offset with blur, an inline run
+  and a wrapped line.
+- `multiple.htm` — several shadows per declaration in both list orders, so the first entry is
+  painted last (on top), plus blurred and tinted layers.
+- `none-invalid.htm` — `none`, `initial` and `unset` clear the shadow; a declaration with one
+  length, a negative blur, four lengths, an unknown token or `inset` is ignored and the previous
+  value is kept; an inherited shadow is cleared on a child and inherited when it is not.
+- `clip.htm` — an `overflow:hidden` frame clips a large-offset shadow while an otherwise identical
+  frame paints it, and a wrapped inline keeps its shadow on every line.
+- `redraw.htm` with `redraw.htm.cfg` — repaints only the band containing the shadow (the white
+  text lies outside it), exercising redraw invalidation and paint culling for shadows that extend
+  beyond the text box. Its golden is identical to the same page rendered without the redraw config.
+
+The goldens are generated with `build/render2png`.

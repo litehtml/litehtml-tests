@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>text-shadow clipping</title>
+<style>
+    body { margin: 0; background: #fff; font: 20px serif; }
+    .frame { width: 140px; height: 30px; margin: 24px 20px; background: #eee; }
+    .hidden { overflow: hidden; }
+    .shadow { white-space: nowrap; text-shadow: 12px 16px 0 #000; }
+    .wrap { width: 220px; margin: 24px 20px; text-shadow: 2px 2px 0 #c00; }
+</style>
+</head>
+<body>
+<div class="frame hidden"><div class="shadow">clipped shadow text</div></div>
+<div class="frame"><div class="shadow">visible shadow text</div></div>
+<div class="wrap">wrapped inline text keeps a red shadow on every line it wraps onto</div>
+</body>
+</html>

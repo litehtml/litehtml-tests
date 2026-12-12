@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>text-shadow basic</title>
+<style>
+    body { margin: 0; background: #fff; font: 20px serif; }
+    p { margin: 18px 20px; line-height: 2; }
+    .offset { text-shadow: 4px 4px #000; }
+    .negative { text-shadow: -4px -4px #c00; }
+    .blur { text-shadow: 0 0 8px rgba(0, 0, 0, 0.6); }
+    .color-first { text-shadow: #06c 4px 4px; }
+    .current { color: #090; text-shadow: 3px 3px; }
+    .em { font-size: 24px; text-shadow: 0.2em 0.2em 0.1em #333; }
+    .zero { text-shadow: 0 0 4px #c00; }
+    .inline span { text-shadow: 3px 3px #06c; }
+    .wrap { width: 240px; text-shadow: 2px 2px 0 #c00; }
+</style>
+</head>
+<body>
+<p class="offset">offset shadow</p>
+<p class="negative">negative offset</p>
+<p class="blur">blurred shadow</p>
+<p class="color-first">color first</p>
+<p class="current">currentColor shadow</p>
+<p class="em">em length shadow</p>
+<p class="zero">zero offset blur</p>
+<p class="inline">inline <span>shadowed</span> text</p>
+<p class="wrap">wrapped text keeps its red shadow on every line it occupies</p>
+</body>
+</html>
