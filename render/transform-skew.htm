@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<title>skew(), skewX() and skewY(): angles, origins and composition</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 110px; background: #e8e8e8; margin-bottom: 4px; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .skx45 { background: #06c; transform: skewX(45deg); transform-origin: 0 0; }
+    .sky30 { background: #0a0; transform: skewY(30deg); transform-origin: 0 0; }
+    .skx30c { background: #c00; transform: skewX(30deg); }
+    .sk30 { background: #0aa; transform: skew(30deg, 0); transform-origin: 0 0; }
+    .sk0n30 { background: #a0a; transform: skew(0, -30deg); transform-origin: 0 0; }
+    .skyrad { background: #fa0; transform: skewY(0.5236rad); transform-origin: 0 0; }
+    .comb { background: #08a; transform: rotate(30deg) skewX(20deg); transform-origin: 0 0; }
+    .negr { background: #8a0; transform: skewX(-45deg); transform-origin: right top; }
+    .cb { background: #048; transform: skewX(45deg); transform-origin: center bottom; }
+    .single { background: #f0f; transform: skew(45deg); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box skx45"></div></div>
+<div class="row"><div class="box sky30"></div></div>
+<div class="row"><div class="box skx30c"></div></div>
+<div class="row"><div class="box sk30"></div></div>
+<div class="row"><div class="box sk0n30"></div></div>
+<div class="row"><div class="box skyrad"></div></div>
+<div class="row"><div class="box comb"></div></div>
+<div class="row"><div class="box negr"></div></div>
+<div class="row"><div class="box cb"></div></div>
+<div class="row"><div class="box single"></div></div>
+</body>
+</html>

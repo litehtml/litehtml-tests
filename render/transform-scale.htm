@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<title>scale(), scaleX() and scaleY(): factors, mirroring, origins and composition</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 110px; background: #e8e8e8; margin-bottom: 4px; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .s2 { background: #06c; transform: scale(2); }
+    .s2x05 { background: #0a0; transform: scale(2, 0.5); }
+    .sx2 { background: #c00; transform: scaleX(2); }
+    .sy05 { background: #0aa; transform: scaleY(0.5); }
+    .sp50 { background: #a0a; transform: scale(50%); }
+    .sp150x50 { background: #fa0; transform: scale(150%, 50%); transform-origin: left top; }
+    .negx { background: #08a; transform: scale(-1, 1); }
+    .negy { background: #8a0; transform: scale(1, -1); }
+    .origrb { background: #048; transform: scale(0.5); transform-origin: right bottom; }
+    .origpct { background: #f0f; transform: scale(2); transform-origin: 25% 75%; }
+    .chained { background: #c80; transform: translate(20px, 0) scale(2); transform-origin: 0 0; }
+    .chained2 { background: #0c8; transform: scale(2) translate(20px, 0); transform-origin: 0 0; }
+    .padded { width: 30px; height: 10px; padding: 5px; border: 2px solid #000; background: #666; transform: scale(2); transform-origin: 0 0; }
+    .mark { position: absolute; left: 0; top: 0; width: 10px; height: 10px; background: #ff0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box s2"></div></div>
+<div class="row"><div class="box s2x05"></div></div>
+<div class="row"><div class="box sx2"></div></div>
+<div class="row"><div class="box sy05"></div></div>
+<div class="row"><div class="box sp50"></div></div>
+<div class="row"><div class="box sp150x50"></div></div>
+<div class="row"><div class="box negx"><div class="mark"></div></div></div>
+<div class="row"><div class="box negy"><div class="mark"></div></div></div>
+<div class="row"><div class="box origrb"></div></div>
+<div class="row"><div class="box origpct"></div></div>
+<div class="row"><div class="box chained"></div></div>
+<div class="row"><div class="box chained2"></div></div>
+<div class="row"><div class="box padded"></div></div>
+</body>
+</html>

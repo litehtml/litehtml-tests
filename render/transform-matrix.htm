@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<title>matrix(): affine transforms, origin handling, and invalid argument lists</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 110px; background: #e8e8e8; margin-bottom: 4px; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .tr { background: #06c; transform: matrix(1, 0, 0, 1, 20, 10); }
+    .rot { background: #0a0; transform: matrix(0, 1, -1, 0, 0, 0); transform-origin: 0 0; }
+    .sc { background: #c00; transform: matrix(2, 0, 0, 2, 0, 0); transform-origin: 0 0; }
+    .skew { background: #0aa; transform: matrix(1, 0, 0.5, 1, 0, 0); transform-origin: 0 0; }
+    .rot30 { background: #a0a; transform: matrix(0.866, 0.5, -0.5, 0.866, 0, 0); transform-origin: 0 0; }
+    .rottr { background: #fa0; transform: matrix(0, 1, -1, 0, 20, 10); transform-origin: 0 0; }
+    .orig { background: #08a; transform: matrix(2, 0, 0, 2, 0, 0); transform-origin: right bottom; }
+    .mirror { background: #8a0; transform: matrix(-1, 0, 0, 1, 0, 0); }
+    .bad5 { background: #048; transform: matrix(1, 0, 0, 1, 10); }
+    .bad7 { background: #f0f; transform: matrix(1, 0, 0, 1, 10, 20, 30); }
+    .badtok { background: #222; transform: matrix(1, 0, 0, 1, 10px, 20); }
+    .badcomma { background: #888; transform: matrix(1 0 0 1 10 20); }
+    .upper { background: #0cc; transform: MATRIX(2, 0, 0, 2, 0, 0); transform-origin: 0 0; }
+    .mark { position: absolute; left: 0; top: 0; width: 10px; height: 10px; background: #ff0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box tr"></div></div>
+<div class="row"><div class="box rot"></div></div>
+<div class="row"><div class="box sc"></div></div>
+<div class="row"><div class="box skew"></div></div>
+<div class="row"><div class="box rot30"></div></div>
+<div class="row"><div class="box rottr"></div></div>
+<div class="row"><div class="box orig"></div></div>
+<div class="row"><div class="box mirror"><div class="mark"></div></div></div>
+<div class="row"><div class="box bad5"></div></div>
+<div class="row"><div class="box bad7"></div></div>
+<div class="row"><div class="box badtok"></div></div>
+<div class="row"><div class="box badcomma"></div></div>
+<div class="row"><div class="box upper"></div></div>
+</body>
+</html>

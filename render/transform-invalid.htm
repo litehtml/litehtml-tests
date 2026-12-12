@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<title>Invalid and unsupported transform declarations leave the box untransformed</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 100px; background: #e8e8e8; margin-bottom: 4px; font-size: 0; line-height: 0; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .rot3d { background: #06c; transform: rotate3d(0, 0, 1, 45deg); }
+    .rotx { background: #0a0; transform: rotateX(45deg); }
+    .roty { background: #c00; transform: rotateY(45deg); }
+    .s3d { background: #0aa; transform: scale3d(2, 2, 2); }
+    .tz { background: #a0a; transform: translateZ(10px); }
+    .persp { background: #fa0; transform: perspective(100px); }
+    .arity0 { background: #08a; transform: rotate(); }
+    .arity2 { background: #8a0; transform: rotate(45deg, 10deg); }
+    .scale2 { background: #048; transform: scale(2 3); }
+    .skew3 { background: #f0f; transform: skew(10deg, 20deg, 30deg); }
+    .matrixshort { background: #222; transform: matrix(1, 0, 0, 1, 10); }
+    .unitless { background: #888; transform: translate(10, 20); }
+    .badangle { background: #0c8; transform: rotate(45); }
+    .badanglepx { background: #c80; transform: rotate(45px); }
+    .badscale { background: #666; transform: scale(2px); }
+    .missingcomma { background: #3cc; transform: translate(10px 20px); }
+    .unknown { background: #c3c; transform: foo(1); }
+    .many { background: #cc0; transform: translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px) translateX(1px); }
+    .none { background: #0cc; transform: rotate(45deg); transform: none; }
+    .initial { background: #c0c; transform: rotate(45deg); transform: initial; }
+    .unset { background: #444; transform: rotate(45deg); transform: unset; }
+    .inherit { background: #ac0; transform: rotate(45deg); transform: inherit; }
+    .upper { background: #04c; transform: ROTATE(90deg); transform-origin: 0 0; }
+    .tbl { display: table; margin: 30px 0 0 40px; }
+    .cell { display: table-cell; width: 40px; height: 20px; background: #0a0; transform: rotate(90deg); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box rot3d"></div></div>
+<div class="row"><div class="box rotx"></div></div>
+<div class="row"><div class="box roty"></div></div>
+<div class="row"><div class="box s3d"></div></div>
+<div class="row"><div class="box tz"></div></div>
+<div class="row"><div class="box persp"></div></div>
+<div class="row"><div class="box arity0"></div></div>
+<div class="row"><div class="box arity2"></div></div>
+<div class="row"><div class="box scale2"></div></div>
+<div class="row"><div class="box skew3"></div></div>
+<div class="row"><div class="box matrixshort"></div></div>
+<div class="row"><div class="box unitless"></div></div>
+<div class="row"><div class="box badangle"></div></div>
+<div class="row"><div class="box badanglepx"></div></div>
+<div class="row"><div class="box badscale"></div></div>
+<div class="row"><div class="box missingcomma"></div></div>
+<div class="row"><div class="box unknown"></div></div>
+<div class="row"><div class="box many"></div></div>
+<div class="row"><div class="box none"></div></div>
+<div class="row"><div class="box initial"></div></div>
+<div class="row"><div class="box unset"></div></div>
+<div class="row"><div class="box inherit"></div></div>
+<div class="row"><div class="box upper"></div></div>
+<div class="row"><div class="tbl"><div class="cell"></div></div></div>
+</body>
+</html>

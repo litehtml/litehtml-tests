@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<title>rotate() and rotateZ(): angle units, origins, and composition</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 110px; background: #e8e8e8; margin-bottom: 4px; font-size: 0; line-height: 0; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .deg { background: #06c; transform: rotate(90deg); }
+    .z { background: #0a0; transform: rotateZ(90deg); }
+    .diag { background: #c00; transform: rotate(45deg); }
+    .negative { background: #0aa; transform: rotate(-90deg); transform-origin: 0 0; }
+    .grad { background: #a0a; transform: rotate(100grad); transform-origin: 0 0; }
+    .rad { background: #fa0; transform: rotate(1.5708rad); transform-origin: 0 0; }
+    .turn { background: #08a; transform: rotate(0.25turn); transform-origin: 0 0; }
+    .zero { background: #8a0; transform: rotate(0); }
+    .origin-right { background: #048; transform: rotate(90deg); transform-origin: right bottom; }
+    .origin-percent { background: #f0f; transform: rotate(90deg); transform-origin: 25% 75%; }
+    .origin-length { background: #222; transform: rotate(90deg); transform-origin: 10px 5px; }
+    .chained { background: #c80; transform: translate(40px, 0) rotate(90deg); transform-origin: 0 0; }
+    .chained2 { background: #0c8; transform: rotate(90deg) translate(0, 40px); transform-origin: 0 0; }
+    .padded { width: 30px; height: 10px; padding: 5px; border: 2px solid #000; background: #666; transform: rotate(90deg); transform-origin: 0 0; }
+    .ib { display: inline-block; width: 40px; height: 20px; margin: 40px 0 0 60px; vertical-align: top; background: #c3c; transform: rotate(90deg); transform-origin: 0 0; }
+    .nestp { position: absolute; left: 60px; top: 40px; width: 60px; height: 30px; background: #cc0; transform: rotate(45deg); transform-origin: 0 0; }
+    .nestc { position: absolute; left: 10px; top: 10px; width: 20px; height: 10px; background: #c0c; transform: translate(10px, 0); }
+    .upper { background: #0cc; transform: ROTATE(90deg); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box deg"></div></div>
+<div class="row"><div class="box z"></div></div>
+<div class="row"><div class="box diag"></div></div>
+<div class="row"><div class="box negative"></div></div>
+<div class="row"><div class="box grad"></div></div>
+<div class="row"><div class="box rad"></div></div>
+<div class="row"><div class="box turn"></div></div>
+<div class="row"><div class="box zero"></div></div>
+<div class="row"><div class="box origin-right"></div></div>
+<div class="row"><div class="box origin-percent"></div></div>
+<div class="row"><div class="box origin-length"></div></div>
+<div class="row"><div class="box chained"></div></div>
+<div class="row"><div class="box chained2"></div></div>
+<div class="row"><div class="box padded"></div></div>
+<div class="row"><span class="ib"></span></div>
+<div class="row"><div class="nestp"><div class="nestc"></div></div></div>
+<div class="row"><div class="box upper"></div></div>
+</body>
+</html>

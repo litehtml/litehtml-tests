@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<title>transform-origin: keywords, lengths, percentages, inheritance and invalid values</title>
+<style>
+    html, body { margin: 0; background: #fff; }
+    .row { position: relative; width: 300px; height: 110px; background: #e8e8e8; margin-bottom: 4px; }
+    .box { position: absolute; left: 60px; top: 40px; width: 40px; height: 20px; }
+    .def { background: #06c; transform: rotate(90deg); }
+    .center { background: #0a0; transform: rotate(90deg); transform-origin: center; }
+    .left { background: #c00; transform: rotate(90deg); transform-origin: left; }
+    .right { background: #0aa; transform: rotate(90deg); transform-origin: right; }
+    .top { background: #a0a; transform: rotate(90deg); transform-origin: top; }
+    .bottom { background: #fa0; transform: rotate(90deg); transform-origin: bottom; }
+    .lt { background: #08a; transform: rotate(90deg); transform-origin: left top; }
+    .tl { background: #8a0; transform: rotate(90deg); transform-origin: top left; }
+    .rb { background: #048; transform: rotate(90deg); transform-origin: right bottom; }
+    .br { background: #f0f; transform: rotate(90deg); transform-origin: bottom right; }
+    .cl { background: #222; transform: rotate(90deg); transform-origin: center left; }
+    .pct { background: #888; transform: rotate(90deg); transform-origin: 25% 75%; }
+    .len { background: #0c8; transform: rotate(90deg); transform-origin: 10px 5px; }
+    .em { background: #c80; font-size: 20px; transform: rotate(90deg); transform-origin: 1em 0; }
+    .pad0 { background: #666; width: 30px; height: 10px; padding: 5px; border: 2px solid #000; transform: rotate(90deg); transform-origin: 0 0; }
+    .padc { background: #3cc; width: 30px; height: 10px; padding: 5px; border: 2px solid #000; transform: rotate(90deg); transform-origin: 50% 50%; }
+    .initial { background: #c3c; transform: rotate(90deg); transform-origin: 0 0; transform-origin: initial; }
+    .unset { background: #cc0; transform: rotate(90deg); transform-origin: 0 0; transform-origin: unset; }
+    .parent { transform-origin: 0 0; }
+    .inherit { background: #0cc; transform: rotate(90deg); transform-origin: inherit; }
+    .noinherit { background: #c0c; left: 180px; transform: rotate(90deg); }
+    .invalid { background: #048; transform: rotate(90deg); transform-origin: 0 0; transform-origin: bogus; }
+    .three { background: #8a0; transform: rotate(90deg); transform-origin: 0 0; transform-origin: left top 10px; }
+    .tr { background: #06c; transform: translate(20px, 10px); transform-origin: 0 0; }
+    .tr2 { background: #c00; left: 160px; transform: translate(20px, 10px); }
+    .none { background: #a0a; transform: none; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="row"><div class="box def"></div></div>
+<div class="row"><div class="box center"></div></div>
+<div class="row"><div class="box left"></div></div>
+<div class="row"><div class="box right"></div></div>
+<div class="row"><div class="box top"></div></div>
+<div class="row"><div class="box bottom"></div></div>
+<div class="row"><div class="box lt"></div></div>
+<div class="row"><div class="box tl"></div></div>
+<div class="row"><div class="box rb"></div></div>
+<div class="row"><div class="box br"></div></div>
+<div class="row"><div class="box cl"></div></div>
+<div class="row"><div class="box pct"></div></div>
+<div class="row"><div class="box len"></div></div>
+<div class="row"><div class="box em"></div></div>
+<div class="row"><div class="box pad0"></div></div>
+<div class="row"><div class="box padc"></div></div>
+<div class="row"><div class="box initial"></div></div>
+<div class="row"><div class="box unset"></div></div>
+<div class="row parent"><div class="box inherit"></div><div class="box noinherit"></div></div>
+<div class="row"><div class="box invalid"></div></div>
+<div class="row"><div class="box three"></div></div>
+<div class="row"><div class="box tr"></div><div class="box tr2"></div></div>
+<div class="row"><div class="box none"></div></div>
+</body>
+</html>

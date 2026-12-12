@@ -68,27 +68,48 @@ This workflow fetches a pinned commit of this repository, so it does not use
 local or newly published changes until the pin is updated. Build this checkout
 directly as described above to test local changes.
 
-## Translation and search-icon alignment regressions
+## 2D transform regressions
 
 `render/transform-search-icon.htm` reduces the Harvard search field's
 `top:50%; transform:translateY(-50%)` centering. It covers different field/icon
 sizes, auto-height wrappers, padding/borders, and a custom-property/math offset.
 
 `render/transform-translate.htm` covers 2D translation syntax, lengths,
-percentages, relative units, math, chained functions, inheritance, unchanged
-normal flow, and `none`/invalid-declaration controls. Its unsupported-function
-case checks litehtml's translation-only scope: a mixed translation/rotation list
-is ignored entirely, rather than partly applied. Chrome supports rotation, so
-that one case is intentionally excluded from subject/reference geometry checks.
+percentages, relative units, math, chained functions, `translate3d()` (the z
+coordinate is parsed and ignored), inheritance, unchanged normal flow, and
+`none`/invalid-declaration controls. Its unsupported-function case checks that a
+list mixing `translate` with the unsupported `rotate3d()` is ignored entirely,
+rather than partly applied. Chrome supports `rotate3d()`, so that one case is
+intentionally excluded from subject/reference geometry checks.
 
 `render/transform-translate-context.htm` covers nested translation, clipping,
-stacking, and absolute/fixed descendants of transformed containing blocks,
+stacking, and absolute/fixed descendants of translated containing blocks,
 including zero translations and padded/bordered ancestors.
 
-All three use independent, explicitly positioned reference pages in
+The first three use independent, explicitly positioned reference pages in
 `render/support/`, without transforms. Generate their golden PNGs from those
 references with `build/render2png`. Supported-case subject/reference geometry
 was cross-checked in Chrome.
+
+`render/transform-rotate.htm`, `render/transform-scale.htm`,
+`render/transform-skew.htm` and `render/transform-matrix.htm` cover the painted
+2D functions: angle units, clockwise rotation, percentage and negative scale
+factors, skew angles, affine matrices, default and explicit origins, composition
+order (including translate), padding/border reference boxes, nesting, upper-case
+function names, and invalid argument lists. `render/transform-origin.htm` covers
+all keyword forms (including swapped order and single-axis keywords), lengths,
+percentages, `initial`/`unset`/`inherit`, invalid values, and the rule that an
+origin does not affect translations. `render/transform-invalid.htm` covers
+unsupported 3D functions, malformed argument lists, the 32-function limit, the
+CSS-wide keywords, an upper-case function-name control, and the documented
+limitation that internal table boxes are not transformable (that row is excluded
+from the Chrome comparison). `render/transform-stacking.htm` covers stacking
+contexts, z-index order, negative z-index children, and absolute/fixed
+descendants of painted transforms, including nested transformed ancestors.
+
+These goldens were generated with `build/render2png`. Painted-transform geometry
+was cross-checked against headless Chrome; only antialiasing (±1 px) differs,
+apart from the intentionally unsupported cases noted above.
 
 ## Linuxiac header layout regressions
 
