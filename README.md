@@ -729,3 +729,23 @@ geometry of the header page was cross-checked against Chrome.
   beyond the text box. Its golden is identical to the same page rendered without the redraw config.
 
 The goldens are generated with `build/render2png`.
+
+## Unicode text transform, form-control state, and interaction media
+
+- `render/text-transform-unicode.htm` covers `uppercase`, `lowercase` and `capitalize` with
+  Latin-1, Greek and Cyrillic letters, a word continuing across an inline element boundary
+  (`hel<span>lo</span>`), the apostrophe rule in `capitalize`, inheritance, nested
+  `text-transform` overrides, and `text-transform` applied to `::before` content. The render2png
+  container maps case with the `C.UTF-8` wide-character tables; the golden was cross-checked in
+  Chrome. One-to-many mappings such as `ß` → `SS` are container-specific and are not exercised in
+  the uppercase direction.
+- `render/pseudo-enabled-controls.htm` observes `:enabled`/`:disabled` through `:has()` probes:
+  `button`, `input`, `select`, `textarea`, `fieldset`, `option`, `optgroup`, a hidden input, an
+  input inside an enabled or disabled `fieldset`, and an option inside a disabled `optgroup`.
+  Probes stay red for elements that can never be enabled (`div`, `label`, `a`). The golden uses
+  solid colours only, so it is font-independent.
+- `render/media-any-hover.htm` covers `(any-hover: hover)` and `(any-hover: none)` plus a
+  combination with `(pointer: fine)`. The test container reports a hovering fine pointer, so the
+  `hover` and `pointer` boxes are green/blue while the `none` box stays red.
+
+The goldens are generated with `build/render2png`.

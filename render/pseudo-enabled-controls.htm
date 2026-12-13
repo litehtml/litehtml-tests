@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>:enabled and :disabled form controls</title>
+<style>
+html, body { margin: 0; }
+body { font: 12px/16px sans-serif; }
+.probe { position: relative; display: inline-block; width: 56px; height: 24px; margin: 4px;
+         background: #d9534f; vertical-align: top; }
+/* Controls are hidden so only the probe color reports whether the selector matched. */
+.probe > * { position: absolute; left: 0; top: 0; visibility: hidden; }
+
+.p-btn-yes:has(> button:enabled),
+.p-input-yes:has(> input:enabled),
+.p-select-yes:has(> select:enabled),
+.p-textarea-yes:has(> textarea:enabled),
+.p-fieldset-yes:has(> fieldset:enabled),
+.p-optgroup-yes:has(> select > optgroup:enabled),
+.p-option-yes:has(> select > option:enabled),
+.p-hidden-yes:has(> input[type="hidden"]:enabled),
+.p-fieldset-child-yes:has(> fieldset:enabled > input:enabled) { background: #2e9e4f; }
+
+.p-btn-no:has(> button:disabled),
+.p-input-no:has(> input:disabled),
+.p-select-no:has(> select:disabled),
+.p-textarea-no:has(> textarea:disabled),
+.p-fieldset-no:has(> fieldset:disabled),
+.p-optgroup-no:has(> select > optgroup:disabled),
+.p-option-no:has(> select > option:disabled),
+.p-option-group-no:has(> select > optgroup:disabled > option:disabled),
+.p-hidden-no:has(> input[type="hidden"]:disabled) { background: #2f6fd0; }
+
+/* These must never match: only the listed form controls can be enabled. */
+.p-div:has(> div:enabled),
+.p-label:has(> label:enabled),
+.p-anchor:has(> a:enabled),
+.p-fieldset-child-no:has(> fieldset:disabled > input:enabled) { background: #2e9e4f; }
+</style>
+</head>
+<body>
+<div class="probe p-btn-yes"><button>B</button></div>
+<div class="probe p-btn-no"><button disabled>B</button></div>
+<div class="probe p-input-yes"><input type="text"></div>
+<div class="probe p-input-no"><input type="text" disabled></div>
+<div class="probe p-select-yes"><select><option>O</option></select></div>
+<div class="probe p-select-no"><select disabled><option>O</option></select></div>
+<div class="probe p-textarea-yes"><textarea></textarea></div>
+<div class="probe p-textarea-no"><textarea disabled></textarea></div>
+<div class="probe p-fieldset-yes"><fieldset></fieldset></div>
+<div class="probe p-fieldset-no"><fieldset disabled></fieldset></div>
+<div class="probe p-option-yes"><select><option>O</option></select></div>
+<div class="probe p-option-no"><select><option disabled>O</option></select></div>
+<div class="probe p-option-group-no"><select><optgroup label="G" disabled><option>O</option></optgroup></select></div>
+<div class="probe p-optgroup-yes"><select><optgroup label="G"><option>O</option></optgroup></select></div>
+<div class="probe p-optgroup-no"><select><optgroup label="G" disabled><option>O</option></optgroup></select></div>
+<div class="probe p-hidden-yes"><input type="hidden"></div>
+<div class="probe p-hidden-no"><input type="hidden" disabled></div>
+<div class="probe p-div"><div></div></div>
+<div class="probe p-label"><label>L</label></div>
+<div class="probe p-anchor"><a href="#">A</a></div>
+<div class="probe p-fieldset-child-yes"><fieldset><input type="text"></fieldset></div>
+<div class="probe p-fieldset-child-no"><fieldset disabled><input type="text"></fieldset></div>
+</body>
+</html>

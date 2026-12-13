@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Unicode-aware text-transform and cross-inline capitalization</title>
+<style>
+html, body { margin: 0; }
+body { font: 20px/28px sans-serif; }
+p, div { margin: 0; padding: 4px 8px; }
+.upper { text-transform: uppercase; }
+.lower { text-transform: lowercase; }
+.cap { text-transform: capitalize; }
+.gen::before { content: "before "; }
+.gen { text-transform: uppercase; }
+</style>
+</head>
+<body>
+<p class="upper">éclair, αθήνα, москва</p>
+<p class="lower">ÉCLAIR, ΑΘΉΝΑ, МОСКВА, GRÜßE</p>
+<p class="cap">éclair ñandú αθήνα москва</p>
+<p class="cap">hel<span>lo</span> world</p>
+<p class="cap">don't stop</p>
+<p class="upper">mixed <span>case</span> <span style="text-transform: lowercase">TEXT</span></p>
+<div class="gen">content</div>
+</body>
+</html>

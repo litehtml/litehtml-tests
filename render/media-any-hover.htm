@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>any-hover media feature</title>
+<style>
+html, body { margin: 0; }
+.box { width: 160px; height: 32px; margin: 4px; background: #d9534f; }
+@media (any-hover: hover) { .hover-yes { background: #2e9e4f; } }
+@media (any-hover: none) { .hover-no { background: #2e9e4f; } }
+/* If any-hover: none matched instead of hover, this control would turn magenta. */
+@media (any-hover: none) { .hover-yes { background: #ff00ff; } }
+@media (any-hover: hover) and (pointer: fine) { .combo { background: #2f6fd0; } }
+</style>
+</head>
+<body>
+<div class="box hover-yes"></div>
+<div class="box hover-no"></div>
+<div class="box combo"></div>
+</body>
+</html>
