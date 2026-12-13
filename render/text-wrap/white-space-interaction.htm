@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>white-space interactions</title>
+<style>
+html, body { margin: 0; }
+body { font: 16px/20px Ahem; }
+p { margin: 0 0 8px; }
+.box { width: 160px; margin: 0 12px 12px; background: #e8eefc; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.nowrap { white-space: nowrap; overflow-wrap: break-word; word-break: break-all; }
+.pre { white-space: pre; overflow-wrap: break-word; word-break: break-all; }
+.prewrap { white-space: pre-wrap; overflow-wrap: break-word; }
+.normal { white-space: normal; overflow-wrap: break-word; }
+</style>
+</head>
+<body>
+<p class="label">white-space: nowrap (no breaking)</p>
+<div class="box nowrap">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">white-space: pre (no breaking)</p>
+<div class="box pre">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">white-space: pre-wrap (breaking allowed)</p>
+<div class="box prewrap">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">white-space: normal (breaking allowed)</p>
+<div class="box normal">abcdefghijklmnopqrstuvwxyz</div>
+</body>
+</html>

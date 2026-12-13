@@ -748,4 +748,31 @@ The goldens are generated with `build/render2png`.
   combination with `(pointer: fine)`. The test container reports a hovering fine pointer, so the
   `hover` and `pointer` boxes are green/blue while the `none` box stays red.
 
-The goldens are generated with `build/render2png`.
+## Text wrapping
+
+`render/text-wrap/` covers `overflow-wrap` (and the legacy `word-wrap` alias) and `word-break`:
+
+- `overflow-wrap-break-word.htm` — `normal` overflow control, an overlong word moved to the next
+  line and then split, a word that exactly fills the line, a one-character overflow, a long URL
+  with punctuation, and per-fragment `text-shadow` painting.
+- `overflow-wrap-anywhere.htm` — `anywhere` produces the same line breaks as `break-word`.
+- `word-wrap-alias.htm` — the legacy `word-wrap` alias, declaration order between the alias and
+  `overflow-wrap`, the `inherit` keyword, and a `normal` override that makes a child span overflow.
+- `word-break-break-all.htm` — `normal`, `break-all` (fills the current line first), `break-word`
+  (moves the word first), and `keep-all`; a span resets `break-all` to `normal`.
+- `white-space-interaction.htm` — `nowrap` and `pre` suppress both properties, while `pre-wrap`
+  and `normal` allow breaking.
+- `utf8-codepoints.htm` — accented Latin-1, Cyrillic, and mixed Latin/Greek/Cyrillic words split
+  on UTF-8 codepoint boundaries.
+- `inheritance-inline.htm` — inheritance into a nested block, span overrides, and split fragments
+  under `text-align: center`/`right`.
+- `min-content-sizing.htm` — `normal` and `break-word` keep the whole word as min-content (80px
+  tables expand), while `anywhere`, `break-all` and `word-break: break-word` shrink to the
+  character width (tables stay 80px); flex items show the same min-content difference.
+
+All pages use Ahem so line geometry is font-independent, except `utf8-codepoints.htm`, which uses
+Noto Sans and was cross-checked in Chrome. The `.cfg` files pin the canvas to 400px and make
+render2png lay the page out at 800px and then re-render at 400px, exercising the wrapped-fragment
+cleanup. `keep-all` is currently parse-only in litehtml: it does not suppress CJK line breaks, and
+the suite bundles no CJK font, so the test covers keyword acceptance with Latin text. The goldens
+are generated with `build/render2png`.

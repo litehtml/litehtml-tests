@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>UTF-8 codepoint boundaries</title>
+<style>
+html, body { margin: 0; }
+body { font: 20px/26px sans-serif; }
+p { margin: 0 0 8px; }
+.box { width: 130px; margin: 0 12px 12px; padding: 2px; background: #eef3e8; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.break { overflow-wrap: break-word; }
+.all { word-break: break-all; }
+</style>
+</head>
+<body>
+<p class="label">break-word: accented Latin-1</p>
+<div class="box break">éééééééééééééééééééé</div>
+
+<p class="label">break-word: Cyrillic</p>
+<div class="box break">Приветмирприветмирприветмир</div>
+
+<p class="label">break-all: mixed Latin, Greek and Cyrillic</p>
+<div class="box all">café-αβγδεζηθικλμνξοπρστυφχψω-Приветмир</div>
+</body>
+</html>

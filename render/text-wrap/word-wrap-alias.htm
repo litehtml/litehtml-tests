@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>word-wrap alias</title>
+<style>
+html, body { margin: 0; }
+body { font: 16px/20px Ahem; }
+p { margin: 0 0 8px; }
+.box { width: 160px; margin: 0 12px 12px; background: #e8eefc; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.alias { word-wrap: break-word; }
+.later-normal { word-wrap: break-word; overflow-wrap: normal; }
+.later-alias { overflow-wrap: normal; word-wrap: break-word; }
+.inherit { overflow-wrap: inherit; }
+.normal { overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<p class="label">word-wrap: break-word (legacy alias)</p>
+<div class="box alias">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">word-wrap then overflow-wrap: normal (later wins)</p>
+<div class="box later-normal">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">overflow-wrap: normal then word-wrap (later alias wins)</p>
+<div class="box later-alias">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">child overflow-wrap: inherit</p>
+<div class="box alias">abc <span class="inherit">abcdefghijklmnopqrstuvwxyz</span></div>
+
+<p class="label">child overflow-wrap: normal overrides (span overflows)</p>
+<div class="box alias">abc <span class="normal">abcdefghijklmnopqrstuvwxyz</span></div>
+</body>
+</html>

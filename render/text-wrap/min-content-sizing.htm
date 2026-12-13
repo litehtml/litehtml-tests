@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Intrinsic min-content sizing</title>
+<style>
+html, body { margin: 0; }
+body { font: 16px/20px Ahem; }
+p { margin: 0 0 8px; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+table { table-layout: auto; border-collapse: collapse; width: 80px; margin: 0 12px 12px; background: #dfe8d8; }
+td { padding: 0; }
+.normal { overflow-wrap: normal; }
+.break { overflow-wrap: break-word; }
+.anywhere { overflow-wrap: anywhere; }
+.all { word-break: break-all; }
+.bw { word-break: break-word; }
+.flex { display: flex; width: 160px; margin: 0 12px 12px; background: #f4e2e2; }
+.item { padding: 0 4px; background: #dfe8d8; }
+</style>
+</head>
+<body>
+<p class="label">table width:80px, overflow-wrap: normal</p>
+<table class="normal"><tr><td>abcdefghijklmnopqrstuvwxyz</td></tr></table>
+
+<p class="label">table width:80px, overflow-wrap: break-word</p>
+<table class="break"><tr><td>abcdefghijklmnopqrstuvwxyz</td></tr></table>
+
+<p class="label">table width:80px, overflow-wrap: anywhere</p>
+<table class="anywhere"><tr><td>abcdefghijklmnopqrstuvwxyz</td></tr></table>
+
+<p class="label">table width:80px, word-break: break-all</p>
+<table class="all"><tr><td>abcdefghijklmnopqrstuvwxyz</td></tr></table>
+
+<p class="label">table width:80px, word-break: break-word</p>
+<table class="bw"><tr><td>abcdefghijklmnopqrstuvwxyz</td></tr></table>
+
+<p class="label">flex row 160px, overflow-wrap: normal</p>
+<div class="flex"><div class="item normal">abcdefghijklmnopqrstuvwxyz</div></div>
+
+<p class="label">flex row 160px, overflow-wrap: anywhere</p>
+<div class="flex"><div class="item anywhere">abcdefghijklmnopqrstuvwxyz</div></div>
+</body>
+</html>
