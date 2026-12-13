@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Outside markers are painted at the inline-start edge of the list item, i.e. on the right
+     for direction: rtl. The UA padding-inline-start inset must follow the direction too, and a
+     bordered/padded item must keep its marker outside the border box. -->
+<style>
+body { margin: 0; font: 16px/24px serif; }
+.col { position: absolute; top: 10px; width: 360px; }
+#rtl { left: 10px; direction: rtl; }
+#ltr { left: 410px; direction: ltr; }
+.col ul, .col ol { margin: 0 0 6px; background: #eef; }
+.col li { background: #ffe; }
+.padded li { border: 2px solid #789; padding: 2px 6px; }
+.image { list-style-image: url(css21/support/square-purple.png); }
+</style>
+<div id="rtl" class="col">
+  <ul><li>Default disc</li><li>second item</li></ul>
+  <ul style="list-style-type: circle"><li>Circle marker</li></ul>
+  <ul style="list-style-type: square"><li>Square marker</li></ul>
+  <ol><li>Decimal marker</li></ol>
+  <ol style="list-style-type: lower-alpha"><li>Alpha marker</li></ol>
+  <ul class="image"><li>Image marker</li></ul>
+  <ul class="padded"><li>Bordered item</li></ul>
+</div>
+<div id="ltr" class="col">
+  <ul><li>Default disc</li><li>second item</li></ul>
+  <ul style="list-style-type: circle"><li>Circle marker</li></ul>
+  <ul style="list-style-type: square"><li>Square marker</li></ul>
+  <ol><li>Decimal marker</li></ol>
+  <ol style="list-style-type: lower-alpha"><li>Alpha marker</li></ol>
+  <ul class="image"><li>Image marker</li></ul>
+  <ul class="padded"><li>Bordered item</li></ul>
+</div>

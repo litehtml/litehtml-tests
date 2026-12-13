@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- list-style-position: inside makes the marker the first inline box of the first line.
+     In direction: rtl the first line must stop before the marker at the right edge while the
+     following wrapped lines still use the full width. -->
+<style>
+body { margin: 0; font: 16px/24px serif; }
+.col { position: absolute; top: 10px; width: 360px; }
+#rtl { left: 10px; direction: rtl; }
+#ltr { left: 410px; direction: ltr; }
+.col ul, .col ol { width: 280px; margin: 0 0 8px; background: #eef; }
+.col li { background: #ffe; }
+</style>
+<div id="rtl" class="col">
+  <ul style="list-style-position: inside"><li>Inside disc first line wraps onto the second line</li></ul>
+  <ol style="list-style-position: inside"><li>Inside decimal first line wraps onto the second line</li></ol>
+  <ul style="list-style-position: inside; list-style-type: square"><li>Short inside item</li></ul>
+</div>
+<div id="ltr" class="col">
+  <ul style="list-style-position: inside"><li>Inside disc first line wraps onto the second line</li></ul>
+  <ol style="list-style-position: inside"><li>Inside decimal first line wraps onto the second line</li></ol>
+  <ul style="list-style-position: inside; list-style-type: square"><li>Short inside item</li></ul>
+</div>
