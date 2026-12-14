@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Inline code boxes and link underlines use scale-independent text metrics</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background: #ffffff;
+            color: #1f2328;
+            font-family: "Noto Sans", sans-serif;
+            font-size: 16px;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 5px 8px;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+
+        code {
+            font-family: "Noto Sans Mono", monospace;
+            font-size: 16px;
+            padding: 2px 5px;
+            background-color: #eff0f2;
+            border-radius: 4px;
+        }
+
+        .code14 {
+            font-size: 14px;
+        }
+
+        a {
+            color: #0969da;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tbody>
+            <tr>
+                <td><code>LITEHTML_BUILD_CONTAINER_CAIRO</code></td>
+                <td><a href="#cairo"><code>litehtml_container_cairo</code></a>: Cairo</td>
+            </tr>
+            <tr>
+                <td><code>LITEHTML_BUILD_CONTAINER_PANGO</code></td>
+                <td><a href="#pango"><code>litehtml_container_pango</code></a>: Pango</td>
+            </tr>
+            <tr>
+                <td><code class="code14">LITEHTML_BUILD_CONTAINER_CAIRO</code></td>
+                <td><a href="#cairo14"><code class="code14">litehtml_container_cairo</code></a>: Cairo</td>
+            </tr>
+            <tr>
+                <td><code class="code14">LITEHTML_BUILD_CONTAINER_PANGO</code></td>
+                <td><a href="#cairo14"><code class="code14">litehtml_container_pango</code></a>: Pango</td>
+            </tr>
+            <tr>
+                <td><code>LITEHTML_BUILD_GTKMM4</code></td>
+                <td><a href="#plain">Optional libraries</a> and <a href="#code"><code>GTKMM4</code></a></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

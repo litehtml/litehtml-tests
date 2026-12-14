@@ -785,6 +785,16 @@ geometry of the header page was cross-checked against Chrome.
 
 The goldens are generated with `build/render2png`.
 
+## HiDPI text metrics
+
+`render/hidpi/inline-code-table.htm` and `inline-code-table-scale1.htm` reproduce the GitHub
+"Optional libraries" table with padded inline `<code>` boxes in the first column and underlined
+code links in the second column. The table uses bundled Noto Sans/Noto Sans Mono at 16px and 14px
+so both directions of device-pixel hinting drift are covered. The scale-1.75 golden keeps the
+measured and drawn advances aligned: code boxes have the same inner padding and link underlines end
+at the same place as the glyphs. The scale-1 golden is the reference for the same markup. Both
+goldens are generated with `build/render2png`.
+
 ## Unicode text transform, form-control state, and interaction media
 
 - `render/text-transform-unicode.htm` covers `uppercase`, `lowercase` and `capitalize` with
