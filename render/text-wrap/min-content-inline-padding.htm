@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inline padding and border in min-content sizing</title>
+<style>
+html, body { margin: 0; }
+body { font: 16px/20px Ahem; overflow-wrap: break-word; }
+p.label { font: 12px/16px monospace; color: #555; margin: 8px 8px 2px; }
+.case { margin: 0 8px 8px; background: #eef; }
+.min { width: min-content; }
+.max { width: max-content; }
+.pad { padding: 0 20px; background: #ccc; }
+.border { border-left: 4px solid #333; border-right: 4px solid #333; background: #ccc; }
+.clone { box-decoration-break: clone; }
+
+.table-wrap { width: 620px; margin: 0 8px 8px; }
+table.github { width: max-content; max-width: 100%; display: block; overflow: auto; border-collapse: collapse; }
+table.github td { border: 1px solid #999; padding: 6px 13px; }
+table.github code { font-family: Ahem; font-size: 16px; padding: 0 10px; background: #ddd; white-space: break-spaces; }
+</style>
+</head>
+<body>
+<p class="label">min-content: padded inline text (160px text + 40px padding)</p>
+<div class="case min"><span class="pad">abcdefghij</span></div>
+
+<p class="label">min-content: bordered inline text (160px text + 8px borders)</p>
+<div class="case min"><span class="border">abcdefghij</span></div>
+
+<p class="label">min-content: padding and borders (160px text + 48px)</p>
+<div class="case min"><span class="pad border">abcdefghij</span></div>
+
+<p class="label">max-content control: same padding and borders</p>
+<div class="case max"><span class="pad border">abcdefghij</span></div>
+
+<p class="label">normal wrapping control: the padded inline still needs 200px</p>
+<div class="case min" style="overflow-wrap: normal"><span class="pad">abcdefghij</span></div>
+
+<p class="label">box-decoration-break: clone keeps padding on both words</p>
+<div class="case min"><span class="pad clone">abc def</span></div>
+
+<p class="label">GitHub table: max-content table constrained by max-width; the identifier</p>
+<p class="label">must stay on one line even with inherited overflow-wrap: break-word</p>
+<div class="table-wrap">
+<table class="github"><tbody>
+<tr>
+<td><code>abcdefghijklmnopqrst</code></td>
+<td>wide second column content that makes the table prefer more width than is available</td>
+<td>100</td>
+</tr>
+</tbody></table>
+</div>
+</body>
+</html>

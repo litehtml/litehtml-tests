@@ -605,6 +605,11 @@ goldens were refreshed for the corrected row heights; their visible content is u
 `table-height-algorithm-014` was refreshed for the adjusted distribution of a specified table height
 between rows when a cell spans them.
 
+`render/table-flex-github.htm` was refreshed again once an inline box's horizontal padding and
+borders started contributing to min-content: its `<code>` identifier now stays on one line instead
+of wrapping its last character. The new golden is generated from the independent
+`render/support/table-flex-github-ref.htm` reference and matches the subject page exactly.
+
 ## Tables as flex items
 
 `render/flex/table-as-item-caption-*.htm`, `render/flex/table-as-item-specified-height-column.htm`,
@@ -777,10 +782,17 @@ The goldens are generated with `build/render2png`.
 - `min-content-sizing.htm` — `normal` and `break-word` keep the whole word as min-content (80px
   tables expand), while `anywhere`, `break-all` and `word-break: break-word` shrink to the
   character width (tables stay 80px); flex items show the same min-content difference.
+- `min-content-inline-padding.htm` — horizontal padding and borders on an inline box contribute
+  to min-content. Padded and bordered inline text sizes `width: min-content` boxes by the text
+  plus its edges, and a constrained `width: max-content; max-width: 100%` table keeps an
+  identifier in an inline `<code>` on one line despite inherited `overflow-wrap: break-word`.
+  Max-content, `overflow-wrap: normal`, and `box-decoration-break: clone` controls pin the
+  unchanged behavior.
 
 All pages use Ahem so line geometry is font-independent, except `utf8-codepoints.htm`, which uses
 Noto Sans and was cross-checked in Chrome. The `.cfg` files pin the canvas to 400px and make
 render2png lay the page out at 800px and then re-render at 400px, exercising the wrapped-fragment
-cleanup. `keep-all` is currently parse-only in litehtml: it does not suppress CJK line breaks, and
-the suite bundles no CJK font, so the test covers keyword acceptance with Latin text. The goldens
-are generated with `build/render2png`.
+cleanup; `min-content-inline-padding.htm` instead pins the canvas to 800x600 so the constrained
+table stays comparable with the GitHub page. `keep-all` is currently parse-only in litehtml: it
+does not suppress CJK line breaks, and the suite bundles no CJK font, so the test covers keyword
+acceptance with Latin text. The goldens are generated with `build/render2png`.
