@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hovered transformed card images stay clipped to the card box</title>
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .cards { display: flex; gap: 12px; width: 320px; padding: 16px; box-sizing: border-box; }
+    .card { flex: none; width: 88px; height: 88px; background: #e8e8e8; }
+    .thumb { position: relative; width: 88px; height: 88px; overflow: hidden; border-radius: 8px;
+             background: #d8d8d8; }
+    .thumb a { display: block; width: 100%; height: 100%; }
+    .thumb img { display: block; }
+    .cards:hover .thumb img { transform: rotate(5deg) scale(1.2); }
+</style>
+</head>
+<body>
+<div class="cards">
+    <div class="card"><div class="thumb"><a href="#"><img src="blue16.png" width="88" height="88" alt=""></a></div></div>
+    <div class="card"><div class="thumb"><a href="#"><img src="blue16.png" width="88" height="88" alt=""></a></div></div>
+    <div class="card"><div class="thumb"><a href="#"><img src="blue16.png" width="88" height="88" alt=""></a></div></div>
+</div>
+</body>
+</html>

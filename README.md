@@ -107,6 +107,20 @@ from the Chrome comparison). `render/transform-stacking.htm` covers stacking
 contexts, z-index order, negative z-index children, and absolute/fixed
 descendants of painted transforms, including nested transformed ancestors.
 
+`render/transform-overflow-clip.htm` covers overflow clipping with painted
+transforms: scaled and rotated children, a rounded clip, a transformed clip box
+clipping an untransformed oversized child, a nested transformed clip ancestor
+(its clip must not be distorted by the inner transform), a single-axis
+`overflow-x: clip` band with a rotated child, an `overflow: visible` control and
+a three-card row with rounded `overflow:hidden` thumbs. Its golden was
+generated with `build/render2png`; solid-colour geometry was cross-checked
+against headless Chrome.
+
+`render/transform-overflow-clip-hover.htm` and its `.cfg` reproduce the Linuxiac
+three-card images: moving the pointer over the cards triggers
+`transform: rotate(5deg) scale(1.2)` on each `<img>`, while the rounded
+`overflow:hidden` thumbnails keep the cards the same size and crop the images.
+
 These goldens were generated with `build/render2png`. Painted-transform geometry
 was cross-checked against headless Chrome; only antialiasing (±1 px) differs,
 apart from the intentionally unsupported cases noted above.
