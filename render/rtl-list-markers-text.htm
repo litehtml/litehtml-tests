@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The marker text is shaped with the list item's direction, so the neutral "." after the counter
+     is reordered in RTL: the item shows ".1" instead of "1.". Covers decimal, multi-digit,
+     decimal-leading-zero, alpha and roman markers, inside markers, nesting, a Hebrew item and an
+     LTR item inside an RTL list. The LTR column keeps the suffix after the counter. -->
+<style>
+body { margin: 0; font: 16px/24px serif; }
+.col { position: absolute; top: 10px; width: 360px; }
+#rtl { left: 30px; direction: rtl; }
+#ltr { left: 420px; direction: ltr; }
+.col ol { margin: 0 0 6px; background: #eef; }
+.col li { background: #ffe; }
+.nested li { background: #efe; }
+.ltr-item { margin-left: 26px; }
+</style>
+<div id="rtl" class="col">
+  <ol><li>three items</li><li>שני</li><li>third</li></ol>
+  <ol start="9"><li>nine</li><li>ten</li></ol>
+  <ol style="list-style-type: decimal-leading-zero"><li>leading zero</li></ol>
+  <ol style="list-style-type: lower-alpha"><li>alpha</li><li>beta</li></ol>
+  <ol style="list-style-type: upper-roman"><li>roman one</li><li>roman two</li></ol>
+  <ol style="list-style-position: inside"><li>inside numbered item</li></ol>
+  <ol class="nested"><li>outer<ol><li>inner</li></ol></li></ol>
+  <ol class="ltr-item"><li style="direction: ltr">ltr item in rtl list</li></ol>
+</div>
+<div id="ltr" class="col">
+  <ol><li>three items</li><li>שני</li><li>third</li></ol>
+  <ol start="9"><li>nine</li><li>ten</li></ol>
+  <ol style="list-style-type: decimal-leading-zero"><li>leading zero</li></ol>
+  <ol style="list-style-type: lower-alpha"><li>alpha</li><li>beta</li></ol>
+  <ol style="list-style-type: upper-roman"><li>roman one</li><li>roman two</li></ol>
+  <ol style="list-style-position: inside"><li>inside numbered item</li></ol>
+  <ol class="nested"><li>outer<ol><li>inner</li></ol></li></ol>
+  <ol class="ltr-item"><li style="direction: ltr">ltr item in rtl list</li></ol>
+</div>

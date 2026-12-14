@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The brackets around the generated content are neutral characters: their direction comes from the
+     line, so in direction: rtl they belong to the RTL level and are mirrored (UAX #9). Both columns
+     therefore read "[Item 2]" / "[Hebrew]" left to right; without mirroring the RTL column would show
+     "]Item 2[". The shadowed list checks that shadows are shaped in the same direction as the text. -->
+<style>
+body { margin: 0; font: 16px/24px serif; }
+.col { position: absolute; top: 10px; width: 360px; }
+#rtl { left: 10px; direction: rtl; }
+#ltr { left: 410px; direction: ltr; }
+.col ul { margin: 0 0 6px; padding-inline-start: 24px; }
+.col p { margin: 0 0 6px; }
+li::before { content: "["; }
+li::after { content: "]"; }
+p::before { content: "("; }
+p::after { content: ")"; }
+.shadow li { text-shadow: 2px 2px 1px #999; }
+</style>
+<div id="rtl" class="col">
+  <ul>
+    <li>Item 2</li>
+    <li>שלום עולם</li>
+  </ul>
+  <p>Item 2</p>
+  <p>שלום עולם</p>
+  <ul class="shadow">
+    <li>Item 4</li>
+  </ul>
+</div>
+<div id="ltr" class="col">
+  <ul>
+    <li>Item 2</li>
+    <li>שלום עולם</li>
+  </ul>
+  <p>Item 2</p>
+  <p>שלום עולם</p>
+  <ul class="shadow">
+    <li>Item 4</li>
+  </ul>
+</div>

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Inline box boundaries take the bidi level of the content they frame, so the background and
+     border of a span (and of ::before/::after boxes) cover exactly their own text in RTL lines too.
+     A regression stretches the box over the neighbouring text, or detaches it from its content. -->
+<style>
+body { margin: 0; font: 16px/24px serif; }
+.col { position: absolute; top: 10px; width: 360px; }
+#rtl { left: 10px; direction: rtl; }
+#ltr { left: 410px; direction: ltr; }
+.col p { margin: 0 0 6px; }
+span { background: #fdd; }
+span.boxed { border: 2px solid #789; }
+li::before { content: "["; background: #dfd; }
+li::after { content: "]"; background: #ddf; }
+.col ul { margin: 0 0 6px; padding-inline-start: 24px; }
+</style>
+<div id="rtl" class="col">
+  <p><span>A</span> x y</p>
+  <p><span>one</span> two three</p>
+  <p>x <span>one</span> two</p>
+  <p><span class="boxed">one</span> two</p>
+  <p>שלום <span>one</span> עולם</p>
+  <p><span>שלום</span> עולם</p>
+  <ul>
+    <li>Item 2</li>
+    <li>שלום עולם</li>
+  </ul>
+</div>
+<div id="ltr" class="col">
+  <p><span>A</span> x y</p>
+  <p><span>one</span> two three</p>
+  <p>x <span>one</span> two</p>
+  <p><span class="boxed">one</span> two</p>
+  <p>שלום <span>one</span> עולם</p>
+  <p><span>שלום</span> עולם</p>
+  <ul>
+    <li>Item 2</li>
+    <li>שלום עולם</li>
+  </ul>
+</div>
