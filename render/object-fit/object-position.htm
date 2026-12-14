@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .row { display: flex; gap: 10px; margin: 0 0 12px 10px; }
+    .box { flex: none; background: #d8d8d8; overflow: hidden; }
+    .box img { display: block; width: 100%; height: 100%; }
+    .sq80 { width: 80px; height: 80px; }
+    .sq100 { width: 100px; height: 100px; }
+    .none { object-fit: none; }
+    .cover { object-fit: cover; }
+    .contain { object-fit: contain; }
+    .pos-lt { object-position: left top; }
+    .pos-c { object-position: center; }
+    .pos-rb { object-position: right bottom; }
+    .pos-pct { object-position: 20% 80%; }
+    .pos-px { object-position: 10px 20px; }
+    .pos-em { font-size: 10px; object-position: 1em 2em; }
+    .pos-left { object-position: left center; }
+    .pos-center { object-position: center; }
+    .pos-right { object-position: right center; }
+    .pos-top { object-position: top; }
+    .pos-bottom { object-position: bottom; }
+    .box.neg-box { width: 60px; height: 40px; }
+    .box.over-box { width: 50px; height: 30px; }
+    .neg { object-position: -10px -5px; }
+    .over { object-fit: cover; }
+</style>
+</head>
+<body>
+<div class="row">
+    <div class="box sq80"><img class="none pos-lt" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq80"><img class="none pos-c" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq80"><img class="none pos-rb" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq80"><img class="none pos-pct" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq80"><img class="none pos-px" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq80"><img class="none pos-em" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box sq100"><img class="cover pos-left" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq100"><img class="cover pos-center" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq100"><img class="cover pos-right" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box sq100"><img class="contain pos-top" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq100"><img class="contain pos-center" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box sq100"><img class="contain pos-bottom" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box neg-box"><img class="none neg" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box over-box"><img class="over" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+</body>
+</html>

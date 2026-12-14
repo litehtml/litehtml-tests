@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .row { display: flex; gap: 10px; margin: 0 0 10px 10px; }
+    .box { flex: none; background: #d8d8d8; overflow: hidden; }
+    .box.wide { width: 80px; height: 60px; }
+    .box.tall { width: 40px; height: 80px; }
+    .box img { display: block; width: 100%; height: 100%; }
+    .fill { object-fit: fill; }
+    .contain { object-fit: contain; }
+    .cover { object-fit: cover; }
+    .none { object-fit: none; }
+    .scale-down { object-fit: scale-down; }
+    .bogus { object-fit: stretch; }
+    .keep { object-fit: contain; object-fit: bogus; }
+</style>
+</head>
+<body>
+<div class="row">
+    <div class="box wide"><img class="fill" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="contain" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="cover" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="none" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="scale-down" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box tall"><img class="fill" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box tall"><img class="contain" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box tall"><img class="cover" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box tall"><img class="none" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box tall"><img class="scale-down" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box wide"><img src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="bogus" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box wide"><img class="keep" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+</body>
+</html>

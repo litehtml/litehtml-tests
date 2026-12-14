@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .row { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 16px 16px; }
+    .box { flex: none; background: #d8d8d8; }
+    img, input { display: block; }
+    .cover { object-fit: cover; }
+    .contain { object-fit: contain; }
+    .padded {
+        width: 120px;
+        height: 80px;
+        padding: 10px;
+        border: 4px solid #202020;
+        box-sizing: border-box;
+        background: #c8c8c8;
+    }
+    .content-box {
+        width: 120px;
+        height: 80px;
+        padding: 10px;
+        border: 4px solid #202020;
+        box-sizing: content-box;
+        background: #c8c8c8;
+    }
+    .rounded {
+        width: 120px;
+        height: 80px;
+        border-radius: 20px;
+        background: #c8c8c8;
+    }
+    .input-cover {
+        width: 120px;
+        height: 80px;
+        object-fit: cover;
+        background: #c8c8c8;
+    }
+</style>
+</head>
+<body>
+<div class="row">
+    <div class="box"><img class="padded cover" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box"><img class="content-box contain" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box"><img class="rounded cover" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="box"><input type="image" class="input-cover" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box"><img class="padded contain" src="support/fit-pattern-60x30.png" alt=""></div>
+    <div class="box"><img class="content-box cover" src="support/fit-pattern-60x30.png" alt=""></div>
+</div>
+</body>
+</html>

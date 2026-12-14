@@ -862,3 +862,21 @@ cleanup; `min-content-inline-padding.htm` instead pins the canvas to 800x600 so 
 table stays comparable with the GitHub page. `keep-all` is currently parse-only in litehtml: it
 does not suppress CJK line breaks, and the suite bundles no CJK font, so the test covers keyword
 acceptance with Latin text. The goldens are generated with `build/render2png`.
+
+## Object fit
+
+`render/object-fit/` covers CSS `object-fit` and `object-position` for replaced images:
+
+- `linuxiac-cards.htm` — three fixed-ratio boxes with rounded, overflow-hidden containers and
+  `width:100%; height:100%; object-fit:cover`, reproducing the Linuxiac image-card issue.
+- `object-fit-values.htm` — all five values (`fill`, `contain`, `cover`, `none`, `scale-down`)
+  in wide and tall boxes, a default `fill` control, an invalid value ignored, and a later invalid
+  declaration preserving the previous valid value.
+- `object-position.htm` — keyword, percentage, `px`, and `em` offsets with `none`, `cover`, and
+  `contain`, including negative offsets and overflow clipping.
+- `object-fit-content-box.htm` — padding, border, `box-sizing`, border-radius clipping, and
+  `input[type=image]` fitting against the content box.
+
+The pages use a deterministic 2:1 pattern and no text, so the goldens are font-independent; the
+cropping and placement geometry was cross-checked against headless Chrome. The goldens are
+generated with `build/render2png`.
