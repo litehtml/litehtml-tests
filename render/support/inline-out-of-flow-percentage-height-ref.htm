@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Reference for inline percentage height with out-of-flow divider</title>
+<style>
+html, body { margin: 0; background: #fff; }
+.box { position: absolute; }
+</style>
+</head>
+<body>
+<div class="box" style="left:20px;top:20px;width:200px;height:60px;background:#eee"></div>
+<div class="box" style="left:20px;top:20px;width:120px;height:60px;background:#080"></div>
+<div class="box" style="left:210px;top:30px;width:6px;height:40px;background:#c00"></div>
+
+<div class="box" style="left:240px;top:20px;width:200px;height:60px;background:#eee"></div>
+<div class="box" style="left:240px;top:20px;width:120px;height:60px;background:#080"></div>
+</body>
+</html>

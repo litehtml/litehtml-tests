@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sticky boxes create stacking contexts and honor z-index</title>
+<style>
+html, body { margin: 0; }
+.scope { width: 240px; margin-left: 20px; }
+.scope1 { margin-top: 20px; }
+.scope2 { margin-top: 20px; }
+.sticky-auto { position: sticky; top: 0; width: 200px; height: 80px; margin-bottom: -40px; background: #2da44e; }
+.child { position: relative; z-index: 10; width: 100px; height: 80px; margin-left: 50px; background: #bf3989; }
+.later { position: relative; z-index: 1; width: 200px; height: 80px; background: #0969da; }
+.sticky-raised { position: sticky; top: 0; z-index: 2; width: 200px; height: 60px; margin-bottom: -30px; background: #1a7f37; }
+.following { width: 200px; height: 60px; background: #cf222e; }
+</style>
+</head>
+<body>
+<div class="scope scope1">
+<div class="sticky-auto"><div class="child"></div></div>
+<div class="later"></div>
+</div>
+<div class="scope scope2">
+<div class="sticky-raised"></div>
+<div class="following"></div>
+</div>
+</body>
+</html>

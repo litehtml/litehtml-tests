@@ -380,6 +380,48 @@ The pages use only solid colour boxes, so their goldens are pixel-identical betw
 Chrome; the geometry was cross-checked with `render.py -w 800 --no-bestfit`. The `*.cfg` files pin the
 viewport to 800x600 (`bestfit: false`) so the escaping boxes are visible.
 
+## Sticky positioned boxes
+
+`render/sticky-containing-block.htm` reduces the GitHub file-header overflow: a full-width top bar
+is followed by a 768px content area (16px side margins), a zero-height `position:sticky` wrapper,
+and an absolutely positioned bar with `width:100%`. The bar must resolve its percentage width against
+the sticky wrapper and stop at `x=784`, leaving the right gutter instead of extending to the viewport
+edge. The sticky wrapper also has `z-index:4`, so it paints above the content below it.
+
+`render/sticky-stacking-context.htm` checks that sticky is recognized as a positioned box: a sticky
+box with `z-index:auto` creates a stacking context that confines a positioned child with
+`z-index:10` below a later sibling with `z-index:1`, and a sticky box with `z-index:2` paints above a
+later in-flow sibling while keeping its normal-flow height.
+
+Both pages use solid colour boxes and fixed 800x600 configs. Their goldens are rendered from
+independent absolute-position reference pages in `render/support/` with `build/render2png`, and the
+geometry was cross-checked against Chrome with `render.py --repo . -w 800 --no-bestfit`.
+Scroll-time sticky offsets and clamping are not covered because they are not implemented.
+
+## Segmented control centering and content-box percentage heights
+
+`render/segmented-control-vertical-centering.htm` reduces the GitHub file-header segmented control
+with `Preview`, `Code`, and `Blame` buttons in a 32px flex control. Its non-last items have an
+absolutely positioned `::after` separator, buttons use `height:100%` with 4px padding (0 for the
+pressed item), and the bordered `.content` flex span uses `height:100%` around a 22px Ahem label.
+All three labels must share the same vertical center. This covers both the anonymous-block bug that
+broke inline button percentage heights when an out-of-flow block child was present and the
+border-box bug that resolved child percentages against the parent's padding box instead of its
+content box.
+
+`render/box-sizing-content-height.htm` compares equal-geometry `border-box` and `content-box`
+parents, a nested `border-box` chain, and a 50%-height child. `render/inline-out-of-flow-percentage-height.htm`
+checks that an inline-block `height:100%` child still fills a fixed-height block containing an
+absolutely positioned `::after` divider, and that the divider is painted at its inset.
+
+The three pages use fixed 800x600 configs. Their goldens are generated from independent
+absolute-position reference pages in `render/support/` with `build/render2png`. Chrome geometry was
+cross-checked with `render.py --repo . -w 800 --no-bestfit`: the two solid-colour pages match pixel
+for pixel, and the segmented control matches box/separator/text positions with only the Ahem glyph
+rasterization shifted by 1px between Chrome and Cairo while all three label centers stay aligned.
+On `html/github-litehtml-using.html`, all three label line boxes now resolve to the same vertical
+center inside the 28px segmented control while the page width remains 800px.
+
 ## Paint order of atomic inline-level boxes
 
 `render/css21/inline-table-zorder-001..005.htm` (including the re-enabled `002` and `005`) and

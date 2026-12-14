@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sticky containing block reference</title>
+<style>
+html, body { margin: 0; }
+.topbar { position: absolute; left: 0; top: 0; width: 800px; height: 32px; background: #24292f; }
+.content { position: absolute; left: 16px; top: 56px; width: 768px; height: 72px; background: #0969da; }
+.bar { position: absolute; left: 16px; top: 56px; width: 768px; height: 40px; background: #d0d7de; }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="content"></div>
+<div class="bar"></div>
+</body>
+</html>

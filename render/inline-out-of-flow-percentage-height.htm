@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Out-of-flow block child does not break inline percentage height</title>
+<style>
+html, body { margin: 0; background: #fff; }
+.box {
+    position: absolute;
+    top: 20px;
+    width: 200px;
+    height: 60px;
+    background: #eee;
+    font-size: 0;
+    line-height: 0;
+}
+.with-pseudo { left: 20px; }
+.control { left: 240px; }
+.with-pseudo::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    right: 4px;
+    width: 6px;
+    background: #c00;
+}
+.fill {
+    display: inline-block;
+    width: 120px;
+    height: 100%;
+    vertical-align: top;
+    background: #080;
+}
+</style>
+</head>
+<body>
+<div class="box with-pseudo"><span class="fill"></span></div>
+<div class="box control"><span class="fill"></span></div>
+</body>
+</html>

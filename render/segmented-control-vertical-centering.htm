@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Segmented control labels share a vertical center</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+
+.segmented {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    display: flex;
+    width: 420px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item {
+    flex: 1 1 0;
+    display: block;
+    position: relative;
+    min-width: 0;
+}
+
+.item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    right: -2px;
+    width: 1px;
+    background: #000;
+}
+
+button {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #000;
+    font: 16px/22px Ahem;
+    appearance: none;
+}
+
+button[aria-pressed="true"] {
+    padding: 0;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 1px solid #555;
+    background: #eee;
+}
+
+button[aria-pressed="true"] .content {
+    background: #fff;
+}
+
+.text {
+    font: 16px/22px Ahem;
+}
+</style>
+</head>
+<body>
+<ul class="segmented">
+<li class="item"><button aria-pressed="true"><span class="content"><div class="text">Preview</div></span></button></li>
+<li class="item"><button aria-pressed="false"><span class="content"><div class="text">Code</div></span></button></li>
+<li class="item"><button aria-pressed="false"><span class="content"><div class="text">Blame</div></span></button></li>
+</ul>
+</body>
+</html>
