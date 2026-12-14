@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Definite height clamping establishes the percentage base for children</title>
+    <style>
+        html, body {
+            margin: 0;
+            background: #fff;
+        }
+
+        .case {
+            position: absolute;
+            top: 0;
+            width: 80px;
+        }
+
+        .parent {
+            background: #ccc;
+        }
+
+        .child {
+            height: 100%;
+            background: #36c;
+        }
+
+        #max {
+            left: 0;
+        }
+
+        #max .parent {
+            height: 100px;
+            max-height: 50px;
+        }
+
+        #min {
+            left: 100px;
+        }
+
+        #min .parent {
+            height: 40px;
+            min-height: 80px;
+        }
+
+        #border {
+            left: 200px;
+        }
+
+        #border .parent {
+            box-sizing: border-box;
+            padding: 10px;
+            height: 100px;
+            max-height: 60px;
+        }
+
+        #auto-max {
+            left: 300px;
+        }
+
+        #auto-max .parent {
+            max-height: 50px;
+        }
+
+        #auto-max .content {
+            height: 100px;
+            background: #ddd;
+        }
+
+        #auto-min {
+            left: 400px;
+        }
+
+        #auto-min .parent {
+            min-height: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="max" class="case">
+        <div class="parent">
+            <div class="child"></div>
+        </div>
+    </div>
+    <div id="min" class="case">
+        <div class="parent">
+            <div class="child"></div>
+        </div>
+    </div>
+    <div id="border" class="case">
+        <div class="parent">
+            <div class="child"></div>
+        </div>
+    </div>
+    <div id="auto-max" class="case">
+        <div class="parent">
+            <div class="child"></div>
+            <div class="content"></div>
+        </div>
+    </div>
+    <div id="auto-min" class="case">
+        <div class="parent">
+            <div class="child"></div>
+        </div>
+    </div>
+</body>
+
+</html>

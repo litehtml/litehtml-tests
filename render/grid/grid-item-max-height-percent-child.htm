@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Grid item max-height sets the percentage base of its overlay</title>
+    <style>
+        html, body {
+            margin: 0;
+            background: #fff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 60% auto;
+            width: 720px;
+            grid-row-gap: 12px;
+            grid-column-gap: 12px;
+        }
+
+        .item:first-child {
+            grid-column-start: 1;
+            grid-row-start: 1;
+            grid-row-end: 3;
+            max-height: 550px;
+        }
+
+        .overlay {
+            background: #3a6;
+        }
+
+        .item:first-child .overlay {
+            height: calc(100% + 12px);
+        }
+
+        .item:not(:first-child) .overlay {
+            height: calc(550px/2);
+        }
+
+        .item:nth-child(2) .overlay {
+            background: #36c;
+        }
+
+        .item:nth-child(3) .overlay {
+            background: #d63;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid">
+        <div class="item">
+            <div class="overlay"></div>
+        </div>
+        <div class="item">
+            <div class="overlay"></div>
+        </div>
+        <div class="item">
+            <div class="overlay"></div>
+        </div>
+    </div>
+</body>
+
+</html>
