@@ -139,6 +139,14 @@ subject and reference images were cross-checked in Chrome. Text and vertical wri
 Scrolling, collapsed borders, positioned grid areas, and dynamic direction changes are covered by
 the litehtml native tests.
 
+`render/css-multicol/rtl-columns.htm` and `render/css-multicol/rtl-fragmentation.htm` cover
+multi-column layout in RTL: the first column starts at the inline-start (right) edge, including
+when fewer columns are used than `column-count`; `column-fill: auto` fills right to left;
+`column-rule` gaps, `column-span: all`, and an LTR control are included. The fragmentation page
+covers sliced and cloned block decorations, nested clones, and inline backgrounds split across
+RTL columns. Both goldens come from `render2png` and were cross-checked against Chrome (only
+text line breaking differs).
+
 ## Physical overflow regressions
 
 `render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed

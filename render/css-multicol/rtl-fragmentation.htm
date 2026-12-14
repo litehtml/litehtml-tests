@@ -1,0 +1,19 @@
+<!doctype html>
+<link rel="help" href="https://drafts.csswg.org/css-break-3/#break-decoration">
+<title>RTL fragmentation of block and inline boxes</title>
+<style>
+body { margin: 0; font: 12px/16px monospace; }
+.host { position: absolute; width: 240px; height: 80px; columns: 2; column-gap: 20px; column-fill: auto; direction: rtl; }
+.slice { background: #fd8; border: 2px dotted #a40; }
+.clone { background: #8df; border: 2px solid #06c; padding: 4px; box-decoration-break: clone; }
+#sliced { left: 10px; top: 10px; }
+#cloned { left: 420px; top: 10px; }
+#inline { left: 10px; top: 210px; }
+#inline span { background: #cf9; border: 2px solid #360; }
+#nested { left: 420px; top: 210px; }
+#nested .inner { background: #cdf; border: 2px solid #a40; padding: 4px; box-decoration-break: clone; }
+</style>
+<div class="host" id="sliced"><div class="slice">one two three four five six seven eight nine ten eleven twelve thirteen fourteen</div></div>
+<div class="host" id="cloned"><div class="clone">one two three four five six seven eight nine ten eleven twelve thirteen fourteen</div></div>
+<div class="host" id="inline">one two <span>three four five six seven eight nine ten eleven twelve thirteen fourteen</span> fifteen sixteen seventeen eighteen</div>
+<div class="host" id="nested"><div class="clone"><div class="inner">one two three four five six seven eight nine ten eleven twelve</div></div></div>
