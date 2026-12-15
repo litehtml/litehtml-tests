@@ -1,0 +1,50 @@
+<!doctype html>
+<title>Overlay scrollbars: vertical and horizontal thin bars on a two-axis scroller</title>
+<link rel="help" href="https://drafts.csswg.org/css-scrollbars-1/">
+<style>
+body { margin: 0; background: #fff }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 200px;
+    height: 120px;
+    overflow: auto;
+    background: #f0f0f0;
+}
+.content { width: 400px; height: 400px; }
+.content div { float: left; width: 100px; height: 100px }
+.hscroller {
+    position: absolute;
+    left: 20px;
+    top: 160px;
+    width: 200px;
+    height: 40px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #f0f0f0;
+}
+.hcontent { width: 400px; height: 40px; }
+.hcontent div { float: left; width: 100px; height: 40px }
+.a { background: #d95f5f }
+.b { background: #4d8f5a }
+.c { background: #4a6fa5 }
+.d { background: #c9a227 }
+.e { background: #7a4fa5 }
+.f { background: #3f8f8f }
+.g { background: #a55f8f }
+.h { background: #6f7f3f }
+</style>
+<div class="scroller">
+    <div class="content">
+        <div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div>
+        <div class="e"></div><div class="f"></div><div class="g"></div><div class="h"></div>
+        <div class="d"></div><div class="a"></div><div class="b"></div><div class="c"></div>
+        <div class="h"></div><div class="g"></div><div class="f"></div><div class="e"></div>
+    </div>
+</div>
+<div class="hscroller">
+    <div class="hcontent">
+        <div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div>
+    </div>
+</div>

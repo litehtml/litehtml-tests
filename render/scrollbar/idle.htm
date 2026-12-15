@@ -1,0 +1,29 @@
+<!doctype html>
+<title>Overlay scrollbars: no bars without a pointer over the scroller</title>
+<link rel="help" href="https://drafts.csswg.org/css-scrollbars-1/">
+<style>
+body { margin: 0; background: #fff }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 200px;
+    height: 120px;
+    overflow-y: auto;
+    background: #f0f0f0;
+}
+.scroller div { height: 32px }
+.a { background: #d95f5f }
+.b { background: #4d8f5a }
+.c { background: #4a6fa5 }
+.d { background: #c9a227 }
+.e { background: #7a4fa5 }
+</style>
+<div class="scroller">
+    <div class="a"></div><div class="b"></div><div class="c"></div>
+    <div class="d"></div><div class="e"></div>
+    <div class="a"></div><div class="b"></div><div class="c"></div>
+    <div class="d"></div><div class="e"></div>
+    <div class="a"></div><div class="b"></div><div class="c"></div>
+    <div class="d"></div><div class="e"></div>
+</div>
