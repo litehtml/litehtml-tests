@@ -174,6 +174,13 @@ Two existing goldens reflect the new behavior: `css21/fixed-table-layout-009.htm
 at the padding edge, and `css-grid/grid-items/grid-item-minimum-size-single-axis-scroll-container.html`
 no longer includes an extra 100px of blank height from the scrollable grid row.
 
+`render/scroll-ensure-visible.htm` uses the `ensurevisible` render2png key to scroll an
+`overflow: hidden` container so a middle target is at the scrollport top.
+`render/scroll-ensure-visible-nested.htm` covers nested hidden scroll containers with padding and
+borders, `render/scroll-ensure-visible-axes.htm` covers simultaneous vertical and horizontal
+revealing, and `render/scroll-ensure-visible-clip.htm` confirms an `overflow: clip` container is not
+scrolled.
+
 ## Percentage max-width image regressions
 
 `render/image-percentage-max-width-flex.htm` reduces the Linuxiac article-list
