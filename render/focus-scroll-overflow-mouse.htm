@@ -1,0 +1,28 @@
+<!doctype html>
+<style>
+body { margin: 0; background: #fff; font: 16px serif; }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 200px;
+    height: 80px;
+    overflow: hidden;
+    background: #ddd;
+}
+.row { height: 40px; line-height: 40px; margin: 0; }
+#row1 { background: #e74c3c; }
+#row2 { background: #f39c12; }
+#row3 { background: #2ecc71; }
+#row4 { background: #3498db; }
+#row5 { background: #9b59b6; }
+</style>
+
+<!-- Mouse-origin focus does not scroll the overflow: hidden container. -->
+<div class="scroller">
+    <div class="row" id="row1">row 1</div>
+    <div class="row" id="row2">row 2</div>
+    <div class="row" id="row3"><a id="target" href="#">focused link</a></div>
+    <div class="row" id="row4">row 4</div>
+    <div class="row" id="row5">row 5</div>
+</div>

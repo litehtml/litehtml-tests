@@ -181,6 +181,11 @@ borders, `render/scroll-ensure-visible-axes.htm` covers simultaneous vertical an
 revealing, and `render/scroll-ensure-visible-clip.htm` confirms an `overflow: clip` container is not
 scrolled.
 
+`render/focus-scroll-overflow.htm` uses keyboard-origin focus to reveal a link below the visible
+area of an `overflow: hidden` container; `render/focus-scroll-overflow-input.htm` covers an input,
+`render/focus-scroll-overflow-nested.htm` covers nested hidden containers, and
+`render/focus-scroll-overflow-mouse.htm` confirms mouse-origin focus does not scroll the container.
+
 ## Percentage max-width image regressions
 
 `render/image-percentage-max-width-flex.htm` reduces the Linuxiac article-list

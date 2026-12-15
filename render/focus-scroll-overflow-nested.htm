@@ -1,0 +1,44 @@
+<!doctype html>
+<style>
+body { margin: 0; background: #fff; font: 16px serif; }
+.outer {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 160px;
+    height: 100px;
+    overflow: hidden;
+    border: 4px solid #222;
+    padding: 10px;
+    background: #eee;
+}
+.spacer { height: 40px; }
+.inner {
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    border: 2px solid #444;
+    padding: 5px;
+    background: #fff;
+}
+.row { height: 30px; line-height: 30px; margin: 0; }
+#n1 { background: #e74c3c; }
+#n2 { background: #f39c12; }
+#n3 { background: #2ecc71; }
+#n4 { background: #3498db; }
+#n5 { background: #9b59b6; }
+.tail { height: 120px; }
+</style>
+
+<!-- Keyboard focus reveals a link through nested overflow: hidden containers. -->
+<div class="outer">
+    <div class="spacer"></div>
+    <div class="inner">
+        <div class="row" id="n1">n1</div>
+        <div class="row" id="n2">n2</div>
+        <div class="row" id="n3"><a id="target" href="#">nested link</a></div>
+        <div class="row" id="n4">n4</div>
+        <div class="row" id="n5">n5</div>
+    </div>
+    <div class="tail"></div>
+</div>
