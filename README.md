@@ -186,6 +186,13 @@ area of an `overflow: hidden` container; `render/focus-scroll-overflow-input.htm
 `render/focus-scroll-overflow-nested.htm` covers nested hidden containers, and
 `render/focus-scroll-overflow-mouse.htm` confirms mouse-origin focus does not scroll the container.
 
+`render/scroll-keyboard.htm` uses the `keyscroll` render2png key after a click inside an
+`overflow: auto` container to scroll it down by 40px, and `render/scroll-keyboard-focus.htm`
+checks Page Down after keyboard focus tracks the focused link's container;
+`render/scroll-keyboard-home.htm` pre-scrolls with a wheel event and returns to the top with Home,
+`render/scroll-keyboard-horizontal.htm` scrolls a horizontal container right, and
+`render/scroll-keyboard-none.htm` confirms the key scrolls nothing without a tracked container.
+
 ## Percentage max-width image regressions
 
 `render/image-percentage-max-width-flex.htm` reduces the Linuxiac article-list

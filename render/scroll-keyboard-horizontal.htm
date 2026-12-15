@@ -1,0 +1,22 @@
+<!doctype html>
+<style>
+body { margin: 0; background: #fff; }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 100px;
+    height: 60px;
+    overflow: auto;
+    white-space: nowrap;
+    background: #ddd;
+}
+.col { display: inline-block; width: 50px; height: 60px; }
+#col1 { background: #e74c3c; }
+#col2 { background: #f39c12; }
+#col3 { background: #2ecc71; }
+#col4 { background: #3498db; }
+</style>
+
+<!-- Right scrolls a horizontal scroll container tracked by a click by 40px. -->
+<div class="scroller"><div class="col" id="col1"></div><div class="col" id="col2"></div><div class="col" id="col3"></div><div class="col" id="col4"></div></div>
