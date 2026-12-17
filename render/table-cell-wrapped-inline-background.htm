@@ -1,0 +1,70 @@
+<!doctype html>
+<!doctype html>
+<!-- litehtml/litehtml#587: a wrapped inline background in a baseline-aligned table cell must
+     follow each line fragment when the cell's line boxes shift to the row baseline. The notes
+     cell's extra top padding raises the row baseline so the code cell's lines must shift. -->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            margin: 0;
+            color: #000;
+            font-family: sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        table {
+            width: 260px;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        th,
+        td {
+            padding: 6px 13px;
+            border: 1px solid #c0c0c0;
+            overflow-wrap: anywhere;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 30%;
+        }
+
+        td.notes {
+            padding-top: 18px;
+        }
+
+        code {
+            padding: 2px 4px;
+            border-radius: 4px;
+            background-color: #eeeeee;
+            font-family: monospace;
+            font-size: 87.5%;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Document</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>docs/markdown-editor-design.md</code></td>
+                <td class="notes">Some wrapped description text in the second column.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

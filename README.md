@@ -624,6 +624,14 @@ cross-checked against Chrome with `render.py --no-bestfit -w 800 --repo .`. The 
 `css21/basic-css-table-001.htm` and `css21/basic-html-table-001.htm` were refreshed because the table
 border no longer surrounds the caption.
 
+## Negative margin collapsing
+
+`render/css21/c411-vt-mrgn-000.htm` (re-enabled CSS 1/2.1 vertical formatting test) checks that
+adjoining vertical margins collapse per CSS 2.1 §8.3.1: the largest positive margin plus the most
+negative one. In the test's two-column table, `p.eight`'s `margin-bottom:-1cm` followed by `p.nine`'s
+`margin-top:-1cm` collapses to `-1cm` (not the summed `-2cm`), so the left test column has the same
+height and box positions as the right control column and the middle-aligned cells are identical.
+
 ## Table height algorithm and cell baselines
 
 `render/css21/table-height-algorithm-001.htm`, `004`, `009`, `010`, `011`, `012`, `016`, `019`–`026`,
@@ -899,3 +907,64 @@ acceptance with Latin text. The goldens are generated with `build/render2png`.
 The pages use a deterministic 2:1 pattern and no text, so the goldens are font-independent; the
 cropping and placement geometry was cross-checked against headless Chrome. The goldens are
 generated with `build/render2png`.
+
+## Relative font-size units
+
+`render/css21/c526-font-sz-002.htm` (re-enabled CSS 1/2.1 `font-size` test) checks that relative
+font-size units resolve against the parent element's font metrics: `2em`, `2.5ex` and `200%` of an
+Ahem `1em` parent all produce the same 32px block (Ahem's x-height is 0.8em), forming one
+uninterrupted 32x96px column. litehtml previously resolved plain `ex` units against the parent
+font size (like `em`), making the `2.5ex` block 40px wide. `render/css21/font-size-080.htm` was
+refreshed accordingly: `font-size: 1ex` against the 16px Noto Serif body renders the 9px Ahem box
+that Chrome produces. The goldens were generated with `build/render2png` and cross-checked in
+Chrome.
+
+## Inside list markers
+
+`render/css21/c561-list-displ-000.htm` (re-enabled CSS 1 `display` test) covers
+`display: list-item` with `list-style-position: inside`, inline/block `display` overrides and
+`display: none`. litehtml previously right-aligned the decimal marker text inside the
+glyph-marker box (`font-size / 3`), placing it about 8px left of the content edge over the body
+margin (and past the content right edge in RTL), while the first line reserves a full
+`font-size` for the marker. The marker text now starts at the content edge in LTR and ends at
+the content edge in RTL, matching Chrome. `render/css21/list-style-019.htm.png`,
+`render/rtl-list-markers-inside.htm.png` and `render/rtl-list-markers-text.htm.png` were
+refreshed accordingly. The goldens were generated with `build/render2png` and cross-checked in
+Chrome.
+
+## Empty inline boxes and float displacement
+
+`render/css21/floats-149.htm` (re-enabled CSS 2.1 "Empty inlines being displaced by floats" test;
+its `.cfg` disables bestfit to keep the intended 800px viewport) checks that an empty inline box
+with a horizontal margin still produces a line box and that a float moves below the current line
+when it does not fit the remaining width. In the test, `.inline` has `margin-left: 40px` and
+contains only floats; after the first 50% float, the margin leaves 352px on the 784px line, so
+the second 50% float (392px) moves to line 2 (y=30) while the inline box's border box starts at
+x=440. litehtml previously discarded the line box because `line_box::is_empty()` ignored
+horizontal margins (so `.block` kept height 0 and did not paint its green background), and
+`render_item_inline_context::place_inline()` placed the second float beside the first. Floats
+that do not fit the current line are now deferred until the line is finished and flushed at its
+bottom, ignoring trailing collapsible whitespace when checking the remaining width; a lone float
+without preceding line content still overflows at the line top. `render/css21/floats-149.htm.png`
+was regenerated with `build/render2png`; its box geometry was cross-checked against Chrome with
+`render.py --no-bestfit -w 800 --repo .`.
+
+The same float placement fix refreshed the CSS 2.1 float goldens
+`render/css21/c414-flt-ln-000.htm.png`, `c414-flt-ln-001.htm.png`, `c414-flt-ln-003.htm.png`,
+`floats-105.htm.png`, `floats-106.htm.png`, `page-container-005.htm.png` and
+`table-anonymous-block-003.htm.png`; their updated box geometry was cross-checked against Chrome
+at the 800px viewport.
+
+## Float placement order
+
+`render/css21/floats-141.htm` and `render/css21/floats-146.htm` (re-enabled CSS 2.1
+"No higher than earlier floats" tests) check that a float's outer top may not be higher than
+the outer top of any earlier float in the same formatting context (CSS 2.1 §9.5.1). In both
+tests, A (12em) and B (8em / 14em) do not fit side by side in the 20em container, so B moves
+below A; the narrow C (4em) fits beside A but must be placed beside B instead, because B is
+earlier in source order. In `floats-146.htm` C is right-floating and likewise sits beside B
+rather than beside A. litehtml previously only consulted floats whose own `clear` property
+matched the new float's side, so C stayed at the top of the container beside A. The goldens
+were generated with `build/render2png`; the box geometry (B and C on the same row below A,
+C to the right of B in 141 and at the right edge of the line in 146) was cross-checked
+against headless Chrome.
