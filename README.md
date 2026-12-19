@@ -566,6 +566,10 @@ behavior; their box heights were cross-checked against Chrome.
   alignment must move the content from where it is instead of shifting it twice, so the header
   paragraph stays at the top of its cell and is not drawn over the rows below (the mail-newsletter
   header case). The `.cfg` keeps `bestfit` on so `render2png` renders the document twice.
+- `render/css21/column-width-001.htm` and `column-width-002.htm` — a `<col>` width and a
+  `<colgroup>` width each set the only column to `1in` even though the cell asks for `0.5in`; the
+  larger width wins in automatic layout, so the orange column box matches the `1in` blue reference
+  (`96x96` in both render2png and Chrome).
 
 Their box geometry is pixel-identical to Chrome, and the new tests render byte-identically in the
 Docker image.
