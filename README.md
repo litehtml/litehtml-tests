@@ -972,3 +972,23 @@ matched the new float's side, so C stayed at the top of the container beside A. 
 were generated with `build/render2png`; the box geometry (B and C on the same row below A,
 C to the right of B in 141 and at the right edge of the line in 146) was cross-checked
 against headless Chrome.
+
+## Containing blocks
+
+The re-enabled CSS 2.1 `render/css21/containing-block-002.htm`,
+`005.htm`, `017.htm` and `031.htm` tests cover table-cell and inline containing blocks:
+
+- In `containing-block-002.htm` and `005.htm`, the `height:100%` child of a `100px`-high table
+  cell previously collapsed to zero height because the cell's explicit height was only applied as
+  a row minimum, not exposed as a percentage base. The cell's specified height now resolves the
+  child's percentage height, filling the red cell with green with no red visible.
+- In `containing-block-017.htm` and `031.htm`, absolute children of a positioned inline ancestor
+  were hoisted out of the inline by `split_inlines()` or measured against the inline's empty
+  `m_pos`, so they used the initial containing block. Out-of-flow block children now stay under a
+  positioned inline ancestor, and wrapped inline containing blocks use the first fragment's
+  top/left padding edge and the last fragment's bottom/right padding edge. The 017 page shows no
+  red and its two green 30x30 boxes cover both controls; the 031 page shows four distinct green
+  100x100 squares and no red.
+
+The goldens were generated with `build/render2png`; the required visible geometry was verified
+against each page's assertion.
