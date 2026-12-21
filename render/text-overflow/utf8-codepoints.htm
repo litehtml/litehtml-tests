@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>text-overflow UTF-8 codepoint boundaries</title>
+<style>
+html, body { margin: 0; }
+body { font: 20px/26px sans-serif; }
+p { margin: 0 0 8px; }
+.box { width: 180px; margin: 0 12px 12px; padding: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #e8eefc; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.w160 { width: 160px; }
+.w200 { width: 200px; }
+.w240 { width: 240px; }
+</style>
+</head>
+<body>
+<p class="label">accented Latin</p>
+<div class="box w160">éééééééééééééééééééééééééééééé</div>
+
+<p class="label">Cyrillic</p>
+<div class="box w200">Приветмирприветмирприветмирприветмир</div>
+
+<p class="label">Cyrillic, Greek and Latin mixed</p>
+<div class="box w240">café-αβγδεζηθικλμνξοπρστυφχψω-Приветмир</div>
+
+<p class="label">Greek</p>
+<div class="box w180">αβγδεζηθικλμνξοπρστυφχψωαβγδεζηθικλμνξοπρστυφχψω</div>
+</body>
+</html>

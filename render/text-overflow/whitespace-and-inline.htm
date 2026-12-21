@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>text-overflow whitespace and inline content</title>
+<style>
+html, body { margin: 0; }
+body { font: 20px/26px monospace; }
+p { margin: 0 0 8px; }
+.box { width: 144px; margin: 0 12px 12px; padding: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #e8eefc; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.w156 { width: 156px; }
+.w144 { width: 144px; }
+.w132 { width: 132px; }
+.hl { background: #fc0; }
+.ib { display: inline-block; width: 48px; height: 20px; background: #0a0; vertical-align: middle; }
+</style>
+</head>
+<body>
+<p class="label">trailing space fits before ellipsis</p>
+<div class="box w156">Hello world this is long</div>
+
+<p class="label">trailing space dropped when it does not fit</p>
+<div class="box w144">Hello world this is long</div>
+
+<p class="label">ellipsis trims the previous word</p>
+<div class="box w132">Hello world this is long</div>
+
+<p class="label">inline span background stays visible when clipped</p>
+<div class="box">abc<span class="hl">defghijklmnopqrst</span></div>
+
+<p class="label">inline-block stays before ellipsis</p>
+<div class="box w144">Short <span class="ib"></span> after</div>
+
+<p class="label">crossing inline-block is hidden by ellipsis</p>
+<div class="box w144">Hello world<span class="ib"></span></div>
+</body>
+</html>

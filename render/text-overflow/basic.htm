@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>text-overflow: ellipsis basics</title>
+<style>
+html, body { margin: 0; }
+body { font: 20px/26px monospace; }
+p { margin: 0 0 8px; }
+.box { width: 144px; margin: 0 12px 12px; padding: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #e8eefc; }
+.label { font: 12px/16px monospace; color: #555; margin: 0 0 2px 12px; }
+.center { text-align: center; }
+.right { text-align: right; }
+.clip { text-overflow: clip; }
+.normal { white-space: normal; }
+.visible { overflow: visible; }
+.inner { overflow: hidden; text-overflow: clip; }
+.inblock { display: inline-block; }
+</style>
+</head>
+<body>
+<p class="label">ellipsis: nowrap text overflows content box</p>
+<div class="box">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">text-align: center still clips at inline-start</p>
+<div class="box center">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">text-align: right still clips at inline-start</p>
+<div class="box right">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">text-overflow: clip</p>
+<div class="box clip">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">white-space: normal with unbreakable word</p>
+<div class="box normal">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">text-overflow is not inherited by a child block</p>
+<div class="box"><div class="inner">abcdefghijklmnopqrstuvwxyz</div></div>
+
+<p class="label">inline-block container with ellipsis</p>
+<div class="box inblock">abcdefghijklmnopqrstuvwxyz</div>
+
+<p class="label">overflow: visible ignores text-overflow: ellipsis</p>
+<div class="box visible">abcdefghijklmnopqrstuvwxyz</div>
+</body>
+</html>

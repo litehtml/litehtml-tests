@@ -1,5 +1,5 @@
 {
-  "tests": 8912,
+  "tests": 8916,
   "name": "AllTests",
   "testsuites": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "name": "render_test",
-      "tests": 8911,
+      "tests": 8915,
       "testsuite": [
         {
           "name": "_\/0",
@@ -53299,186 +53299,210 @@
         },
         {
           "name": "_\/8880",
-          "value_param": "\"text-shadow\/basic.htm\"",
+          "value_param": "\"text-overflow\/basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8881",
-          "value_param": "\"text-shadow\/clip.htm\"",
+          "value_param": "\"text-overflow\/text-shadow.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8882",
-          "value_param": "\"text-shadow\/multiple.htm\"",
+          "value_param": "\"text-overflow\/utf8-codepoints.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8883",
-          "value_param": "\"text-shadow\/none-invalid.htm\"",
+          "value_param": "\"text-overflow\/whitespace-and-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8884",
-          "value_param": "\"text-shadow\/redraw.htm\"",
+          "value_param": "\"text-shadow\/basic.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8885",
-          "value_param": "\"text-transform-unicode.htm\"",
+          "value_param": "\"text-shadow\/clip.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8886",
-          "value_param": "\"text-wrap\/inheritance-inline.htm\"",
+          "value_param": "\"text-shadow\/multiple.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8887",
-          "value_param": "\"text-wrap\/inline-run-wrap.htm\"",
+          "value_param": "\"text-shadow\/none-invalid.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8888",
-          "value_param": "\"text-wrap\/min-content-inline-padding.htm\"",
+          "value_param": "\"text-shadow\/redraw.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8889",
-          "value_param": "\"text-wrap\/min-content-sizing.htm\"",
+          "value_param": "\"text-transform-unicode.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8890",
-          "value_param": "\"text-wrap\/overflow-wrap-anywhere.htm\"",
+          "value_param": "\"text-wrap\/inheritance-inline.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8891",
-          "value_param": "\"text-wrap\/overflow-wrap-break-word.htm\"",
+          "value_param": "\"text-wrap\/inline-run-wrap.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8892",
-          "value_param": "\"text-wrap\/utf8-codepoints.htm\"",
+          "value_param": "\"text-wrap\/min-content-inline-padding.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8893",
-          "value_param": "\"text-wrap\/white-space-interaction.htm\"",
+          "value_param": "\"text-wrap\/min-content-sizing.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8894",
-          "value_param": "\"text-wrap\/word-break-break-all.htm\"",
+          "value_param": "\"text-wrap\/overflow-wrap-anywhere.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8895",
-          "value_param": "\"text-wrap\/word-wrap-alias.htm\"",
+          "value_param": "\"text-wrap\/overflow-wrap-break-word.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8896",
-          "value_param": "\"top_bottom_va1.html\"",
+          "value_param": "\"text-wrap\/utf8-codepoints.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8897",
-          "value_param": "\"top_bottom_va2.html\"",
+          "value_param": "\"text-wrap\/white-space-interaction.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8898",
-          "value_param": "\"transform-invalid.htm\"",
+          "value_param": "\"text-wrap\/word-break-break-all.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8899",
-          "value_param": "\"transform-matrix.htm\"",
+          "value_param": "\"text-wrap\/word-wrap-alias.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8900",
-          "value_param": "\"transform-origin.htm\"",
+          "value_param": "\"top_bottom_va1.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8901",
-          "value_param": "\"transform-overflow-clip-hover.htm\"",
+          "value_param": "\"top_bottom_va2.html\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8902",
-          "value_param": "\"transform-overflow-clip.htm\"",
+          "value_param": "\"transform-invalid.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8903",
-          "value_param": "\"transform-rotate.htm\"",
+          "value_param": "\"transform-matrix.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8904",
-          "value_param": "\"transform-scale.htm\"",
+          "value_param": "\"transform-origin.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8905",
-          "value_param": "\"transform-search-icon.htm\"",
+          "value_param": "\"transform-overflow-clip-hover.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8906",
-          "value_param": "\"transform-skew.htm\"",
+          "value_param": "\"transform-overflow-clip.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8907",
-          "value_param": "\"transform-stacking.htm\"",
+          "value_param": "\"transform-rotate.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8908",
-          "value_param": "\"transform-translate-context.htm\"",
+          "value_param": "\"transform-scale.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8909",
-          "value_param": "\"transform-translate.htm\"",
+          "value_param": "\"transform-search-icon.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
         },
         {
           "name": "_\/8910",
+          "value_param": "\"transform-skew.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/8911",
+          "value_param": "\"transform-stacking.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/8912",
+          "value_param": "\"transform-translate-context.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/8913",
+          "value_param": "\"transform-translate.htm\"",
+          "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
+          "line": 99
+        },
+        {
+          "name": "_\/8914",
           "value_param": "\"vertical-align-length-percentage.htm\"",
           "file": "\/home\/tordex\/projects\/litehtml-testsuit\/litehtml-tests\/render_test.cpp",
           "line": 99
