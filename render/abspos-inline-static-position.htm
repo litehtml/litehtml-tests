@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Regression test for the Phoronix header search field: the absolutely positioned Search
+     button has top:auto, so its static top is the top of the line it would have been placed
+     on. The search line is 31px tall while the text input is only 25px tall, so resolving the
+     static position against the unfinished line box height pushed the button below the white
+     search box. -->
+<style>
+body { margin: 0; background: #348755; font: 14px serif; }
+#search { position: relative; background: #FFF; width: 324px; height: 31px; margin: 6px 0 0 10px; padding-left: 10px; line-height: 31px; border: 1px solid transparent; min-width: 200px; box-sizing: border-box; }
+#search input { border: 0; }
+#search input:not([type]), #search input[type='text'] { height: 25px; width: calc(100% - 80px); }
+#search input[type='submit'] { background-color: #348755; position: absolute; right: 3px; color: #FFF; height: 25px; margin-top: 2px; border-radius: 2px; }
+</style>
+<div id="search">
+    <form action="https://www.google.com" id="cse-search-box">
+      <div>
+        <input type="hidden" name="cx" value="partner-pub-0253814508491313:1305299758" />
+        <input type="hidden" name="ie" value="UTF-8" />
+        <input type="text" name="q" />
+        <input type="submit" name="sa" value="Search" />
+      </div>
+    </form>
+</div>
