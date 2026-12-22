@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<style>
+:root {
+    --font-size-base: 1rem;
+}
+
+html, body {
+    margin: 0;
+    font-family: serif;
+    font-size: 1rem;
+    font-size: var(--font-size-base);
+}
+
+body {
+    padding: 20px;
+}
+
+input {
+    display: block;
+    box-sizing: border-box;
+    width: 260px;
+    height: 40px;
+    padding: 6px 8px;
+    border: 1px solid #333;
+    font-family: serif;
+    font-size: 1rem;
+    font-size: var(--font-size-base);
+}
+
+input + input {
+    margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<input type="text" placeholder="Your email address">
+<input type="text" value="Visible value">
+</body>
+</html>

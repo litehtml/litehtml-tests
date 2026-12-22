@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Border-box content width for floated children</title>
+<style>
+html, body { margin: 0; padding: 0; background: #666; }
+.article { float: left; width: 72%; padding: 4%; box-sizing: border-box; background: #fff; }
+.content { float: left; width: 100%; background: #dfe8f4; }
+p { margin: 0 0 12px 0; font-size: 16px; line-height: 22px; }
+.quote { margin: 0; padding: 8px 12px; border: 1px solid #888; background: #f4f4f4; }
+</style>
+</head>
+<body>
+<div class="article">
+    <div class="content">
+        <p>The news column must keep its paragraphs inside the white article card. When the article uses border-box sizing and padding, a floated full-width content box has to resolve its width against the article's content box.</p>
+        <div class="quote">A floated child with width: 100% should align with the article's left and right content edges.</div>
+    </div>
+</div>
+</body>
+</html>
