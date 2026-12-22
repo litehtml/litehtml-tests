@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Text inputs honor text-indent</title>
+<style>
+html, body { margin: 0; padding: 0; background: #666; }
+.sidebar { width: 300px; padding: 20px; background: #fff; color: #555;
+           font: 14px/1.5 "Noto Sans", sans-serif; }
+input.text { display: block; width: 100%; margin: 0 0 12px 0; background: #fff;
+             color: #999; border: 1px solid #DDD; box-sizing: border-box; text-indent: 10px;
+             font-family: inherit; font-size: 14px; line-height: 1.5; }
+#s, #s_value { padding: 15px 0; }
+input.padded { padding: 8px 12px; color: #444; border-color: #D8D8D8; }
+input.percent { padding: 8px 12px; color: #444; border-color: #D8D8D8; text-indent: 10%; }
+input.negative { padding: 8px 12px; color: #444; border-color: #D8D8D8; text-indent: -6px; }
+#focused:focus { outline: none; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <input class="text" id="s" type="text" placeholder="Search the site">
+    <input class="text" id="s_value" type="text" value="Typed text">
+    <input class="text padded" type="text" placeholder="Padded and indented">
+    <input class="text percent" type="text" value="Percentage indent">
+    <input class="text negative" type="text" value="Negative indent">
+    <input class="text padded" id="focused" type="text" value="Focused text">
+</div>
+</body>
+</html>
