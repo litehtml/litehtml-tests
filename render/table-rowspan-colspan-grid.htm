@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- A cell with both colspan and rowspan occupies every slot of its rectangle. A later row
+     must not place a cell in one of its spanned columns, and row-group clipping must also
+     clip the copied rowspans on the colspan placeholder slots. -->
+<style>
+html, body { margin: 0; background: #fff; }
+table { border-spacing: 0; margin: 0 0 16px; }
+td { padding: 0; }
+.cell { height: 20px; }
+.w80 { width: 80px; }
+.w40 { width: 40px; }
+.red { background: #e66; }
+.blue { background: #58f; }
+.green { background: #4c6; }
+.yellow { background: #fd4; }
+</style>
+
+<table>
+<tr><td colspan="2" rowspan="2"><div class="cell w80 red"></div></td><td><div class="cell w40 blue"></div></td></tr>
+<tr><td><div class="cell w40 green"></div></td></tr>
+<tr><td><div class="cell w40 yellow"></div></td><td><div class="cell w40 yellow"></div></td><td><div class="cell w40 blue"></div></td></tr>
+</table>
+
+<table>
+<tbody>
+<tr><td colspan="2" rowspan="5"><div class="cell w80 red"></div></td><td><div class="cell w40 blue"></div></td></tr>
+<tr><td><div class="cell w40 green"></div></td></tr>
+</tbody>
+<tbody>
+<tr><td><div class="cell w40 yellow"></div></td><td><div class="cell w40 yellow"></div></td><td><div class="cell w40 blue"></div></td></tr>
+</tbody>
+</table>

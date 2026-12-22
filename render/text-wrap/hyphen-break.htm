@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hyphen line break and min-content width</title>
+<style>
+html, body { margin: 0; }
+body { font: 16px/20px Ahem; }
+p { margin: 8px 0 2px; font: 12px/16px monospace; color: #444; }
+.box { width: 200px; margin: 0 0 8px; background: #e8eefc; }
+.numeric { width: 80px; }
+.min-content { width: min-content; background: #fde8e8; }
+</style>
+<p>normal: breaks after the hyphen</p>
+<div class="box">Mountbatten-Windsor</div>
+
+<p>min-content: widest hyphen-delimited piece</p>
+<div class="box min-content">Mountbatten-Windsor</div>
+
+<p>numeric range: no break</p>
+<div class="box numeric">123-456</div>
+
+<p>non-breaking hyphen: no break</p>
+<div class="box">Mountbatten&#x2011;Windsor</div>
