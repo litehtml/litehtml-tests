@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Padded select keeps its intrinsic line height</title>
+<style>
+html, body { margin: 0; padding: 0; background: #666; }
+.sidebar { width: 300px; padding: 20px; background: #fff; font: 14px/1.5 "Noto Sans", sans-serif; color: #555; }
+h3 { margin: 0 0 12px 0; font-family: "Roboto Slab", Georgia, serif; font-size: 20px; color: #222; }
+input, textarea, select { padding: 8px 12px; font-size: 14px; color: #444; border: 1px solid #D8D8D8; font-family: inherit; }
+select { padding: 6px 10px; border-color: #D8D8D8; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <h3>Topics</h3>
+    <select id="topics"><option>Select Category</option><option>.NET</option><option>Desktop environments</option></select>
+</div>
+</body>
+</html>
