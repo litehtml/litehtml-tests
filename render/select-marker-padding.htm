@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Combobox marker ignores padding</title>
+<style>
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font: 16px "Noto Sans", sans-serif; color: #000; }
+select {
+	display: block;
+	box-sizing: border-box;
+	width: 240px;
+	height: 64px;
+	margin: 0 0 12px 20px;
+	border: 1px solid #333;
+	background: #e9e9e9;
+	font: inherit;
+}
+#padded { padding: 20px; }
+#right { padding: 0 30px 0 0; }
+#top { padding: 20px 0 0 0; }
+#bottom { padding: 0 0 20px 0; }
+#left { padding: 0 0 0 28px; }
+</style>
+</head>
+<body>
+<!-- Chrome anchors the dropdown marker to the padding-box right edge and centres it in the
+     border box: padding moves the selected label but not the marker. -->
+<select id="padded"><option>Option 1</option><option>Very long Option 3</option></select>
+<select id="right"><option>Option 1</option><option>Very long Option 3</option></select>
+<select id="top"><option>Option 1</option><option>Very long Option 3</option></select>
+<select id="bottom"><option>Option 1</option><option>Very long Option 3</option></select>
+<select id="left"><option>Option 1</option><option>Very long Option 3</option></select>
+</body>
+</html>
