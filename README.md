@@ -894,6 +894,21 @@ table stays comparable with the GitHub page. `keep-all` is currently parse-only 
 does not suppress CJK line breaks, and the suite bundles no CJK font, so the test covers keyword
 acceptance with Latin text. The goldens are generated with `build/render2png`.
 
+## Aspect ratio
+
+`render/aspect-ratio/` covers CSS `aspect-ratio` on replaced elements:
+
+- `cnet-cards.htm` — three CNET-style cards with images of different natural ratios and
+  `width:100%; height:auto; object-fit:cover; aspect-ratio:16/9`, verifying that all cards receive
+  the same 16:9 image height.
+- `aspect-ratio-values.htm` — explicit ratios overriding natural ratios, definite height with auto
+  width, `auto <ratio>` and `<ratio> auto` natural-ratio fallback, `box-sizing` content-box versus
+  border-box, min/max constraints, and `initial`, `unset`, invalid, and degenerate values.
+
+The pages use solid-color 16:9, square, and portrait images and no text, so the goldens are
+font-independent. Their geometry was cross-checked pixel-for-pixel against headless Chrome, and
+the goldens are generated with `build/render2png`.
+
 ## Object fit
 
 `render/object-fit/` covers CSS `object-fit` and `object-position` for replaced images:

@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .row { display: flex; gap: 12px; margin: 0 0 12px 12px; align-items: flex-start; }
+    .cell { flex: none; background: #dddddd; }
+    img { display: block; }
+    .w120 { width: 120px; height: auto; }
+    .h80 { width: auto; height: 80px; }
+    .r2 { aspect-ratio: 2; }
+    .r15 { aspect-ratio: 1.5; }
+    .auto-r2 { aspect-ratio: auto 2; }
+    .r2-auto { aspect-ratio: 2 auto; }
+    .initial { aspect-ratio: initial; }
+    .unset { aspect-ratio: unset; }
+    .invalid { aspect-ratio: -1; }
+    .degenerate { aspect-ratio: 1/0; }
+    .min-h { aspect-ratio: 2; min-height: 80px; }
+    .max-w { aspect-ratio: 2; max-width: 100px; }
+    .max-h { aspect-ratio: 1/2; max-height: 40px; }
+    .border-box {
+        box-sizing: border-box;
+        width: 120px;
+        height: auto;
+        padding: 10px;
+        border: 5px solid #222222;
+        background: #cccccc;
+        aspect-ratio: 2;
+    }
+    .content-box {
+        box-sizing: content-box;
+        width: 120px;
+        height: auto;
+        padding: 10px;
+        border: 5px solid #222222;
+        background: #cccccc;
+        aspect-ratio: 2;
+    }
+</style>
+</head>
+<body>
+<div class="row">
+    <div class="cell"><img class="w120 r2" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 r15" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="h80 r2" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 auto-r2" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 r2-auto" src="support/square-40x40.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="cell"><img class="border-box" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="content-box" src="support/square-40x40.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="cell"><img class="w120 min-h" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="h80 max-w" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 max-h" src="support/square-40x40.png" alt=""></div>
+</div>
+<div class="row">
+    <div class="cell"><img class="w120 initial" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 unset" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 invalid" src="support/square-40x40.png" alt=""></div>
+    <div class="cell"><img class="w120 degenerate" src="support/square-40x40.png" alt=""></div>
+</div>
+</body>
+</html>
