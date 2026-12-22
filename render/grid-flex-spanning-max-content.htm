@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- An item spanning a flexible track and a max-content track must distribute its
+     contribution only to the flexible track. The outer repeat(2, 1fr) grid keeps two
+     cards side by side while each card's max-content date column stays at its own width. -->
+<style>
+body { margin: 8px; color: transparent; font: 16px/1 Ahem; }
+.news { display: grid; width: 400px; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { display: grid; grid-template-columns: 1fr max-content;
+        grid-template-areas: "source date" "summary summary"; grid-template-rows: 16px 32px;
+        padding: 4px; background: #dddddd; }
+.source { grid-area: source; background: #dd3333; }
+.date { grid-area: date; background: #3366cc; white-space: nowrap; }
+.summary { grid-area: summary; background: #33aa66; }
+</style>
+<div class="news">
+  <article class="card">
+    <div class="source">AAAAAA</div>
+    <div class="date">DDDD</div>
+    <div class="summary">XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX</div>
+  </article>
+  <article class="card">
+    <div class="source">AAAAAA</div>
+    <div class="date">DDDD</div>
+    <div class="summary">XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX</div>
+  </article>
+</div>

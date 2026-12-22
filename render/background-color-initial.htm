@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- CSS-wide initial/unset on a button's background-color must override the normal button
+     background, leaving the dark navigation background visible behind the menu buttons. -->
+<style>
+body { margin: 0; }
+.menu { display: flex; align-items: center; width: 320px; height: 48px; background-color: #18191b; }
+.menu button { appearance: none; box-sizing: border-box; border: 0; border-radius: 0;
+               width: 64px; height: 32px; margin: 0 4px; padding: 0;
+               background-color: #efefef; color: transparent; font: 16px/1 Ahem; }
+.menu .initial { background-color: initial; }
+.menu .unset { background-color: unset; }
+</style>
+<div class="menu">
+  <button class="initial">HTML</button>
+  <button class="unset">CSS</button>
+  <button class="control">XXXX</button>
+</div>
