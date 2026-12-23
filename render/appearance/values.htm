@@ -10,9 +10,8 @@ body { padding: 18px 24px; box-sizing: border-box; font: 14px/18px sans-serif; c
 .row > * { vertical-align: middle; margin-right: 16px; }
 input[type="checkbox"] {
   display: inline-block; width: 28px; height: 28px; margin: 0 16px 0 0; padding: 0;
-  border: 2px solid #333; border-radius: 5px; background: #fff; box-sizing: border-box;
+  box-sizing: border-box;
 }
-input[type="checkbox"]:checked { background: #0b5ed7; border-color: #0b5ed7; }
 .auto { appearance: auto; }
 #legacy { appearance: checkbox; }
 #none-then-legacy { appearance: none; appearance: textfield; }
@@ -22,7 +21,9 @@ input[type="checkbox"]:checked { background: #0b5ed7; border-color: #0b5ed7; }
 #inherit { appearance: inherit; }
 #initial { appearance: initial; }
 #unset { appearance: unset; }
-#none-then-legacy, #legacy-then-none, #inherit { background: #ffe08a; border-color: #b36b00; }
+#none-then-legacy, #legacy-then-none, #inherit {
+  border: 2px solid #b36b00; border-radius: 5px; background: #ffe08a;
+}
 #noncontrol {
   display: inline-block; width: 64px; height: 28px; border: 2px solid #333;
   border-radius: 5px; background: #b8f5b8; appearance: none;

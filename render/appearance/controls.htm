@@ -13,19 +13,19 @@ body { padding: 18px 24px; box-sizing: border-box; font: 14px/18px sans-serif; c
 input, select, textarea, button { box-sizing: border-box; margin: 0; font: 14px/20px sans-serif; color: #111; }
 input[type="checkbox"], input[type="radio"] {
   display: inline-block; width: 28px; height: 28px; padding: 0;
-  border: 2px solid #333; background: #fff;
 }
-input[type="checkbox"] { border-radius: 5px; }
-input[type="radio"] { border-radius: 50%; }
-input[type="checkbox"].stretched, input[type="radio"].stretched {
-  width: 120px; height: 36px; border-radius: 50%; border-color: #06c;
-}
-input[type="checkbox"]:checked { background: #0b5ed7; border-color: #0b5ed7; }
-input[type="radio"]:checked { border-color: #0b5ed7; }
+input[type="checkbox"].default-size, input[type="radio"].default-size { width: auto; height: auto; }
 .auto { appearance: auto; }
 .none { appearance: none; }
-.none[type="checkbox"]:checked { background: #ffe08a; border-color: #b36b00; }
-.none[type="radio"]:checked { border-color: #b36b00; }
+.css-none[type="checkbox"], .css-none[type="radio"] {
+  border: 2px solid #333; background: #fff;
+}
+.css-none[type="checkbox"] { border-radius: 5px; }
+.css-none[type="radio"] { border-radius: 50%; }
+.css-none[type="checkbox"]:checked { background: #ffe08a; border-color: #b36b00; }
+.css-none[type="radio"]:checked { border-color: #b36b00; }
+input[type="checkbox"].stretched, input[type="radio"].stretched { width: 120px; height: 36px; }
+input[type="checkbox"].css-none.stretched, input[type="radio"].css-none.stretched { border-radius: 50%; }
 .dropdown { display: inline-block; width: 210px; height: 32px; padding: 0 6px; border: 1px solid #333; background: #fff; }
 .listbox { display: inline-block; width: 150px; padding: 0; border: 1px solid #333; background: #fff; }
 .text { display: inline-block; width: 130px; height: 32px; padding: 0 6px; border: 1px solid #333; background: #fff; }
@@ -36,23 +36,43 @@ input[type="radio"]:checked { border-color: #0b5ed7; }
 </head>
 <body>
 <div class="section">
-  <div class="label">checkbox / radio: auto keeps tick and dot, none leaves the CSS box only</div>
+  <div class="label">auto uses native container drawing; none uses CSS only</div>
   <div class="row">
     <input type="checkbox" class="auto">
     <input type="checkbox" class="auto" checked>
-    <input type="checkbox" class="none" checked>
+    <input type="checkbox" class="none css-none" checked>
     <input type="radio" class="auto">
     <input type="radio" class="auto" checked>
-    <input type="radio" class="none" checked>
+    <input type="radio" class="none css-none" checked>
   </div>
 </div>
 <div class="section">
-  <div class="label">stretched controls: auto paints a centered square, none paints the full CSS box</div>
+  <div class="label">unstyled appearance:none is invisible; auto uses 13px defaults unless CSS sets size</div>
+  <div class="row">
+    <input type="checkbox" class="none" checked>
+    <input type="radio" class="none" checked>
+    <input type="checkbox" class="auto default-size">
+    <input type="checkbox" class="auto default-size" checked>
+    <input type="radio" class="auto default-size">
+    <input type="radio" class="auto default-size" checked>
+  </div>
+</div>
+<div class="section">
+  <div class="label">stretched: auto centers the native control; none paints the full CSS box</div>
   <div class="row">
     <input type="checkbox" class="auto stretched" checked>
-    <input type="checkbox" class="none stretched" checked>
+    <input type="checkbox" class="none css-none stretched" checked>
     <input type="radio" class="auto stretched" checked>
-    <input type="radio" class="none stretched" checked>
+    <input type="radio" class="none css-none stretched" checked>
+  </div>
+</div>
+<div class="section">
+  <div class="label">disabled auto controls keep their native disabled appearance</div>
+  <div class="row">
+    <input type="checkbox" class="auto" disabled>
+    <input type="checkbox" class="auto" checked disabled>
+    <input type="radio" class="auto" disabled>
+    <input type="radio" class="auto" checked disabled>
   </div>
 </div>
 <div class="section">

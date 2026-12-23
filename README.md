@@ -347,25 +347,30 @@ text-only `#wide` button now sits on the line baseline of the adjacent content b
 ## Form control shape when stretched
 
 `render/form-control-shape.htm` covers checkbox and radio painting when their CSS box is not square:
-200x100 and 100x200 controls keep the full layout box, while the background, border, checkbox tick
-and radio dot use a square/circle of the shorter side centred in it, matching Chrome. Default-size
-(13x13) checked and unchecked controls stay on the page as a control for the unchanged square case.
-The golden was generated with `build/render2png`; the painted extents and marker placement were
-cross-checked against headless Chrome at the same 800 px viewport, while native border rasterization
-differs, so the golden comes from litehtml.
+200x100 and 100x200 controls keep the full layout box, while the container draws the native control
+in a square/circle of the shorter side centred in it, matching Chrome. Default-size (13x13) checked
+and unchecked controls stay on the page as a control for the unchanged square case. The golden was
+generated with `build/render2png`; the painted extents and control placement were cross-checked
+against headless Chrome at the same 800 px viewport, while native border rasterization differs, so
+the golden comes from litehtml.
 
 ## `appearance` values and control drawing
 
 `render/appearance/controls.htm` covers `appearance: auto` versus `none` on checkboxes and
-radios (checked/unchecked and stretched non-square boxes), dropdown selects (marker and
-selected-label width), listbox rows, text input/textarea/button content. `render/appearance/values.htm`
-covers the initial `auto` value, legacy keyword rejection, declaration ordering (`none` then
-invalid, invalid then `none`), CSS-wide `inherit`/`initial`/`unset`, and the no-op on a
-non-control.
+radios (checked/unchecked, disabled, default 13px size, and stretched non-square boxes), dropdown
+selects (marker and selected-label width), listbox rows, text input/textarea/button content.
+`render/appearance/values.htm` covers the initial `auto` value, legacy keyword rejection,
+declaration ordering (`none` then invalid, invalid then `none`), CSS-wide `inherit`/`initial`/`unset`,
+and the no-op on a non-control.
 
-The goldens are generated with `build/render2png`. Under `none` the full CSS border box is
-painted with no checkbox tick, radio dot, or combobox marker; `auto` keeps the existing
-litehtml control decorations.
+The goldens are generated with `build/render2png`. `appearance: auto` invokes the container's full
+`draw_checkbox`/`draw_radio` callbacks; container default sizes come from `get_checkbox_size` /
+`get_radio_size` (13x13 in the Cairo container) and CSS width/height override them per axis.
+`appearance: none` skips those callbacks and uses author CSS only. The built-in stylesheet supplies
+no border, background, width or height for checkbox/radio, so unstyled `appearance: none` controls
+are invisible. The goldens of `form-control-baseline.htm`, `focus-checkbox-keyboard.htm`,
+`acid1.htm` and `css21/c5526c-display-000.htm` were refreshed for the new container-drawn native
+checkbox/radio controls.
 
 ## Text indent of buttons and replaced control labels
 
