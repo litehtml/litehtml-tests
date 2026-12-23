@@ -344,6 +344,16 @@ were checked against Chrome: in every row the control's label glyphs and the sur
 the same pixel rows. The golden of `render/button-inline-content.htm` was refreshed because its
 text-only `#wide` button now sits on the line baseline of the adjacent content buttons.
 
+## Form control shape when stretched
+
+`render/form-control-shape.htm` covers checkbox and radio painting when their CSS box is not square:
+200x100 and 100x200 controls keep the full layout box, while the background, border, checkbox tick
+and radio dot use a square/circle of the shorter side centred in it, matching Chrome. Default-size
+(13x13) checked and unchecked controls stay on the page as a control for the unchanged square case.
+The golden was generated with `build/render2png`; the painted extents and marker placement were
+cross-checked against headless Chrome at the same 800 px viewport, while native border rasterization
+differs, so the golden comes from litehtml.
+
 ## Text indent of buttons and replaced control labels
 
 `render/form-control-text-indent.htm` covers `text-indent` in normal `<button>` content layout
