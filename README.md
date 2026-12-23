@@ -354,6 +354,19 @@ The golden was generated with `build/render2png`; the painted extents and marker
 cross-checked against headless Chrome at the same 800 px viewport, while native border rasterization
 differs, so the golden comes from litehtml.
 
+## `appearance` values and control drawing
+
+`render/appearance/controls.htm` covers `appearance: auto` versus `none` on checkboxes and
+radios (checked/unchecked and stretched non-square boxes), dropdown selects (marker and
+selected-label width), listbox rows, text input/textarea/button content. `render/appearance/values.htm`
+covers the initial `auto` value, legacy keyword rejection, declaration ordering (`none` then
+invalid, invalid then `none`), CSS-wide `inherit`/`initial`/`unset`, and the no-op on a
+non-control.
+
+The goldens are generated with `build/render2png`. Under `none` the full CSS border box is
+painted with no checkbox tick, radio dot, or combobox marker; `auto` keeps the existing
+litehtml control decorations.
+
 ## Text indent of buttons and replaced control labels
 
 `render/form-control-text-indent.htm` covers `text-indent` in normal `<button>` content layout

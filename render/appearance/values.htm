@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>appearance: values and cascade</title>
+<style>
+html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+body { padding: 18px 24px; box-sizing: border-box; font: 14px/18px sans-serif; color: #222; }
+.row { font-size: 0; line-height: 0; margin-bottom: 18px; }
+.row > * { vertical-align: middle; margin-right: 16px; }
+input[type="checkbox"] {
+  display: inline-block; width: 28px; height: 28px; margin: 0 16px 0 0; padding: 0;
+  border: 2px solid #333; border-radius: 5px; background: #fff; box-sizing: border-box;
+}
+input[type="checkbox"]:checked { background: #0b5ed7; border-color: #0b5ed7; }
+.auto { appearance: auto; }
+#legacy { appearance: checkbox; }
+#none-then-legacy { appearance: none; appearance: textfield; }
+#legacy-then-none { appearance: textfield; appearance: none; }
+#parent { appearance: none; display: inline-block; font-size: 0; line-height: 0; }
+#parent > input { margin-right: 16px; }
+#inherit { appearance: inherit; }
+#initial { appearance: initial; }
+#unset { appearance: unset; }
+#none-then-legacy, #legacy-then-none, #inherit { background: #ffe08a; border-color: #b36b00; }
+#noncontrol {
+  display: inline-block; width: 64px; height: 28px; border: 2px solid #333;
+  border-radius: 5px; background: #b8f5b8; appearance: none;
+}
+</style>
+</head>
+<body>
+<div class="row">
+  <input id="default" type="checkbox" checked>
+  <input id="auto" class="auto" type="checkbox" checked>
+  <input id="legacy" type="checkbox" checked>
+  <input id="none-then-legacy" type="checkbox" checked>
+  <input id="legacy-then-none" type="checkbox" checked>
+</div>
+<div class="row">
+  <div id="parent">
+    <input id="inherit" type="checkbox" checked>
+    <input id="initial" type="checkbox" checked>
+    <input id="unset" type="checkbox" checked>
+  </div>
+  <div id="noncontrol"></div>
+</div>
+</body>
+</html>

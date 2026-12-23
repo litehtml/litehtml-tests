@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>appearance: auto and none on controls</title>
+<style>
+html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+body { padding: 18px 24px; box-sizing: border-box; font: 14px/18px sans-serif; color: #222; }
+.section { margin-bottom: 16px; }
+.label { font-size: 12px; line-height: 16px; color: #555; margin-bottom: 4px; }
+.row { font-size: 0; line-height: 0; }
+.row > * { vertical-align: middle; margin-right: 16px; }
+input, select, textarea, button { box-sizing: border-box; margin: 0; font: 14px/20px sans-serif; color: #111; }
+input[type="checkbox"], input[type="radio"] {
+  display: inline-block; width: 28px; height: 28px; padding: 0;
+  border: 2px solid #333; background: #fff;
+}
+input[type="checkbox"] { border-radius: 5px; }
+input[type="radio"] { border-radius: 50%; }
+input[type="checkbox"].stretched, input[type="radio"].stretched {
+  width: 120px; height: 36px; border-radius: 50%; border-color: #06c;
+}
+input[type="checkbox"]:checked { background: #0b5ed7; border-color: #0b5ed7; }
+input[type="radio"]:checked { border-color: #0b5ed7; }
+.auto { appearance: auto; }
+.none { appearance: none; }
+.none[type="checkbox"]:checked { background: #ffe08a; border-color: #b36b00; }
+.none[type="radio"]:checked { border-color: #b36b00; }
+.dropdown { display: inline-block; width: 210px; height: 32px; padding: 0 6px; border: 1px solid #333; background: #fff; }
+.listbox { display: inline-block; width: 150px; padding: 0; border: 1px solid #333; background: #fff; }
+.text { display: inline-block; width: 130px; height: 32px; padding: 0 6px; border: 1px solid #333; background: #fff; }
+.placeholder::placeholder { color: #777; }
+.area { display: inline-block; width: 150px; height: 48px; padding: 3px 6px; border: 1px solid #333; background: #fff; }
+.button { display: inline-block; height: 32px; padding: 0 12px; border: 1px solid #333; background: #e8e8e8; }
+</style>
+</head>
+<body>
+<div class="section">
+  <div class="label">checkbox / radio: auto keeps tick and dot, none leaves the CSS box only</div>
+  <div class="row">
+    <input type="checkbox" class="auto">
+    <input type="checkbox" class="auto" checked>
+    <input type="checkbox" class="none" checked>
+    <input type="radio" class="auto">
+    <input type="radio" class="auto" checked>
+    <input type="radio" class="none" checked>
+  </div>
+</div>
+<div class="section">
+  <div class="label">stretched controls: auto paints a centered square, none paints the full CSS box</div>
+  <div class="row">
+    <input type="checkbox" class="auto stretched" checked>
+    <input type="checkbox" class="none stretched" checked>
+    <input type="radio" class="auto stretched" checked>
+    <input type="radio" class="none stretched" checked>
+  </div>
+</div>
+<div class="section">
+  <div class="label">selects: auto draws the dropdown marker, none omits it; listbox rows remain</div>
+  <div class="row">
+    <select class="auto dropdown"><option>One</option><option selected>Selected label</option></select>
+    <select class="none dropdown"><option>One</option><option selected>Selected label</option></select>
+    <select class="none listbox" multiple size="3"><option selected>Alpha</option><option>Beta</option><option>Gamma</option></select>
+  </div>
+</div>
+<div class="section">
+  <div class="label">content controls with appearance: none</div>
+  <div class="row">
+    <input class="none text" value="Hello">
+    <input class="none text placeholder" placeholder="Search...">
+    <textarea class="none area">Notes</textarea>
+    <button class="none button" type="button">Action</button>
+  </div>
+</div>
+</body>
+</html>
