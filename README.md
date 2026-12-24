@@ -1064,3 +1064,11 @@ from Chrome by design). `render/appearance/controls.htm.png` was refreshed for t
 its stretched `appearance:none` checkbox and radio (120×36, `border-radius: 50%`, 2px border)
 previously recorded the deformed elliptical border and now match Chrome's clean ellipses.
 Existing circular equal-width rounded-border goldens are unchanged.
+
+## CSS nesting
+
+`render/css-nesting.htm` and `render/archwiki-related-articles.htm` cover CSS Nesting (`&`)
+expansion into `:is()` selectors: child and descendant combinators, nested chains, pseudo-classes
+and pseudo-elements, selector lists, and nested rules inside `@media screen`. The Arch Wiki page
+reproduces the `archwiki-template-meta-related-articles` and template box components with literal
+colors so it isolates the nesting behavior. Both goldens were generated with `build/render2png`.

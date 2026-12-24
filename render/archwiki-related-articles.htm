@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body {
+    margin: 16px;
+    color: #202122;
+    font-family: sans-serif;
+}
+.archwiki-template-meta-related-articles {
+    float: right;
+    clear: right;
+    width: 25%;
+    margin: 0 0 0.5em 0.5em;
+    & > p {
+        background-color: #333;
+        color: #fff;
+        padding: 0.2em;
+        border-bottom: 5px solid #08c;
+        margin: 0;
+        text-align: center;
+        font-weight: bold;
+    }
+    & > ul {
+        list-style-type: none;
+        list-style-image: none;
+        margin: 0;
+        padding: 0.3em;
+        & > li {
+            padding: 0.4em 0;
+            line-height: 1;
+            & a {
+                color: #07b;
+                text-decoration: none;
+            }
+        }
+    }
+}
+div.archwiki-template-box {
+    margin: 1em 0;
+    padding: 0.5em 1em;
+    border: thin solid #08c;
+    border-left-width: 0.25rem;
+    overflow: hidden;
+    & > strong:first-child {
+        display: block;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 0.5em;
+        padding-bottom: 0.25em;
+    }
+}
+</style>
+</head>
+<body>
+<div class="archwiki-template-meta-related-articles">
+    <p>Related articles</p>
+    <ul>
+        <li><a href="#">GNOME/Keyring</a></li>
+        <li><a href="#">XDG Desktop Portal</a></li>
+    </ul>
+</div>
+<p><a href="#">oo7</a> is a <a href="#">D-Bus</a> Secret Service provider written in <a href="#">Rust</a>. It implements <code>org.freedesktop.secrets</code>, the freedesktop.org Secret Storage API, and is intended as a lightweight, cross-desktop replacement for <a href="#">gnome-keyring</a>.</p>
+<div class="archwiki-template-box archwiki-template-box-note">
+    <strong>Note:</strong> Nested template rules style this note's title and the related articles box.
+</div>
+<p>oo7 is developed as part of the <a href="#">linux-credentials</a> project and is the native secret service for the <a href="#">COSMIC</a> desktop environment.</p>
+</body>
+</html>

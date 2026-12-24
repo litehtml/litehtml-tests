@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body {
+    margin: 16px;
+    color: #222;
+    font-family: sans-serif;
+}
+.nest {
+    width: 360px;
+    padding: 8px;
+    border: 2px solid #08c;
+    & > p {
+        margin: 0;
+        padding: 6px 8px;
+        background-color: #333;
+        color: #fff;
+        font-weight: bold;
+    }
+    & > ul {
+        margin: 0;
+        padding: 6px;
+        background-color: #eef4ff;
+        list-style-type: none;
+        & > li {
+            padding: 4px 6px;
+            border-left: 4px solid #08c;
+            & a {
+                color: #07b;
+                text-decoration: none;
+            }
+            &:first-child {
+                background-color: #dff0ff;
+            }
+        }
+    }
+    &::after {
+        content: "Nested ::after";
+        display: block;
+        margin-top: 6px;
+        color: #c00;
+    }
+}
+@media screen {
+    .media {
+        width: 360px;
+        margin-top: 16px;
+        padding: 8px;
+        border: 2px solid #080;
+        & > p {
+            margin: 0;
+            padding: 6px 8px;
+            background-color: #dfd;
+            color: #060;
+        }
+    }
+}
+</style>
+</head>
+<body>
+<div class="nest">
+    <p>Nested title</p>
+    <ul>
+        <li><a href="#">First nested link</a></li>
+        <li><a href="#">Second nested link</a></li>
+    </ul>
+</div>
+<div class="media">
+    <p>Nested rule inside @media screen</p>
+</div>
+</body>
+</html>
