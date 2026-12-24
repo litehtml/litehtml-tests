@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Elliptical border-radius with styled borders</title>
+<style>
+  html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+  div { position: absolute; box-sizing: content-box; width: 140px; height: 80px; border-width: 8px; border-radius: 40px / 25px; background: #cfe; border-color: #036; }
+  #solid { left: 20px; top: 20px; border-style: solid; }
+  #dashed { left: 200px; top: 20px; border-style: dashed; }
+  #dotted { left: 380px; top: 20px; border-style: dotted; }
+  #double { left: 560px; top: 20px; border-style: double; }
+  #inset { left: 20px; top: 140px; border-style: inset; }
+  #outset { left: 200px; top: 140px; border-style: outset; }
+  #groove { left: 380px; top: 140px; border-style: groove; }
+  #ridge { left: 560px; top: 140px; border-style: ridge; }
+</style>
+</head>
+<body>
+  <div id="solid"></div>
+  <div id="dashed"></div>
+  <div id="dotted"></div>
+  <div id="double"></div>
+  <div id="inset"></div>
+  <div id="outset"></div>
+  <div id="groove"></div>
+  <div id="ridge"></div>
+</body>
+</html>

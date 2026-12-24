@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Elliptical border-radius corner seams</title>
+<style>
+  html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+  div { position: absolute; box-sizing: content-box; background: #fff; border-style: solid; }
+  /* Equal widths: the seam runs along the 45 degree geometric diagonal of the ellipse. */
+  #equal { left: 20px; top: 20px; width: 200px; height: 100px; border-width: 6px; border-radius: 50%; border-color: red green blue yellow; }
+  /* Unequal widths with elliptical radii: the seam connects the outer and padding-box corners. */
+  #mixed-ellipse { left: 260px; top: 20px; width: 200px; height: 100px; border-width: 2px 6px 14px 10px; border-radius: 60px / 30px; border-color: red green blue yellow; }
+  /* Unequal widths with circular radii. */
+  #mixed-circle { left: 500px; top: 20px; width: 200px; height: 100px; border-width: 2px 6px 14px 10px; border-radius: 50px; border-color: red green blue yellow; }
+  /* Equal widths on a circle as a control. */
+  #equal-circle { left: 20px; top: 160px; width: 100px; height: 100px; border-width: 6px; border-radius: 50px; border-color: red green blue yellow; }
+</style>
+</head>
+<body>
+  <div id="equal"></div>
+  <div id="mixed-ellipse"></div>
+  <div id="mixed-circle"></div>
+  <div id="equal-circle"></div>
+</body>
+</html>

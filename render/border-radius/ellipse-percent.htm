@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Elliptical border-radius</title>
+<style>
+  html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+  div { position: absolute; box-sizing: content-box; background: coral; border: 3px solid #000; }
+  /* The reported html/test.html case: 200x100 content box, 50% radius. */
+  #reported { left: 20px; top: 20px; width: 200px; height: 100px; border-radius: 50%; }
+  /* Explicit elliptical radii, same box. */
+  #explicit { left: 260px; top: 20px; width: 200px; height: 100px; border-radius: 100px / 50px; }
+  /* Tall ellipse. */
+  #tall { left: 500px; top: 20px; width: 100px; height: 200px; border-radius: 50%; }
+  /* Circular control and square control. */
+  #circle { left: 640px; top: 20px; width: 100px; height: 100px; border-radius: 50px; }
+  #rect { left: 20px; top: 160px; width: 200px; height: 100px; border-radius: 0; }
+</style>
+</head>
+<body>
+  <div id="reported"></div>
+  <div id="explicit"></div>
+  <div id="tall"></div>
+  <div id="circle"></div>
+  <div id="rect"></div>
+</body>
+</html>

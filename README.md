@@ -1035,3 +1035,32 @@ The re-enabled CSS 2.1 `render/css21/containing-block-002.htm`,
 
 The goldens were generated with `build/render2png`; the required visible geometry was verified
 against each page's assertion.
+
+## Elliptical and clamped border-radius
+
+The pages under `render/border-radius/` cover the Cairo container's border drawing for
+non-circular and clamped radii:
+
+- `ellipse-percent.htm` reproduces the reported `html/test.html` box (200×100 content box,
+  `border-radius: 50%`, 3px solid black border, coral background) next to an explicit
+  `border-radius: 100px / 50px` ellipse, a tall `50%` ellipse, a circular `50px` control and a
+  rectangular control. Top/bottom borders are drawn under a 90° rotation, so the rotated
+  elliptical radii must swap x and y with them.
+- `ellipse-colors.htm` checks the corner seam line (from the sharp border-box corner to the
+  sharp padding-box corner) with per-side colors: an equal-width `50%` ellipse, unequal border
+  widths on an ellipse (`60px / 30px`) and on a circle, and an equal-width circle control.
+- `small-radius.htm` covers radii smaller than the border width, where the inner radius clamps
+  to zero and the inner corner becomes a sharp padding-box corner: both axes clamped (`2px`
+  radius with a 5px border), only the vertical or horizontal inner radius clamped
+  (`30px / 8px` and `8px / 30px` with 10px borders), a `4px` radius control, and per-side border
+  widths with a `2px` radius.
+- `ellipse-styles.htm` covers the styled stroke paths (`solid`, `dashed`, `dotted`, `double`,
+  `inset`, `outset`, `groove`, `ridge`) on elliptical `40px / 25px` corners.
+
+All four goldens were generated with `build/render2png` (800×600 viewport, no text) and
+cross-checked against headless Chrome at the same viewport; the solid border geometry matches
+Chrome within antialiasing (seam color blending and the styled-border stroke patterns differ
+from Chrome by design). `render/appearance/controls.htm.png` was refreshed for the same fix:
+its stretched `appearance:none` checkbox and radio (120×36, `border-radius: 50%`, 2px border)
+previously recorded the deformed elliptical border and now match Chrome's clean ellipses.
+Existing circular equal-width rounded-border goldens are unchanged.
