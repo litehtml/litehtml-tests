@@ -1093,3 +1093,15 @@ expansion into `:is()` selectors: child and descendant combinators, nested chain
 and pseudo-elements, selector lists, and nested rules inside `@media screen`. The Arch Wiki page
 reproduces the `archwiki-template-meta-related-articles` and template box components with literal
 colors so it isolates the nesting behavior. Both goldens were generated with `build/render2png`.
+
+## Auto-fit collapsed gutters
+
+`render/grid/grid-auto-fit-collapsed-gutters.htm` reduces the PCWorld author-bio cards grid: a
+400px `repeat(auto-fit, minmax(0, 1fr))` grid with `column-gap: 48px` and a single `<ul>` grid
+item. Auto-fit used to collapse empty tracks without collapsing their gutters, so the retained
+gaps exhausted the grid and left the only `1fr` track with zero width; the golden checks that the
+card list fills the column and its titles wrap normally instead of one character per line. The
+page also compares `auto-fit` with `auto-fill` using `minmax(80px, 1fr)` and a 20px gap: the
+auto-fit items fill three 120px columns to the right edge, while auto-fill keeps its fourth empty
+85px track and gutters. The golden was generated with `build/render2png`; the solid-box geometry
+was cross-checked against headless Chrome.
