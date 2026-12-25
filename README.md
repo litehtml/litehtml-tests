@@ -1151,3 +1151,14 @@ page also compares `auto-fit` with `auto-fill` using `minmax(80px, 1fr)` and a 2
 auto-fit items fill three 120px columns to the right edge, while auto-fill keeps its fourth empty
 85px track and gutters. The golden was generated with `build/render2png`; the solid-box geometry
 was cross-checked against headless Chrome.
+
+## Pointer-events overlays
+
+`render/pointer-events/` reproduces the ubuntu.com always-present search overlay: a fixed
+full-viewport `pointer-events: none` box inside a sticky header with `z-index: 59` and
+`opacity: 0`. `none-overlay-hover.htm` verifies hover reaches the content below,
+`none-overlay-focus.htm` verifies a click focuses a link below, and
+`none-overlay-selection.htm` verifies a drag selects text below. `auto-overlay-hover.htm` is the
+control that keeps the overlay an opaque hit target. Goldens were generated with `build/render2png`;
+`litehtml/tests/pointer_events_test.cpp` covers the property, inheritance, auto overrides and
+wheel hit testing.

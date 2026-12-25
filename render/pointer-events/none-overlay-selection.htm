@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>pointer-events: none lets a drag select text under a fixed overlay</title>
+<link rel="help" href="https://developer.mozilla.org/en-US/docs/Web/CSS/pointer-events">
+<style>
+body { margin: 0; background-color: #ffffff; font-family: serif; font-size: 32px; line-height: 48px; }
+.l-sticky-header { position: sticky; top: 0; z-index: 40; height: 48px; background-color: #262626; }
+/* Same shape as ubuntu.com's always-present search overlay. */
+.p-navigation__search-overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 17, 17, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 59;
+}
+#text { margin: 0; padding: 10px; }
+::selection { background-color: #ffcc00; }
+</style>
+</head>
+<body>
+<div class="l-sticky-header"><div class="p-navigation__search-overlay"></div></div>
+<p id="text">Select this text</p>
+</body>
+</html>

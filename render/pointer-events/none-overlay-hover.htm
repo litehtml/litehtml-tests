@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>pointer-events: none lets hover pass through a fixed overlay</title>
+<link rel="help" href="https://developer.mozilla.org/en-US/docs/Web/CSS/pointer-events">
+<style>
+body { margin: 0; background-color: #ffffff; }
+.l-sticky-header { position: sticky; top: 0; z-index: 40; height: 48px; background-color: #262626; }
+/* Same shape as ubuntu.com's always-present search overlay. */
+.p-navigation__search-overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 17, 17, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 59;
+}
+#target { margin-top: 20px; width: 200px; height: 80px; background-color: #cccccc; }
+#target:hover { background-color: #e95420; }
+</style>
+</head>
+<body>
+<div class="l-sticky-header"><div class="p-navigation__search-overlay"></div></div>
+<div id="target"></div>
+</body>
+</html>
