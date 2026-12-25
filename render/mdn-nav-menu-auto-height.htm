@@ -1,0 +1,52 @@
+<!doctype html>
+<title>MDN navigation menu auto height</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 800px; height: 300px; padding: 20px; box-sizing: border-box; }
+  .menu { position: relative; display: flex; align-items: center; width: 760px; height: 40px; background: #d8dde3; }
+  .menu__tab { width: 80px; }
+  .menu__tab-button { display: block; width: 80px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 0; appearance: none; background: #4b8fb5; }
+  .menu__panel { position: absolute; left: 0; right: 0; top: auto; bottom: auto; margin-top: -1px; background: #1f3a52; font: 16px/20px Ahem; color: transparent; }
+  .menu__panel-title { margin: 0; padding: 10px 16px; line-height: 20px; background: #2b5d8a; }
+  .menu__panel-content { display: grid; gap: 16px; padding: 16px; grid-template-columns: repeat(3, 1fr); }
+  dl { display: grid; align-content: start; margin: 0; row-gap: 8px; background: #30485e; }
+  dt { font-size: 12px; line-height: 16px; }
+  dd { margin: 0; }
+  ul { display: grid; list-style: none; margin: 0; padding: 0; row-gap: 8px; }
+</style>
+<div class="menu">
+  <div class="menu__tab">
+    <button class="menu__tab-button"></button>
+    <div class="menu__panel">
+      <p class="menu__panel-title">HTML: Markup language</p>
+      <div class="menu__panel-content">
+        <dl>
+          <dt>HTML reference</dt>
+          <dd><ul>
+            <li>HTML elements</li>
+            <li>Global attrs</li>
+            <li>Web attributes</li>
+            <li>See all docs</li>
+          </ul></dd>
+        </dl>
+        <dl>
+          <dt>HTML guides</dt>
+          <dd><ul>
+            <li>Images guide</li>
+            <li>HTML cheats</li>
+            <li>Date time</li>
+            <li>Guides index</li>
+          </ul></dd>
+        </dl>
+        <dl>
+          <dt>Markup languages</dt>
+          <dd><ul>
+            <li>SVG graphics</li>
+            <li>MathML docs</li>
+            <li>XML syntax</li>
+          </ul></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

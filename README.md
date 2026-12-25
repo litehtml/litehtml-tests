@@ -283,6 +283,27 @@ independent pixel-sized reference pages in `render/support/`, verified to
 match the subject pages in Chrome. The runner compares the golden PNGs;
 it does not evaluate the HTML `rel=match` links.
 
+## Positioned auto-height after width resolution
+
+`render/abspos-auto-height-opposing-insets.htm` covers absolutely positioned
+boxes with `left:0; right:0` whose resolved width changes their auto height:
+both vertical insets auto, bottom-anchored, top-anchored, both vertical insets
+definite (fill control), and an explicit-height control. The page uses
+fixed-size flex cells and solid fills; its non-white content matches Chrome
+pixel-for-pixel at 800px (`python3 render.py --repo . -w 800 --no-bestfit`).
+
+`render/mdn-nav-menu-auto-height.htm` condenses the MDN header dropdown that
+exposed the bug: an absolutely positioned panel spans the wider menu from a
+narrow menu tab and contains a three-column grid of definition lists. Its auto
+height must come from the final resolved width rather than the narrow static
+layout pass, so the panel ends directly after its columns. The Ahem text is
+transparent and drives only line wrapping; its non-white content also matches
+Chrome pixel-for-pixel at 800px.
+
+Both pages use fixed viewports (`bestfit: false`). Their goldens were generated
+with `build/render2png` and cross-checked against Chrome with `render.py` using
+the repository fonts.
+
 ## Inline break and line-height regressions
 
 `render/inline-break-heights-*.htm` covers consecutive, leading, and trailing

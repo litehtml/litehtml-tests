@@ -1,0 +1,44 @@
+<!doctype html>
+<title>Auto-height positioned boxes with opposing inline insets</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 800px; height: 600px; padding: 20px; box-sizing: border-box; }
+  .host { position: relative; width: 400px; height: 100px; margin-bottom: 12px; background: #d8dde3; }
+  .tab { width: 40px; height: 24px; background: #6b8fb5; }
+  .panel { position: absolute; left: 0; right: 0; background: #1f3a52; }
+  .content { display: flex; flex-wrap: wrap; }
+  .cell { flex: 0 0 40px; height: 20px; }
+  .cell1 { background: #d9534f; }
+  .cell2 { background: #f0ad4e; }
+  .cell3 { background: #5cb85c; }
+  .auto { top: auto; bottom: auto; }
+  .bottom { top: auto; bottom: 10px; }
+  .top { top: 10px; bottom: auto; }
+  .fill { top: 10px; bottom: 10px; }
+  .fixed { height: 30px; }
+</style>
+<div class="host">
+  <div class="tab">
+    <div class="panel auto"><div class="content"><div class="cell cell1"></div><div class="cell cell2"></div><div class="cell cell3"></div></div></div>
+  </div>
+</div>
+<div class="host">
+  <div class="tab">
+    <div class="panel bottom"><div class="content"><div class="cell cell1"></div><div class="cell cell2"></div><div class="cell cell3"></div></div></div>
+  </div>
+</div>
+<div class="host">
+  <div class="tab">
+    <div class="panel top"><div class="content"><div class="cell cell1"></div><div class="cell cell2"></div><div class="cell cell3"></div></div></div>
+  </div>
+</div>
+<div class="host">
+  <div class="tab">
+    <div class="panel fill"><div class="content"><div class="cell cell1"></div><div class="cell cell2"></div><div class="cell cell3"></div></div></div>
+  </div>
+</div>
+<div class="host">
+  <div class="tab">
+    <div class="panel fixed"><div class="content"><div class="cell cell1"></div><div class="cell cell2"></div><div class="cell cell3"></div></div></div>
+  </div>
+</div>
