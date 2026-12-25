@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fieldset establishes a block formatting context</title>
+<style>
+html, body { margin: 0; width: 800px; height: 600px; background: #fff; }
+body { font: 14px/18px Ahem; }
+fieldset { margin: 0; padding: 0; border: 0; background: #ecf2f5; }
+legend { display: none; }
+fieldset .left { float: left; width: 160px; height: 60px; background: #08c; }
+fieldset .right { float: right; width: 80px; height: 40px; background: #0a0; }
+.after { height: 24px; background: #c00; }
+</style>
+</head>
+<body>
+<fieldset id="fieldset-float">
+    <legend>hidden legend</legend>
+    <div class="left"></div>
+    <div class="right"></div>
+</fieldset>
+<div id="after" class="after"></div>
+</body>
+</html>

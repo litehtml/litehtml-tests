@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Arch Linux Package Search block</title>
+<style>
+* { margin: 0; padding: 0; line-height: 1.4; }
+body {
+    min-width: 650px;
+    background: #f6f9fc;
+    color: #222;
+    font: normal 100% sans-serif;
+    text-align: center;
+}
+p { margin: .33em 0 1em; }
+input { vertical-align: middle; }
+select[multiple] { padding: 1px 0; }
+select[multiple] option { padding: 0 0.5em 0 0.3em; }
+input[type=submit] { padding: 0 0.6em; }
+#content {
+    width: 95%;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 0.812em;
+}
+a { text-decoration: none; }
+a:link, a:visited { color: #08c; }
+h2 {
+    font-size: 1.5em;
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid #888;
+}
+div.box {
+    margin-bottom: 1.5em;
+    padding: 0.65em;
+    background: #ecf2f5;
+    border: 1px solid #bcd;
+}
+table { width: 100%; border-collapse: collapse; }
+table .wrap { white-space: normal; }
+th, td { white-space: nowrap; text-align: left; }
+th { vertical-align: middle; font-weight: bold; }
+td { vertical-align: top; }
+table.results {
+    font-size: 0.846em;
+    border-top: 1px dotted #999;
+    border-bottom: 1px dotted #999;
+}
+.results th {
+    padding: 0.5em 1em 0.25em 0.25em;
+    border-bottom: 1px solid #999;
+    white-space: nowrap;
+    background-color: #fff;
+}
+.results td { padding: .3em 1em .3em 3px; }
+.pkglist-stats { font-size: 0.85em; }
+form p { margin: 0.5em 0; }
+fieldset { border: 0; }
+label {
+    width: 12em;
+    vertical-align: top;
+    display: inline-block;
+    font-weight: bold;
+}
+input[type=text],
+input[type=password],
+textarea { padding: 0.10em; }
+.filter-criteria { margin-bottom: 1em; }
+.filter-criteria div {
+    float: left;
+    margin-right: 1.65em;
+    font-size: 0.85em;
+}
+.filter-criteria legend { display: none; }
+.filter-criteria label {
+    width: auto;
+    display: block;
+    font-weight: normal;
+}
+</style>
+</head>
+<body>
+<div id="content">
+<div id="pkglist-search" class="box filter-criteria">
+    <h2>Package Search</h2>
+    <form id="pkg-search" method="get" action="/packages/">
+        <p><input type="hidden" name="sort" id="id_sort"></p>
+        <fieldset>
+            <legend>Enter search criteria</legend>
+            <div>
+                <label for="id_arch" title="Limit results a specific CPU architecture">Arch</label>
+                <select name="arch" id="id_arch" multiple>
+                    <option value="any">any</option>
+                    <option value="x86_64">x86_64</option>
+                </select>
+            </div>
+            <div>
+                <label for="id_repo" title="Limit results to a specific repository">Repository</label>
+                <select name="repo" id="id_repo" multiple>
+                    <option value="Core">Core</option>
+                    <option value="Core-Testing">Core-Testing</option>
+                    <option value="Extra">Extra</option>
+                    <option value="Extra-Testing">Extra-Testing</option>
+                    <option value="Gnome-Unstable">Gnome-Unstable</option>
+                    <option value="KDE-Unstable">KDE-Unstable</option>
+                    <option value="Multilib">Multilib</option>
+                    <option value="Multilib-Testing">Multilib-Testing</option>
+                </select>
+            </div>
+            <div>
+                <label for="id_q" title="Enter keywords as desired (provides are also supported e.g. 'java-environment=7')">Keywords</label>
+                <input type="text" name="q" maxlength="100" size="30" id="id_q">
+            </div>
+            <div>
+                <label for="id_maintainer" title="Limit results to a specific maintainer">Maintainer</label>
+                <select name="maintainer" id="id_maintainer">
+                    <option value="" selected>All</option>
+                    <option value="orphan">Orphan</option>
+                    <option value="alex19EP">Alexander Epaneshnikov</option>
+                    <option value="arodseth">Alexander Rødseth</option>
+                </select>
+            </div>
+            <div>
+                <label for="id_flagged" title="Limit results based on out-of-date status">Flagged</label>
+                <select name="flagged" id="id_flagged">
+                    <option value="" selected>All</option>
+                    <option value="Flagged">Flagged</option>
+                    <option value="Not Flagged">Not Flagged</option>
+                </select>
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <input title="Search for packages using this criteria" type="submit" value="Search" />
+            </div>
+        </fieldset>
+    </form>
+</div>
+<div id="pkglist-results" class="box">
+    <div class="pkglist-stats">
+        <p>16190 matching packages found. Page 1 of 162.</p>
+    </div>
+    <table class="results">
+        <thead>
+            <tr>
+                <th>Arch</th>
+                <th>Repo</th>
+                <th>Name</th>
+                <th>Version</th>
+                <th>Description</th>
+                <th>Last Updated</th>
+                <th>Flag Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>x86_64</td>
+                <td>Extra</td>
+                <td><a href="/packages/extra/x86_64/0ad/">0ad</a></td>
+                <td>0.28.0-5</td>
+                <td class="wrap">Cross-platform, 3D and historically-based real-time strategy game</td>
+                <td>2026-12-16</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>any</td>
+                <td>Extra</td>
+                <td><a href="/packages/extra/any/0ad-data/">0ad-data</a></td>
+                <td>0.28.0-1</td>
+                <td class="wrap">Cross-platform, 3D and historically-based real-time strategy game (data files)</td>
+                <td>2026-02-21</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</div>
+</body>
+</html>
