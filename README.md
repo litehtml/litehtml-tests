@@ -1037,6 +1037,19 @@ were generated with `build/render2png`; the box geometry (B and C on the same ro
 C to the right of B in 141 and at the right edge of the line in 146) was cross-checked
 against headless Chrome.
 
+## Adjacent float rows at large coordinates
+
+`render/archlinux-newslist.htm` reproduces the archlinux.org "Older News" `<dl class="newslist">`
+layout: each row is a left-floated `<dt>` date followed by a normal-flow `<dd>` title, with
+fractional 35.1888px row height, below a 900px spacer so the list starts past y=1024. The golden
+(the `.cfg` uses `drawy: -850` to view the scrolled page in an 800x600 viewport) checks that every
+date starts at the same x instead of shifting right when neighbouring float edges only touch.
+`render/float-right-adjacent-rows.htm` is the mirrored `float: right` fixture covering
+`place_to_right`. Both goldens were generated with `build/render2png`; all date boxes share the
+expected left/right edge and row geometry was cross-checked against headless Chrome. The same
+case is covered deterministically at unit level by litehtml's `tests/inline_layout_test.cpp`,
+which places left- and right-floated rows past y=1024.
+
 ## Containing blocks
 
 The re-enabled CSS 2.1 `render/css21/containing-block-002.htm`,
