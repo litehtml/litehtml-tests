@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- CNET's author card relies on flex-basis: unset overriding the 220px basis from the
+     wider layout so the card with a bio expands to the full card width. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #fff; }
+    .wrap {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 640px;
+        padding: 12px;
+        background: #d9d9d9;
+    }
+    .wrap::before, .wrap::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 4px;
+        background: #333;
+    }
+    .card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        flex-shrink: 0;
+        flex-basis: auto;
+        gap: 12px;
+        background: #eee;
+    }
+    @media (min-width: 640px) {
+        .card { width: 180px; flex-basis: 220px; }
+    }
+    .card:has(.bio) { width: unset; flex-basis: unset; }
+    @media (min-width: 640px) {
+        .card:has(.bio) { width: 100%; flex-basis: unset; }
+    }
+    @media (min-width: 640px) {
+        .card:not(:has(.bio, .names)) { width: auto; max-width: 220px; flex: 0 1 auto; }
+    }
+    .card:has(.names) { width: 100%; flex-basis: 100%; }
+    .header { width: 120px; height: 48px; flex-shrink: 0; background: #0099ff; }
+    .wide { width: 260px; }
+    .bio { flex: 1; height: 60px; padding-left: 12px; background: #00cc00; }
+    .names { width: 260px; height: 20px; background: #ffcc00; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <div class="header"></div>
+        <div class="bio"></div>
+    </div>
+    <div class="card">
+        <div class="header wide"></div>
+    </div>
+    <div class="card">
+        <div class="header wide"></div>
+        <div class="names"></div>
+    </div>
+</div>
+</body>
+</html>

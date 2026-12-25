@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- CSS-wide initial/unset must reset properties that have no property-specific
+     keyword parser, including shorthands that expand to multiple longhands. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body { margin: 0; background: #fff; }
+    body { width: 800px; padding: 8px; box-sizing: border-box; }
+    .row { width: 320px; height: 20px; margin: 0 0 8px; background: #d8d8d8; }
+    .row.tall { height: 44px; }
+    .row.border-row { height: 28px; }
+    .fill { height: 20px; background: #0066cc; }
+    .keep { width: 120px; }
+    .unset-width { width: 120px; width: unset; }
+    .initial-width { width: 120px; width: initial; }
+    .keep-mw { width: 200px; max-width: 80px; }
+    .unset-mw { width: 200px; max-width: 80px; max-width: unset; }
+    .initial-mw { width: 200px; max-width: 80px; max-width: initial; }
+    .margin { width: 60px; height: 20px; background: #cc6600; margin: 12px; }
+    .unset-margin { margin: unset; }
+    .initial-margin { margin: initial; }
+    .frow { display: flex; width: 320px; height: 20px; margin: 0 0 8px; background: #d8d8d8; }
+    .fi { height: 20px; width: 80px; flex-shrink: 0; }
+    .keep-fi { flex-basis: 20px; background: #dd3333; }
+    .unset-fi { flex-basis: 20px; flex-basis: unset; background: #33aa33; }
+    .initial-fi { flex-basis: 20px; flex-basis: initial; background: #3366ff; }
+    .fs { height: 20px; width: 70px; }
+    .keep-fs { flex: 1 0 50px; background: #dd3333; }
+    .unset-fs { flex: 1 0 50px; flex: unset; background: #33aa33; }
+    .parent { color: #ff0000; }
+    .color { display: inline-block; width: 40px; height: 20px; background: currentColor; }
+    .c-unset { color: unset; }
+    .c-initial { color: initial; }
+    .c-keep { color: #0000cc; }
+    .b { display: inline-block; width: 30px; height: 20px; background: #888; border: 4px solid #000; }
+    .unset-b { border: unset; }
+    .brow { width: 320px; height: 20px; margin: 0 0 8px; background: #ffff00; }
+    .bg { display: inline-block; width: 40px; height: 20px; }
+    .keep-bg { background: #cc0000; }
+    .unset-bg { background: #cc0000; background: unset; }
+</style>
+</head>
+<body>
+<div class="row"><div class="fill keep"></div></div>
+<div class="row"><div class="fill unset-width"></div></div>
+<div class="row"><div class="fill initial-width"></div></div>
+<div class="row"><div class="fill keep-mw"></div></div>
+<div class="row"><div class="fill unset-mw"></div></div>
+<div class="row"><div class="fill initial-mw"></div></div>
+<div class="row tall"><div class="margin keep"></div></div>
+<div class="row tall"><div class="margin unset-margin"></div></div>
+<div class="row tall"><div class="margin initial-margin"></div></div>
+<div class="frow"><div class="fi keep-fi"></div><div class="fi unset-fi"></div><div class="fi initial-fi"></div></div>
+<div class="frow"><div class="fs keep-fs"></div></div>
+<div class="frow"><div class="fs unset-fs"></div></div>
+<div class="row parent"><div class="color c-unset"></div><div class="color c-initial"></div><div class="color c-keep"></div></div>
+<div class="row border-row"><div class="b"></div><div class="b unset-b"></div></div>
+<div class="brow"><div class="bg keep-bg"></div><div class="bg unset-bg"></div></div>
+</body>
+</html>
