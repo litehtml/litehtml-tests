@@ -1088,11 +1088,24 @@ Existing circular equal-width rounded-border goldens are unchanged.
 
 ## CSS nesting
 
-`render/css-nesting.htm` and `render/archwiki-related-articles.htm` cover CSS Nesting (`&`)
-expansion into `:is()` selectors: child and descendant combinators, nested chains, pseudo-classes
-and pseudo-elements, selector lists, and nested rules inside `@media screen`. The Arch Wiki page
-reproduces the `archwiki-template-meta-related-articles` and template box components with literal
-colors so it isolates the nesting behavior. Both goldens were generated with `build/render2png`.
+`render/css-nesting.htm` and `render/archwiki-related-articles.htm` cover explicit CSS Nesting
+(`&`) expansion into `:is()` selectors: child and descendant combinators, nested chains,
+pseudo-classes and pseudo-elements, selector lists, and nested rules inside `@media screen`. The
+Arch Wiki page reproduces the `archwiki-template-meta-related-articles` and template box
+components with literal colors so it isolates the nesting behavior.
+
+`render/archlinux-navbar.htm` reproduces the archlinux.org top navbar whose bare `#logo` nested
+rule precedes the `& ul` / `& li` menu rules; the golden checks that the logo box, right-aligned
+menu, and horizontal `inline-block` items all apply. `render/css-nesting-implicit.htm` covers
+implicit descendants (id/class/type/attribute), leading combinators, selector lists, type
+selectors with pseudo-classes, `&` in non-leading positions, and recovery after an invalid nested
+rule. All four goldens were generated with `build/render2png`; the box geometry was cross-checked
+against headless Chrome. `tests/style_match_test.cpp` and `tests/css_math_test.cpp` cover the same
+parsing and selector-matching paths at unit level.
+
+`render/css21/blocks-005.htm` checks that an empty nested-rule prelude is ignored. The CSS2.1
+parse-error fixtures `css21/-core-syntax-002.htm`, `-core-syntax-003.htm`, and `-core-syntax-004.htm`
+are disabled because modern CSS Nesting makes their nested blocks valid (matching Chrome).
 
 ## Auto-fit collapsed gutters
 

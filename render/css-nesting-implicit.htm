@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body {
+    margin: 16px;
+    color: #222;
+    font-family: sans-serif;
+    line-height: 16px;
+}
+p {
+    margin: 0;
+}
+.scope {
+    width: 360px;
+    padding: 8px;
+    border: 2px solid #08c;
+    margin-bottom: 4px;
+
+    .bare {
+        width: 100px;
+        height: 18px;
+        background-color: #c00;
+    }
+    p {
+        width: 120px;
+        height: 16px;
+        margin: 0;
+        background-color: #080;
+    }
+    [data-flag] {
+        width: 140px;
+        height: 14px;
+        background-color: #00f;
+    }
+    > .direct {
+        width: 160px;
+        height: 20px;
+        background-color: #fa0;
+    }
+    + .adjacent {
+        width: 180px;
+        height: 18px;
+        background-color: #808;
+    }
+    ~ .sibling {
+        width: 200px;
+        height: 18px;
+        background-color: #088;
+    }
+    .bad > > .x {
+        background-color: #000;
+    }
+    .good {
+        width: 80px;
+        height: 12px;
+        background-color: #0c0;
+    }
+}
+.adjacent, .sibling {
+    margin-top: 4px;
+}
+.outside {
+    width: 360px;
+    margin-top: 12px;
+    padding: 8px;
+    border: 1px dashed #666;
+}
+.lists {
+    width: 360px;
+    margin-top: 12px;
+    padding: 4px;
+    border: 1px solid #999;
+}
+.one, .two {
+    width: 320px;
+    margin-bottom: 4px;
+
+    > .lead, .nested {
+        width: 120px;
+        height: 14px;
+        background-color: #cc0;
+    }
+}
+.three {
+    width: 320px;
+}
+.card {
+    width: 160px;
+    margin-top: 12px;
+    padding: 6px;
+    border: 1px solid #333;
+
+    a:first-child {
+        color: #c00;
+        font-weight: bold;
+    }
+}
+.target {
+    margin-top: 12px;
+}
+.outer {
+    width: 180px;
+    height: 24px;
+    padding: 6px;
+    border: 2px solid #888;
+
+    .target & {
+        background-color: #808;
+    }
+}
+</style>
+</head>
+<body>
+<div class="scope">
+    <div class="bare"></div>
+    <p>nested p</p>
+    <div data-flag></div>
+    <div class="direct"></div>
+    <div class="good"></div>
+</div>
+<div class="adjacent"></div>
+<div class="sibling"></div>
+<div class="outside">
+    <div class="bare"></div>
+    <p>outside p</p>
+    <div data-flag></div>
+    <div class="direct"></div>
+    <div class="good"></div>
+</div>
+<div class="lists">
+    <div class="one">
+        <div class="lead"></div>
+        <div><div class="nested"></div></div>
+    </div>
+    <div class="two">
+        <div class="lead"></div>
+        <div class="nested"></div>
+    </div>
+    <div class="three"><div class="lead"></div></div>
+</div>
+<div class="card"><a href="#">first child link</a></div>
+<div class="target"><div class="outer" id="outer-in"></div></div>
+<div class="outer" id="outer-out"></div>
+</body>
+</html>

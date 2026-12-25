@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body {
+    margin: 0;
+    width: 800px;
+    background-color: #f6f9fc;
+    color: #222;
+    font-family: sans-serif;
+    line-height: 1.4;
+    text-align: center;
+}
+#archnavbar {
+    --archnavbar-logo-width: 190px;
+    --archnavbar-logo-height: 40px;
+    --archnavbar-font-color: #999999;
+    --archnavbar-font-color-hover: #ffffff;
+    --archnavbar-font-size: 14px;
+    --archnavbar-font-family: sans-serif;
+    --archnavbar-background-color: #333333;
+    --archlinux-blue: #0088cc;
+
+    background: var(--archnavbar-background-color) none repeat scroll 0 0 !important;
+    border-bottom: 5px solid var(--archlinux-blue) !important;
+    min-height: var(--archnavbar-logo-height) !important;
+    padding: 10px 15px !important;
+    box-sizing: unset;
+
+    #logo {
+        background-color: var(--archlinux-blue) !important;
+        width: var(--archnavbar-logo-width) !important;
+        height: var(--archnavbar-logo-height) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        float: left !important;
+
+        & a {
+            display: block !important;
+            height: var(--archnavbar-logo-height) !important;
+            width: var(--archnavbar-logo-width) !important;
+            text-indent: -9999px !important;
+        }
+    }
+
+    & #archnavbarlist li a {
+        color: var(--archnavbar-font-color);
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    & ul {
+        display: block;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        text-align: right;
+        font-size: 0;
+        letter-spacing: 0;
+
+        & li {
+            display: inline-block;
+            font-size: var(--archnavbar-font-size);
+            font-family: var(--archnavbar-font-family) !important;
+            line-height: 1.4;
+            letter-spacing: 0;
+            padding-top: 14px;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin: 0;
+
+            & a:hover {
+                color: var(--archnavbar-font-color-hover) !important;
+                text-decoration: underline !important;
+            }
+        }
+    }
+}
+</style>
+</head>
+<body>
+<header class="anb-home">
+    <div id="archnavbar">
+        <div id="logo"><a href="#" title="Return to the main page">Arch Linux</a></div>
+        <div id="archnavbarmenu">
+            <ul id="archnavbarlist">
+                <li id="anb-home"><a href="#" title="Arch news, packages, projects and more">Home</a></li>
+                <li id="anb-packages"><a href="#" title="Arch Package Database">Packages</a></li>
+                <li id="anb-forums"><a href="#" title="Community forums">Forums</a></li>
+                <li id="anb-wiki"><a href="#" title="Community documentation">Wiki</a></li>
+                <li id="anb-gitlab"><a href="#" title="GitLab">GitLab</a></li>
+                <li id="anb-security"><a href="#" title="Arch Linux Security Tracker">Security</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+</body>
+</html>
