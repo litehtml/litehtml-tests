@@ -1090,14 +1090,34 @@ non-circular and clamped radii:
   widths with a `2px` radius.
 - `ellipse-styles.htm` covers the styled stroke paths (`solid`, `dashed`, `dotted`, `double`,
   `inset`, `outset`, `groove`, `ridge`) on elliptical `40px / 25px` corners.
+- `huge-radius.htm` covers radii far larger than the box: Tailwind v4's `rounded-full` value
+  (`2147483647px`) on wide (360×60), tall (60×200) and square (100×100) boxes,
+  `calc(infinity * 1px)` (censored to `max_math_pixels`) on a wide box, a single `2147483647px`
+  corner with zero radii on the other axes (no division by zero), and an explicit `30px` control.
+  Huge radii must clamp against the shorter axis; the golden was generated with `build/render2png`
+  and matches the control's pill geometry.
 
-All four goldens were generated with `build/render2png` (800×600 viewport, no text) and
-cross-checked against headless Chrome at the same viewport; the solid border geometry matches
-Chrome within antialiasing (seam color blending and the styled-border stroke patterns differ
-from Chrome by design). `render/appearance/controls.htm.png` was refreshed for the same fix:
-its stretched `appearance:none` checkbox and radio (120×36, `border-radius: 50%`, 2px border)
+The four ellipse and style goldens were generated with `build/render2png` (800×600 viewport, no
+text) and cross-checked against headless Chrome at the same viewport; the solid border geometry
+matches Chrome within antialiasing (seam color blending and the styled-border stroke patterns
+differ from Chrome by design). `render/appearance/controls.htm.png` was refreshed for the same
+fix: its stretched `appearance:none` checkbox and radio (120×36, `border-radius: 50%`, 2px border)
 previously recorded the deformed elliptical border and now match Chrome's clean ellipses.
 Existing circular equal-width rounded-border goldens are unchanged.
+
+## NixOS search box
+
+`render/nixos-search-box.htm` reproduces the nixos.org hero search box with the Tailwind CSS v4
+rules that shape it: `rounded-full` (`border-radius: 2147483647px`), `border-2` (2px solid
+`#cecece`), `box-sizing: border-box`, `w-full` / `md:w-[30rem]` (480px at the 800px viewport),
+`py-3 pr-4 pl-11` (12/16/44px paddings), `text-xl` (1.4rem) and the transparent 2px outline,
+with literal sRGB colors for the `oklch()` theme values. The 480×58 input must draw a pill with
+29px corner radii. Previously the clamp compared the two scale ratios (`half-width / x-radius`
+and `half-height / y-radius`) with `pixel_t`'s 0.0001 comparison tolerance, so for huge radii the
+width ratio was used for both axes (radii 240×240) and the border drew giant crossing arcs. The
+golden was generated with `build/render2png` at 800×600; litehtml's `tests/inner_test.cpp` checks
+`border_radiuses::fix_values()` directly for the wide, tall, square and single-corner cases and
+for the censored `calc(infinity * 1px)` value.
 
 ## CSS nesting
 

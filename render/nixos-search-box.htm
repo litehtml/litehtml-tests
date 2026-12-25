@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NixOS search box</title>
+<style>
+/* Tailwind CSS v4 preflight/theme subset used by the nixos.org hero search box. */
+*, :before, :after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+:root { --spacing: .25rem; }
+body { background: #e8effc; font-family: sans-serif; }
+form { padding: 24px; }
+label { position: relative; display: block; }
+button, input, select, optgroup, textarea { font: inherit; color: inherit; }
+.border-2 { border-style: solid; border-width: 2px; }
+.border-primary-black-85 { border-color: #cecece; } /* oklch(85% 0 0) */
+.bg-primary-white { background-color: #fff; } /* oklch(100% 0 0) */
+.text-secondary-afghani-blue { color: #4d6fb7; } /* oklch(55% .12 264) */
+.outline-2 { outline-style: solid; outline-width: 2px; }
+.outline-transparent { outline-color: transparent; }
+.placeholder-primary-black-65::placeholder { color: #8f8f8f; } /* oklch(65% 0 0) */
+.rounded-full { border-radius: 2147483647px; }
+.w-full { width: 100%; }
+.py-3 { padding-block: calc(var(--spacing) * 3); }
+.pr-4 { padding-right: calc(var(--spacing) * 4); }
+.pl-11 { padding-left: calc(var(--spacing) * 11); }
+.text-xl { font-size: 1.4rem; }
+@media (width >= 768px) {
+    .md\:w-\[30rem\] { width: 30rem; }
+}
+</style>
+</head>
+<body>
+<form method="get" action="https://search.nixos.org/packages">
+    <label class="relative block">
+        <input type="text" name="query" placeholder="Search for Nix packages"
+               class="rounded-full border-2 border-primary-black-85 bg-primary-white text-secondary-afghani-blue outline-2 outline-transparent w-full py-3 pr-4 pl-11 text-xl md:w-[30rem] placeholder-primary-black-65">
+    </label>
+</form>
+</body>
+</html>
