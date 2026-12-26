@@ -1,0 +1,24 @@
+<!doctype html>
+<title>Overlay scrollbars: absolute transformed box still extends the vertical scroll range</title>
+<style>
+body { margin: 0; background: #fff }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 120px;
+    height: 60px;
+    overflow: auto;
+    background: #f0f0f0;
+}
+.box {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: #4a6fa5;
+    transform: translateY(40px);
+}
+</style>
+<div class="scroller"><div class="box"></div></div>

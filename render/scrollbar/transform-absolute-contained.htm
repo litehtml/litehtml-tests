@@ -1,0 +1,26 @@
+<!doctype html>
+<title>Overlay scrollbars: contained absolute transformed box does not overflow</title>
+<style>
+body { margin: 0; background: #fff }
+.scroller {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 200px;
+    height: 42px;
+    overflow-x: hidden;
+    background: #f0f0f0;
+}
+.item { position: relative; width: 200px; height: 42px }
+.item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 30px;
+    background: #4a6fa5;
+    transform: translateY(-50%);
+}
+</style>
+<div class="scroller"><div class="item"></div></div>

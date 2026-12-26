@@ -121,6 +121,18 @@ three-card images: moving the pointer over the cards triggers
 `transform: rotate(5deg) scale(1.2)` on each `<img>`, while the rounded
 `overflow:hidden` thumbnails keep the cards the same size and crop the images.
 
+`render/bbc-news-topnav-hover.htm` reproduces the BBC News top navigation wrapper:
+its `overflow-x: hidden` wrapper computes `overflow-y: auto`, and the
+absolutely positioned divider with `transform: translateY(-50%)` must not add a
+spurious vertical scroll range or overlay scrollbar while hovering a menu item.
+`render/scrollbar/transform-absolute-contained.htm` isolates the contained
+absolute transformed box with no bar, and
+`render/scrollbar/transform-absolute-overflow.htm` is the control where a
+post-transform box extends the scroll range and still shows its thumb. Goldens
+were generated with `build/render2png`; the same scroll-range and overlay-bar
+behavior is checked by `litehtml/tests/stacking_context_test.cpp` and
+`litehtml/tests/scrollbar_test.cpp`.
+
 These goldens were generated with `build/render2png`. Painted-transform geometry
 was cross-checked against headless Chrome; only antialiasing (±1 px) differs,
 apart from the intentionally unsupported cases noted above.
