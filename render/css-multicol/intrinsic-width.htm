@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multi-column container shrink-to-fit intrinsic width</title>
+<style>
+html, body { margin: 0; background: #fff; }
+.abs { position: absolute; top: 10px; box-sizing: content-box; background: #eef; border: 1px solid #333; }
+.abs .item { padding-bottom: 4px; break-inside: avoid; }
+.abs .fill { height: 16px; background: #8c8; }
+#two { left: 10px; column-count: 2; column-gap: 20px; padding: 10px; }
+#two .item { min-width: 100px; }
+#three { left: 300px; column-count: 3; column-gap: 10px; padding: 8px; }
+#three .item { min-width: 50px; }
+#width-count { left: 520px; column-count: 2; column-width: 120px; column-gap: 10px; padding: 6px; }
+#width-count .item { min-width: 50px; }
+.flow { margin-top: 110px; width: 700px; }
+.row { height: 60px; }
+.inline { display: inline-block; vertical-align: top; box-sizing: content-box; column-count: 2; column-gap: 12px; padding: 6px; background: #eef; border: 1px solid #333; }
+.inline .item { min-width: 80px; padding-bottom: 4px; break-inside: avoid; }
+.inline .fill { height: 16px; background: #8c8; }
+.float { float: left; box-sizing: content-box; column-count: 2; column-gap: 0; padding: 4px; background: #eef; border: 1px solid #333; }
+.float .item { min-width: 60px; padding-bottom: 4px; break-inside: avoid; }
+.float .fill { height: 16px; background: #8c8; }
+</style>
+</head>
+<body>
+<div class="abs" id="two">
+  <div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div>
+</div>
+<div class="abs" id="three">
+  <div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div>
+</div>
+<div class="abs" id="width-count">
+  <div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div>
+</div>
+<div class="flow">
+  <div class="row">
+    <div class="inline" id="inline">
+      <div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="float" id="float">
+      <div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div><div class="item"><div class="fill"></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

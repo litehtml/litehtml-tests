@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CBS News navigation flyout intrinsic width</title>
+<style>
+html, body { margin: 0; background: #fff; font-family: sans-serif; font-size: 16px; line-height: 1.2; }
+.site-header { display: flex; align-items: center; box-sizing: border-box; height: 64px; padding: 0 16px; border-bottom: 1px solid #e8e8e8; }
+.site-nav { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.site-nav__item { position: relative; display: flex; align-items: center; height: 32px; padding: 0 8px; border-radius: 4px; list-style: none; }
+.site-nav__item-title { display: block; font-size: 16px; line-height: 16px; }
+.site-nav__flyout { display: none; position: absolute; top: 35px; transform: translateX(-10px); margin: 0; padding: 16px; list-style: none; background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1); column-count: 2; column-gap: 0; overflow: visible; }
+.site-nav__item:hover .site-nav__flyout { display: block; }
+.site-nav__flyout-item { display: flex; align-items: center; min-width: 164px; font-size: 16px; line-height: 1.2; break-inside: avoid; }
+.site-nav__anchor { display: flex; box-sizing: border-box; width: 100%; padding: 8px; color: #101010; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <ul class="site-nav">
+    <li class="site-nav__item" id="latest">
+      <a class="site-nav__item-title" href="#">Latest</a>
+      <ul class="site-nav__flyout">
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">U.S.</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Iran War</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Winter Storm</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">World</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Politics</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Entertainment</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">HealthWatch</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">MoneyWatch</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Crime</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Space</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Sports</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">Brand Studio</a></li>
+        <li class="site-nav__flyout-item"><a class="site-nav__anchor" href="#">The Free Press</a></li>
+      </ul>
+    </li>
+    <li class="site-nav__item"><a class="site-nav__item-title" href="#">Local News</a></li>
+    <li class="site-nav__item"><a class="site-nav__item-title" href="#">Live</a></li>
+    <li class="site-nav__item"><a class="site-nav__item-title" href="#">Shows</a></li>
+  </ul>
+</header>
+</body>
+</html>

@@ -161,6 +161,18 @@ covers sliced and cloned block decorations, nested clones, and inline background
 RTL columns. Both goldens come from `render2png` and were cross-checked against Chrome (only
 text line breaking differs).
 
+## Multi-column shrink-to-fit intrinsic width
+
+`render/css-multicol/intrinsic-width.htm` covers shrink-to-fit multi-column containers with
+absolute, inline-block and float positioning, `column-count` 2 and 3, column gaps, and a
+`column-width` floor combined with a definite count. `render/cbs-nav-flyout.htm` (plus its
+`.cfg` hover position) reproduces the CBS News navigation flyout: a `column-count: 2` absolute
+popup with 16px padding, a 1px border and `min-width: 164px` items must be 362px wide rather
+than the 198px single-column intrinsic width. Both goldens come from `render2png`; box geometry
+was cross-checked against headless Chrome. `litehtml/tests/multicol_layout_test.cpp` checks the
+same widths, gaps, `column-span: all` spanners, min/max-content contributions, and single-column
+controls deterministically.
+
 ## Physical overflow regressions
 
 `render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed
