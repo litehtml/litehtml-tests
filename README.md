@@ -185,6 +185,16 @@ against headless Chrome with JavaScript disabled at 800x600. `litehtml/tests/det
 and `litehtml/tests/style_match_test.cpp` check the layout, click toggling and dynamic
 `[open]` selector invalidation deterministically.
 
+## Indefinite flexible grid rows
+
+`render/grid/grid-indefinite-fr-row-span.htm` checks an auto-height grid with
+`grid-template-rows: min-content minmax(0, 1fr)` and a side item spanning both rows,
+verifying that the flexible row receives its item's max-content height. `render/bbc-news-index-grid.htm`
+reproduces the section boundary on the BBC News index page where the top-stories grid is
+followed by the row containing the Boko Haram headline. Goldens were generated with
+`build/render2png`; box geometry was cross-checked against headless Chrome at 800x600.
+`litehtml/tests/css_grid_test.cpp` checks the spanning-item case and a flex factor below one.
+
 ## Physical overflow regressions
 
 `render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed

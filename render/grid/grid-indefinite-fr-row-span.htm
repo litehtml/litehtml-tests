@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Auto-height grid resolves minmax(0, 1fr) rows with a spanning item</title>
+<style>
+html, body { margin: 0; padding: 0; background: #fff; }
+.grid { display: grid; width: 600px; margin: 20px; grid-template-columns: repeat(3, 1fr); column-gap: 12px; row-gap: 16px; grid-template-rows: min-content minmax(0, 1fr); }
+.top { grid-column: 1 / span 2; height: 80px; background: #d33; }
+.side { grid-column: 3; grid-row: 1 / span 2; height: 196px; background: #3a6; }
+.second { grid-column: 1 / span 2; height: 100px; background: #36c; }
+.after { width: 600px; height: 30px; margin-left: 20px; background: #111; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="top"></div>
+  <div class="side"></div>
+  <div class="second"></div>
+</div>
+<div class="after"></div>
+</body>
+</html>
