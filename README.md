@@ -173,6 +173,18 @@ was cross-checked against headless Chrome. `litehtml/tests/multicol_layout_test.
 same widths, gaps, `column-span: all` spanners, min/max-content contributions, and single-column
 controls deterministically.
 
+## Details disclosure
+
+`render/bbc-news-nojs-menu.htm` reproduces the BBC News no-script navigation menu: a closed
+`<details>` renders only its summary hamburger icon, and `render/bbc-news-nojs-menu-click.htm`
+uses its `.cfg` summary click to verify the 320px menu opens. `render/details-disclosure.htm`
+covers closed/open/nested details, first-summary activation, author display overrides and
+`[open]` styling, while `render/details-close-click.htm` verifies clicking an open summary
+closes it. Goldens were generated with `build/render2png`; BBC menu geometry was cross-checked
+against headless Chrome with JavaScript disabled at 800x600. `litehtml/tests/details_test.cpp`
+and `litehtml/tests/style_match_test.cpp` check the layout, click toggling and dynamic
+`[open]` selector invalidation deterministically.
+
 ## Physical overflow regressions
 
 `render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Clicking an open details summary closes it</title>
+<style>
+html, body { margin: 0; padding: 0; background: #fff; color: #000; font: 14px/18px Ahem; }
+details { display: block; width: 400px; margin: 0; border: 2px solid #555; background: #f7f7f7; }
+details[open] { border-color: #cc2222; background: #fff0f0; }
+summary { display: block; height: 28px; padding: 0 8px; background: #ccddee; }
+details[open] > summary { background: #ffd6a5; }
+#content { display: block; height: 60px; padding: 4px 8px; background: #8fc98f; }
+#after { width: 400px; height: 40px; background: #e8a; }
+</style>
+</head>
+<body>
+<details id="d" open>
+  <summary id="s">Open menu</summary>
+  <div id="content">Menu content</div>
+</details>
+<div id="after"></div>
+</body>
+</html>
