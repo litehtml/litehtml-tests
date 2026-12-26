@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CBS More Top Stories aspect-ratio thumbnails</title>
+<style>
+html, body { margin: 0; background: #fff; font-family: sans-serif; }
+.component { box-sizing: border-box; width: 800px; padding: 16px; }
+.component__title { width: 180px; height: 20px; margin-bottom: 12px; background: #d8d8d8; }
+.layout { display: flex; gap: 16px; align-items: flex-start; }
+.main { width: 560px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.medium-row { display: flex; gap: 16px; }
+.item { background: #f3f3f3; }
+.hero, .medium-row .item { width: 100%; }
+.medium-row .item { width: 272px; }
+.item__anchor { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+.item__thumb { position: relative; display: block; box-sizing: content-box; width: 100%; height: auto; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; background: #d8d8d8; }
+.medium-row .item__thumb { height: 100%; }
+.item__thumb img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: 100%; height: 100%; object-fit: cover; }
+.item__title-wrapper { display: flex; flex-direction: column; gap: 6px; padding: 0 4px 8px; }
+.item__hed { height: 12px; background: #444; }
+.item__dek { width: 78%; height: 8px; background: #aaa; }
+.side { width: 192px; display: flex; flex-direction: column; gap: 12px; }
+.side .item__anchor { flex-direction: row; align-items: flex-start; gap: 8px; }
+.side .item__thumb { flex: none; width: 84px; height: 84px; border-radius: 0; }
+.side .item__title-wrapper { flex: 1; padding: 0; gap: 6px; }
+.side .item__hed { height: 10px; }
+.side .item__dek { width: 90%; height: 8px; }
+</style>
+</head>
+<body>
+<div class="component">
+  <div class="component__title"></div>
+  <div class="layout">
+    <div class="main">
+      <div class="stack">
+        <article class="item hero">
+          <a class="item__anchor" href="#">
+            <span class="img item__thumb"><img src="aspect-ratio/support/wide-60x30.png" alt=""></span>
+            <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+          </a>
+        </article>
+        <div class="medium-row">
+          <article class="item">
+            <a class="item__anchor" href="#">
+              <span class="img item__thumb"><img src="aspect-ratio/support/square-40x40.png" alt=""></span>
+              <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+            </a>
+          </article>
+          <article class="item">
+            <a class="item__anchor" href="#">
+              <span class="img item__thumb"><img src="aspect-ratio/support/tall-30x60.png" alt=""></span>
+              <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <article class="item">
+        <a class="item__anchor" href="#">
+          <span class="img item__thumb"><img src="aspect-ratio/support/wide-60x30.png" alt=""></span>
+          <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+        </a>
+      </article>
+      <article class="item">
+        <a class="item__anchor" href="#">
+          <span class="img item__thumb"><img src="aspect-ratio/support/square-40x40.png" alt=""></span>
+          <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+        </a>
+      </article>
+      <article class="item">
+        <a class="item__anchor" href="#">
+          <span class="img item__thumb"><img src="aspect-ratio/support/tall-30x60.png" alt=""></span>
+          <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+        </a>
+      </article>
+      <article class="item">
+        <a class="item__anchor" href="#">
+          <span class="img item__thumb"><img src="aspect-ratio/support/wide-60x30.png" alt=""></span>
+          <div class="item__title-wrapper"><div class="item__hed"></div><div class="item__dek"></div></div>
+        </a>
+      </article>
+    </div>
+  </div>
+</div>
+</body>
+</html>

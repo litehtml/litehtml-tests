@@ -957,7 +957,7 @@ acceptance with Latin text. The goldens are generated with `build/render2png`.
 
 ## Aspect ratio
 
-`render/aspect-ratio/` covers CSS `aspect-ratio` on replaced elements:
+`render/aspect-ratio/` covers CSS `aspect-ratio` on replaced and non-replaced boxes:
 
 - `cnet-cards.htm` — three CNET-style cards with images of different natural ratios and
   `width:100%; height:auto; object-fit:cover; aspect-ratio:16/9`, verifying that all cards receive
@@ -965,6 +965,14 @@ acceptance with Latin text. The goldens are generated with `build/render2png`.
 - `aspect-ratio-values.htm` — explicit ratios overriding natural ratios, definite height with auto
   width, `auto <ratio>` and `<ratio> auto` natural-ratio fallback, `box-sizing` content-box versus
   border-box, min/max constraints, and `initial`, `unset`, invalid, and degenerate values.
+- `non-replaced.htm` — non-replaced block boxes with width-to-auto-height and height-to-auto-width
+  transfer, content-box versus border-box, min/max constraints, inline-block and float boxes,
+  stretched auto widths, unresolved percentage heights, overflow visible/hidden content, a
+  percentage-height child, and auto/invalid/degenerate controls.
+- `../cbs-more-top-stories.htm` — reproduces the CBS News More Top Stories card grid where the
+  `.item__thumb` block has `width:100%`, auto or unresolved height, `aspect-ratio:16/9`,
+  `overflow:hidden`, and an absolutely positioned `img` at `width:100%;height:100%`; the large and
+  medium cards receive their 16:9 heights while the explicit 84x84 side thumbnails keep their size.
 
 The pages use solid-color 16:9, square, and portrait images and no text, so the goldens are
 font-independent. Their geometry was cross-checked pixel-for-pixel against headless Chrome, and

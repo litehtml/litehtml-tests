@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Non-replaced block aspect-ratio</title>
+<style>
+html, body { margin: 0; background: #fff; }
+.row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px 12px; }
+.cell { flex: none; }
+.box { background: #88cccc; }
+.a { width: 120px; height: auto; aspect-ratio: 2; }
+.b { box-sizing: border-box; width: 120px; height: auto; padding: 10px; border: 5px solid #333; aspect-ratio: 2; background: #cc8888; }
+.c { box-sizing: content-box; width: 120px; height: auto; padding: 10px; border: 5px solid #333; aspect-ratio: 2; background: #8888cc; }
+.d { width: auto; height: 60px; aspect-ratio: 2; background: #88cc88; }
+.e { width: 120px; height: 60px; aspect-ratio: 4; background: #cccc88; }
+.inline { display: inline-block; width: 120px; height: auto; aspect-ratio: 2; background: #cc88cc; }
+.float { float: left; width: 120px; height: auto; aspect-ratio: 2; background: #88cccc; }
+.min { width: 120px; height: auto; aspect-ratio: 2; min-height: 80px; background: #ccaa88; }
+.max { width: 120px; height: auto; aspect-ratio: 2; max-height: 40px; background: #aacc88; }
+.maxw { width: auto; height: 60px; aspect-ratio: 2; max-width: 100px; background: #88aacc; }
+.stretch-wrap { width: 160px; }
+.stretch { width: auto; height: auto; aspect-ratio: 2; background: #99bbcc; }
+.pct-wrap { width: 160px; }
+.pct { width: 100%; height: 100%; aspect-ratio: 2; background: #bb99cc; }
+.grow { width: 120px; height: auto; aspect-ratio: 2; overflow: visible; background: #aaccaa; }
+.grow .child { height: 80px; background: #668866; }
+.clip { width: 120px; height: auto; aspect-ratio: 2; overflow: hidden; background: #ccaaaa; }
+.clip .child { height: 80px; background: #886666; }
+.pctchild { width: 120px; height: auto; aspect-ratio: 2; background: #cccccc; }
+.pctchild .child { height: 50%; background: #888888; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="cell" style="width:130px"><div class="box a"></div></div>
+  <div class="cell" style="width:130px"><div class="box b"></div></div>
+  <div class="cell" style="width:155px"><div class="box c"></div></div>
+  <div class="cell" style="width:130px"><div class="box d"></div></div>
+  <div class="cell" style="width:130px"><div class="box e"></div></div>
+</div>
+<div class="row">
+  <div class="cell" style="width:130px"><div class="box inline"></div></div>
+  <div class="cell" style="width:130px;height:80px"><div class="box float"></div></div>
+  <div class="cell" style="width:130px"><div class="box min"></div></div>
+  <div class="cell" style="width:130px"><div class="box max"></div></div>
+  <div class="cell" style="width:130px"><div class="box maxw"></div></div>
+</div>
+<div class="row">
+  <div class="cell" style="width:160px"><div class="stretch-wrap"><div class="box stretch"></div></div></div>
+  <div class="cell" style="width:160px"><div class="pct-wrap"><div class="box pct"></div></div></div>
+  <div class="cell" style="width:130px"><div class="box grow"><div class="child"></div></div></div>
+  <div class="cell" style="width:130px"><div class="box clip"><div class="child"></div></div></div>
+  <div class="cell" style="width:130px"><div class="box pctchild"><div class="child"></div></div></div>
+</div>
+</body>
+</html>
