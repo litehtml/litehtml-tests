@@ -1224,3 +1224,16 @@ full-viewport `pointer-events: none` box inside a sticky header with `z-index: 5
 control that keeps the overlay an opaque hit target. Goldens were generated with `build/render2png`;
 `litehtml/tests/pointer_events_test.cpp` covers the property, inheritance, auto overrides and
 wheel hit testing.
+
+## Grid container baselines
+
+`render/css-grid/alignment/grid-baseline-002.html`, `003.html` and `004.html` cover nested
+grid baseline propagation, synthesized item baselines, margins and borders, baseline-aligned
+items, grid order, spans and empty rows. The goldens were generated with `render2png` after
+checking box and baseline geometry against Chrome with the suite fonts. Scrollbars may differ:
+litehtml uses overlay scrollbars. `litehtml/tests/reflow_test.cpp` covers the baseline geometry
+and intrinsic row sizing deterministically.
+The `grid-align-baseline-005`, `grid-align-baseline-flex-001`,
+`grid-alignment-style-changes-002` and `grid-self-alignment-baseline-gfc-001` goldens were
+refreshed for the corrected baseline positions. All 24 flex-item baseline offsets were checked
+against Chrome; other pre-existing flex layout differences are outside those baseline checks.
