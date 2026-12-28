@@ -207,6 +207,14 @@ followed by the row containing the Boko Haram headline. Goldens were generated w
 `build/render2png`; box geometry was cross-checked against headless Chrome at 800x600.
 `litehtml/tests/css_grid_test.cpp` checks the spanning-item case and a flex factor below one.
 
+## Percentage-height images in flex-nested grids
+
+`render/css-grid/replaced-element-percentage-height-in-grid-nested-in-flex-001.html` and
+`render/css-grid/replaced-element-percentage-height-in-grid-nested-in-flex-002.html` check
+that a percentage-height image resolves against its grid area, not the whole grid. Both render
+a 100px green square, matching Chrome. `litehtml/tests/css_grid_test.cpp` also checks the row
+positions, intrinsic image size, fixed rows, constraints and indefinite-height grids.
+
 ## Physical overflow regressions
 
 `render/overflow-axes.htm` covers single-axis clipping at the padding edge, cross-axis computed
