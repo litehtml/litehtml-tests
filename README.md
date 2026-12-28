@@ -1233,6 +1233,10 @@ items, grid order, spans and empty rows. The goldens were generated with `render
 checking box and baseline geometry against Chrome with the suite fonts. Scrollbars may differ:
 litehtml uses overlay scrollbars. `litehtml/tests/reflow_test.cpp` covers the baseline geometry
 and intrinsic row sizing deterministically.
+`grid-baseline-align-001.html` covers first-baseline block-axis alignment of auto-height grid
+items and the reference grid's absolutely positioned `align-self: baseline` child, which
+shrink-wraps to content and aligns within opposing insets; `litehtml/tests/css_grid_test.cpp`
+covers abspos grid children aligned within opposing insets.
 The `grid-align-baseline-005`, `grid-align-baseline-flex-001`,
 `grid-alignment-style-changes-002` and `grid-self-alignment-baseline-gfc-001` goldens were
 refreshed for the corrected baseline positions. All 24 flex-item baseline offsets were checked
