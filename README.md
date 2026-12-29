@@ -1220,8 +1220,9 @@ was cross-checked against headless Chrome.
 full-viewport `pointer-events: none` box inside a sticky header with `z-index: 59` and
 `opacity: 0`. `none-overlay-hover.htm` verifies hover reaches the content below,
 `none-overlay-focus.htm` verifies a click focuses a link below, and
-`none-overlay-selection.htm` verifies a drag selects text below. `auto-overlay-hover.htm` is the
-control that keeps the overlay an opaque hit target. Goldens were generated with `build/render2png`;
+`none-overlay-selection.htm` verifies a drag selects text below and that the selection highlight spans the
+spaces between words. `auto-overlay-hover.htm` is the control that keeps the overlay an opaque hit target.
+Goldens were generated with `build/render2png`;
 `litehtml/tests/pointer_events_test.cpp` covers the property, inheritance, auto overrides and
 wheel hit testing.
 
