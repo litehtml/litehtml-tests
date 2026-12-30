@@ -862,6 +862,23 @@ These pages use solid colour boxes only, so their `render2png` goldens are pixel
 the box geometry was cross-checked with `render.py --repo . -w 800 --no-bestfit` and with headless
 Firefox.
 
+## Flex formatting context and float avoidance
+
+`render/flex/flexbox_flex-formatting-interop.htm` is the CSS Flexbox 1 §3 / CSS 2.1 §9.5
+"flex formatting context :: negative margins and border box" test: a 200px left float is followed by
+a 200px-wide flex container with `margin-left:-200px`. Because the flex container establishes an
+independent formatting context, its border box is shifted beside the float (x=200..399) when the
+viewport can fit the 200px float and 200px container (>=400px); below that width it clears below the
+float at x=-200, keeping the negative margin. The `flex:none` item is sized to its max-content width
+(one line of text), overflows the container with its 2em margins and 2px borders, and the container
+is 58px tall. litehtml matches Chrome and Firefox at 800, 400 and 399px, and its 800px render is
+pixel-identical to the test's `display:table` reference page. The `.cfg` sets `bestfit: false` to
+pin the 800px viewport: litehtml's best-fit width for this page is 400px (the float row), while
+`render.py`'s Chrome emulation computes 351px from the flex item's border box alone, and
+re-rendering at 351px would clear the flex container below the float and change the compared
+layout. The golden was generated with `build/render2png`; `litehtml/tests/inline_layout_test.cpp`
+covers the 800/400/399px placements and the 400px best-fit width deterministically.
+
 ## Inline SVG images
 
 `render/svg/` covers inline `<svg>` elements rendered as replaced images by the Cairo
