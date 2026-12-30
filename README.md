@@ -1015,6 +1015,13 @@ acceptance with Latin text. The goldens are generated with `build/render2png`.
   `.item__thumb` block has `width:100%`, auto or unresolved height, `aspect-ratio:16/9`,
   `overflow:hidden`, and an absolutely positioned `img` at `width:100%;height:100%`; the large and
   medium cards receive their 16:9 heights while the explicit 84x84 side thumbnails keep their size.
+- `../flex/flex-aspect-ratio-01{9,20,21,22}.htm` — row and column flex items with
+  `flex-basis: content`, a definite cross size (`height` for rows, `width` for columns) and
+  `aspect-ratio: 1/1`; the content-based main size transfers through the ratio to a 100x100 green
+  square, and 021/022 also check that a specified main size (`width:20px` / `height:20px`) is
+  ignored by `flex-basis: content`. The goldens were generated with `build/render2png`, the
+  100x100 geometry matches headless Chrome, and `litehtml/tests/css_math_test.cpp` covers the
+  transfer, constraints, `box-sizing`, percentage heights, stretch and the automatic minimum.
 
 The pages use solid-color 16:9, square, and portrait images and no text, so the goldens are
 font-independent. Their geometry was cross-checked pixel-for-pixel against headless Chrome, and
