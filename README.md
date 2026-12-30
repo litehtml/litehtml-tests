@@ -906,11 +906,14 @@ headless Chrome.
   children inside the min-height box, a stretched child fills it, a `height:60px` container is
   unaffected, and `align-content: center` distributes two wrapped lines in a `min-height:100px`
   container.
+- `render/flex/flexbox-single-line-clamp-3.htm` verifies that a single-line row with
+  `min-height` and `align-content: flex-start` clamps its line height before alignment, so its
+  auto-height child stretches to the full 80px minimum.
 - `render/github-header-inline.htm` reproduces the GitHub marketing header at 800 px (no media
   queries): the bar uses `padding-inline: 16px` and `min-height: 68px`, and the auth buttons are
   inline-flex boxes with `min-height: 32px`, `padding-inline: 12px` and a centred Ahem label.
 
-The first two pages use only solid colour boxes, so their goldens are font-independent; the button
+The first three pages use only solid colour boxes, so their goldens are font-independent; the button
 geometry of the header page was cross-checked against Chrome.
 
 ## Text shadow
