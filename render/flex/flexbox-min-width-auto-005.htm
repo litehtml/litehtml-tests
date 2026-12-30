@@ -2,8 +2,8 @@
 <html><head><title>CSS Flexible Box Test: Aspect ratio handling of images</title>
 <link href="mailto:svillar@igalia.com" rel="author" title="Sergio Villar Senin">
 <link href="https://drafts.csswg.org/css-flexbox-1/#min-size-auto" rel="help">
+<link href="https://github.com/web-platform-tests/wpt/issues/31609" rel="help">
 <link href="reference/flexbox-min-width-auto-005-ref.htm" rel="match">
-<meta content="Test that min-width:auto does not incorrectly stretch items with aspect ratio" name="assert">
 
 <style>
 .reference-overlapped-red {
@@ -29,7 +29,7 @@ br { margin: 50px; }
 
 <br>
 
-<div style="width: 40px;" class="reference-overlapped-red"></div>
+<div class="reference-overlapped-red"></div>
 <div style="display: flex">
     <div class="constrained-flex">
         <img src="support/40x20-green.png">

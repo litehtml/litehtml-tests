@@ -2,18 +2,10 @@
 <html><head><title>CSS Flexible Box Test: Aspect ratio handling of images</title>
 <link href="mailto:svillar@igalia.com" rel="author" title="Sergio Villar Senin">
 <link href="https://drafts.csswg.org/css-flexbox-1/#min-size-auto" rel="help">
+<link href="https://github.com/web-platform-tests/wpt/issues/31609" rel="help">
 <link href="reference/flexbox-min-width-auto-006-ref.htm" rel="match">
-<meta content="Test that min-width:auto does not incorrectly stretch items with aspect ratio" name="assert">
 
 <style>
-#reference-overlapped-red {
-    position: relative;
-    background-color: red;
-    width: 10px;
-    height: 10px;
-    top: 40px;
-    z-index: -1;
-}
 .constrained-width-flex {
     width: 100px;
     display: flex;
@@ -25,7 +17,7 @@
 }
 </style>
 
-</head><body><p>Test passes if there are a (vertically centered) 20x20 and a 60x100 green boxes enclosed on each 100x100 square.</p>
+</head><body><p>Test passes if there are two 100x100 green squares.</p>
 
 <div class="constrained-width-flex">
     <div class="constrained-height-flex">

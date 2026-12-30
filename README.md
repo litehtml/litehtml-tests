@@ -1022,10 +1022,20 @@ acceptance with Latin text. The goldens are generated with `build/render2png`.
   ignored by `flex-basis: content`. The goldens were generated with `build/render2png`, the
   100x100 geometry matches headless Chrome, and `litehtml/tests/css_math_test.cpp` covers the
   transfer, constraints, `box-sizing`, percentage heights, stretch and the automatic minimum.
+- `../flex/flexbox-min-width-auto-005.htm` and `../flex/flexbox-min-width-auto-006.htm` — nested
+  single-line row flex containers with definite heights stretch their image children; the
+  stretched cross height transfers through each image's intrinsic ratio into the inner flex
+  container's intrinsic width. 005 produces two 100x50 green boxes and 006 produces two 100x100
+  green squares, the first image coming from a `data:image/svg+xml` URI. The goldens were
+  generated with `build/render2png`, and the box geometry was cross-checked against headless
+  Chrome; `litehtml/tests/css_math_test.cpp` covers the nested transfer and its constraints.
 
-The pages use solid-color 16:9, square, and portrait images and no text, so the goldens are
-font-independent. Their geometry was cross-checked pixel-for-pixel against headless Chrome, and
-the goldens are generated with `build/render2png`.
+The `aspect-ratio/` and `flex/flex-aspect-ratio-*` pages use solid-color 16:9, square, and
+portrait images and no text, so those goldens are font-independent. Their geometry was
+cross-checked pixel-for-pixel against headless Chrome, and the goldens are generated with
+`build/render2png`. The two `flexbox-min-width-auto` fixtures include a short assertion paragraph;
+their goldens were generated with `build/render2png`, and their box geometry was cross-checked
+against headless Chrome.
 
 ## Object fit
 
