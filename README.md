@@ -942,9 +942,18 @@ headless Chrome.
 - `render/github-header-inline.htm` reproduces the GitHub marketing header at 800 px (no media
   queries): the bar uses `padding-inline: 16px` and `min-height: 68px`, and the auth buttons are
   inline-flex boxes with `min-height: 32px`, `padding-inline: 12px` and a centred Ahem label.
+- `render/flex/flex-minimum-height-flex-items-022.htm` covers a `width:100px;height:0` column flex
+  container stretching a 1×1 image with `border-bottom:99px solid green` to a 100px cross size.
+  The image's aspect-ratio-derived 100px content height plus the 99px border gives a 199px
+  automatic minimum, keeping the following 100px red sibling outside the 100px overflow clip and
+  exposing a 100×100 green square. The golden was generated with `build/render2png`; its box
+  geometry was cross-checked against headless Chrome, and `litehtml/tests/css_math_test.cpp`
+  covers the 100×199 image border box and sibling position.
 
 The first three pages use only solid colour boxes, so their goldens are font-independent; the button
-geometry of the header page was cross-checked against Chrome.
+geometry of the header page was cross-checked against Chrome. The flex minimum-height page includes
+its assertion paragraph, so its golden was generated with `build/render2png` and its box geometry
+was cross-checked against headless Chrome.
 
 ## Text shadow
 
