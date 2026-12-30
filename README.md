@@ -307,6 +307,19 @@ not its border box, so the child does not overflow into the padding.
 fixed 800x600 viewports. Their golden PNGs are generated with
 `build/render2png`; the geometry was cross-checked in Chrome.
 
+## Multi-line column shrink-to-fit width
+
+`render/flex/multiline-shrink-to-fit.htm` covers column flex containers with
+`flex-wrap: wrap` and shrink-to-fit width. The four cases keep a 100px width when
+the height is auto, become 200px when `height: 30px` wraps items into two columns,
+stay 100px inside a 150px containing block while auto-height, and become 150px when
+`height: 35px` wraps a second column and fit-content clamps the max-content 200px
+width to the containing block. The golden was generated with `build/render2png`;
+box geometry (widths 100/200/100/150 and the 5px bottom strip) was cross-checked
+against headless Chrome. `litehtml/tests/css_math_test.cpp` also covers max-height
+wrapping, `column-gap` between generated lines, `nowrap`, and the min-content floor
+deterministically.
+
 ## Custom-property initial values and constrained content
 
 `render/custom-property-initial.htm` covers the guaranteed-invalid initial value
