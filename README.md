@@ -1197,6 +1197,26 @@ The same float placement fix refreshed the CSS 2.1 float goldens
 `table-anonymous-block-003.htm.png`; their updated box geometry was cross-checked against Chrome
 at the 800px viewport.
 
+## Inline box line-height and empty inlines
+
+`render/css21/inlines-009.htm` and `render/css21/inlines-010.htm` (re-enabled CSS 2.1 "Behaviour near
+cells" tests) check that direct text boxes and table cells containing text, an image, or a failed
+image have the same border-box size for a specified line-height and for a normal line-height. The
+current line-box layout includes the standards-mode block strut in atomic-only lines, producing
+equal 66x32 boxes for `009` and 70x30 boxes for `010`. Their goldens were generated with
+`build/render2png`; the first three boxes match Chrome exactly with the test suite fonts. Chrome's
+fourth box is taller (48px / 46px) because it draws the optional broken-image icon and wraps the alt
+text; litehtml keeps the failed image as an empty replaced box, so all four litehtml boxes remain
+equal and satisfy the test's same-size assertion.
+
+`render/css21/inlines-020.htm` (re-enabled CSS 2.1 "Empty inlines near the top of the document")
+checks that an empty inline box with a left border generates a 20px line box and paints the lime
+3x20 bar, with the absolutely positioned `.pass` paragraph covering `.fail` at y=20. It was
+previously disabled because `line_box::is_empty()` ignored ordinary horizontal border/padding and
+dropped the line. The sibling `inlines-020.htm.cfg` disables bestfit to keep the intended 800px
+viewport; the golden was generated with `build/render2png`, and the bar position and pass/fail
+overlap geometry were cross-checked against Chrome with `render.py --no-bestfit -w 800 --repo .`.
+
 ## Float placement order
 
 `render/css21/floats-141.htm` and `render/css21/floats-146.htm` (re-enabled CSS 2.1
