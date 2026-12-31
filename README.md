@@ -752,6 +752,24 @@ negative one. In the test's two-column table, `p.eight`'s `margin-bottom:-1cm` f
 `margin-top:-1cm` collapses to `-1cm` (not the summed `-2cm`), so the left test column has the same
 height and box positions as the right control column and the middle-aligned cells are identical.
 
+## Clearance and collapsed margins
+
+`render/css21/clear-clearance-calculation-001.htm`, `003`, and `004` cover the CSS 2.1 §9.5.2
+clearance calculation together with §8.3.1 margin collapsing:
+
+- `001` checks that clearance is not introduced when the cleared box's hypothetical top border edge
+  is already below the relevant float.
+- `004` checks equality at the float bottom: clearance is still introduced, its value is negative
+  (`50px - 75px`), and the top margin does not collapse with the preceding sibling.
+- `003` checks that an empty cleared block's margins collapse through to its following sibling and
+  that its border edge is positioned as if it had a non-zero bottom border.
+
+Their box geometry was cross-checked against headless Chrome at 800x600; the goldens are generated
+with `render2png`. The existing goldens for `margin-collapse-clear-002.htm`, `003.htm`,
+`page-container-005.htm`, and `flex/multiline-shrink-to-fit.htm` were refreshed to the Chrome-verified
+positions so they no longer encode the old clearance offset (the clear paragraphs follow the
+floats' bottom edges directly).
+
 ## Table height algorithm and cell baselines
 
 `render/css21/table-height-algorithm-001.htm`, `004`, `009`, `010`, `011`, `012`, `016`, `019`–`026`,
