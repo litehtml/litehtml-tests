@@ -765,6 +765,38 @@ negative one. In the test's two-column table, `p.eight`'s `margin-bottom:-1cm` f
 `margin-top:-1cm` collapses to `-1cm` (not the summed `-2cm`), so the left test column has the same
 height and box positions as the right control column and the middle-aligned cells are identical.
 
+## Margin collapsing
+
+The previously disabled CSS 2.1 §8.3.1 margin-collapse regressions in
+`render/css21/--margin-collapse-*.htm` (49 tests: the numeric collapse-through, clearance,
+mixed-sign and nested-chain cases plus the `--margin-collapse-clear-*.htm` group, excluding the
+paged-media test noted below) are re-enabled under their `margin-collapse-*.htm` names. Their
+goldens were generated with `build/render2png` and the box geometry was cross-checked against
+headless Chrome at 800x600 with `render.py`. They cover
+
+- mixed positive/negative margin chains collapsing to the largest positive margin plus the most
+  negative one, including nested empty wrappers;
+- empty blocks collapsing through their own border edges, leading collapsed-through children
+  joining the parent's top-margin chain, and collapsed-through descendants not inflating
+  following-sibling positions or document bounds;
+- clearance on self-collapsing blocks and cleared empty children, including a cleared
+  collapsed-through block whose margins collapse with following siblings but not with the
+  parent's bottom margin;
+- relative and absolute descendants whose placement depends on a collapsed-through ancestor.
+
+The deterministic unit coverage for these rules is in `litehtml/tests/table_layout_test.cpp` and
+`litehtml/tests/inline_layout_test.cpp`.
+
+Special cases:
+
+- `render/css21/--margin-collapse-160.htm` remains disabled: it uses `page-break-after` and paged
+  media, which litehtml does not paginate. Its continuous screen layout matches Chrome.
+- `render/css21/margin-collapse-103.htm.cfg` sets `height: 152` so `render2png` does not clip the
+  fixed-position green box at y=64px (the document height is 54px; the box is viewport-fixed).
+- `render/css21/margin-collapse-164.htm` uses the CSS 2.1 §9.5.2 clearance result that matches the
+  test's no-red reference; Chrome shows the other permitted result (a red strip), so the golden
+  follows litehtml's no-red output.
+
 ## Clearance and collapsed margins
 
 `render/css21/clear-clearance-calculation-001.htm`, `003`, and `004` cover the CSS 2.1 §9.5.2
