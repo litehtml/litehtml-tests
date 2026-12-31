@@ -770,6 +770,19 @@ with `render2png`. The existing goldens for `margin-collapse-clear-002.htm`, `00
 positions so they no longer encode the old clearance offset (the clear paragraphs follow the
 floats' bottom edges directly).
 
+## Clear on inline-level boxes
+
+`render/css21/clear-applies-to-008.htm` (re-enabled CSS 2.1 "Clear on inline elements" test)
+checks CSS 2.1 §9.5.2: `clear` applies to block-level elements only, so the inline
+`<span class="clear">A</span>` after the `float: left` block keeps `PASS` on a single line beside
+the float instead of moving `ASS` below it. litehtml previously applied the inline `clear` when
+creating the line box in `render_item_inline_context::new_box()`; `formatting_context::get_cleared_top()`
+now ignores `clear` for inline-level boxes and keeps it for block-level boxes, floats and clearing
+`<br>` breaks. The golden was generated with `build/render2png` and the single-line geometry was
+cross-checked against headless Chrome with `render.py --repo . --no-bestfit -w 800`;
+`litehtml/tests/inline_layout_test.cpp` covers cleared inline and inline-block boxes beside a
+float deterministically.
+
 ## Table height algorithm and cell baselines
 
 `render/css21/table-height-algorithm-001.htm`, `004`, `009`, `010`, `011`, `012`, `016`, `019`–`026`,
