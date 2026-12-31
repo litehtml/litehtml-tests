@@ -1310,3 +1310,14 @@ The `grid-align-baseline-005`, `grid-align-baseline-flex-001`,
 `grid-alignment-style-changes-002` and `grid-self-alignment-baseline-gfc-001` goldens were
 refreshed for the corrected baseline positions. All 24 flex-item baseline offsets were checked
 against Chrome; other pre-existing flex layout differences are outside those baseline checks.
+
+## Flex/grid item blockification
+
+`render/flex/flexbox-with-pseudo-elements-003.htm` checks generated `::before`/`::after` children
+of a flex container with `display: table-row` and `table-cell`. Both must blockify to `block`,
+remain direct flex items, and honor `order` and `align-self` (CSS Display 3 §2.7). The golden was
+generated with `build/render2png` and its colored-box geometry matches headless Chrome (the
+existing 2px bottom-margin/crop difference in the sibling 001 golden is unrelated).
+`litehtml/tests/style_match_test.cpp`, `css_math_test.cpp`, and `css_grid_test.cpp` cover
+blockification of all layout-internal table display values on flex and grid items, including
+pseudo-elements, deterministically.
