@@ -388,6 +388,19 @@ against Chrome and refreshed with the test renderer. These retain the test
 renderer's font rasterization and whole-pixel font metrics; they do not
 rebaseline unrelated Chrome/litehtml differences.
 
+## Block-in-inline fragments
+
+`render/css21/inline-box-001.htm` and `render/css21/inline-box-002.htm`
+cover CSS 2.1 §9.2.1.1 box generation when an inline box contains an in-flow
+block box. The first test verifies that the split inline box keeps its start
+border on the first fragment and its end border on the last fragment, leaving
+the facing edges open. The second verifies that relative positioning on the
+inline box translates the contained block box together with the inline
+fragments. Their goldens come from `build/render2png`; the border and
+solid-colour box geometry was cross-checked against headless Chrome with
+`render.py --repo . -w 800 --no-bestfit` (text rasterization differs, so the
+goldens retain the test renderer's output).
+
 ## Fragmented backgrounds and box-decoration-break
 
 `render/inline-background-{slice,continuity}.htm`,
