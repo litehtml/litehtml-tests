@@ -955,6 +955,15 @@ geometry of the header page was cross-checked against Chrome. The flex minimum-h
 its assertion paragraph, so its golden was generated with `build/render2png` and its box geometry
 was cross-checked against headless Chrome.
 
+## Flex item percentage margins and paddings
+
+`render/flex/flexbox-mbp-horiz-004.htm` covers percent-valued margins and paddings on flex items
+(padding-only, margin-only, combined, auto-height and `height:50px` containers with
+`align-items:flex-end`): all four sides resolve against the flex container's content-box inline
+size (CSS Flexbox 1 §3.2), matching Chrome. The golden was generated with `build/render2png`;
+its solid-box geometry matches headless Chrome, and `litehtml/tests/css_math_test.cpp` covers
+row/column percentages, alignment, re-render cache keys and descendant containment deterministically.
+
 ## Text shadow
 
 `render/text-shadow/` covers CSS `text-shadow`:
