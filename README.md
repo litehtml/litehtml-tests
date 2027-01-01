@@ -676,6 +676,27 @@ fallback: margins on internal table boxes (row groups, rows, columns, cells) do 
 table's own `margin-right` reduces the available width and the automatic algorithm shrinks the
 numeric column widths instead of overflowing the table. Their box geometry matches Chrome.
 
+The enabled CSS 2.1 min/max table sizing tests follow Chrome's behavior for the effects CSS 2.1
+leaves undefined (§10.4, §10.7), guided by CSS Tables 3:
+
+- `render/css21/max-height-applies-to-{001,002,003}.htm` cover row-group, header-group and
+  footer-group height. Chrome treats a row-group `height` as a minimum for its rows and ignores a
+  row-group `max-height`, so the box is 96×288 (matching the enabled `max-height-applies-to-004.htm`
+  row test, whose golden is also 96×288).
+- `render/css21/max-height-applies-to-{013,014}.htm` cover table and inline-table max-height:
+  the specified 3in height is capped to 96px, while row/cell intrinsic content remains a floor.
+- `render/css21/max-width-applies-to-{005,007}.htm` cover column-group and table-cell max-width:
+  a column group keeps `width: 3in` as its min-content width (288×96, matching the enabled
+  `max-width-applies-to-006.htm` column test), while a table-cell max-width clamps the specified
+  cell width to 96×96.
+- `render/css21/min-width-applies-to-{005,006,013,014}.htm` cover column/column-group and
+  table/inline-table min-width: the 96px floor is distributed over the columns and the cell fills
+  96×96.
+
+All 11 goldens were generated with `build/render2png` and their box geometry was cross-checked
+against headless Chrome. The 96×288 and 288×96 goldens intentionally follow Chrome rather than the
+tests' "square" assertion text.
+
 The pages use solid colour boxes and `bestfit: false` configs pinning the viewport to 800x600, so
 their geometry is pixel-identical between `render2png` and Chrome (verified with `render.py`).
 
