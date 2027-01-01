@@ -669,7 +669,12 @@ The nominal-percentage tests `css21/--vertical-align-103/104.htm` still fail and
   auto columns share the remaining space (`table-layout-fixed-overflow-table.htm`,
   `table-layout-fixed-percent.htm`);
 - an auto-width table falls back to the automatic layout algorithm
-  (`table-layout-fixed-auto-width.htm`).
+  (`table-layout-fixed-auto-width.htm`), including when the containing block constrains it.
+
+The enabled `render/css21/margin-right-applies-to-{001..007,013,014}.htm` tests cover that
+fallback: margins on internal table boxes (row groups, rows, columns, cells) do not apply, while a
+table's own `margin-right` reduces the available width and the automatic algorithm shrinks the
+numeric column widths instead of overflowing the table. Their box geometry matches Chrome.
 
 The pages use solid colour boxes and `bestfit: false` configs pinning the viewport to 800x600, so
 their geometry is pixel-identical between `render2png` and Chrome (verified with `render.py`).
@@ -677,6 +682,10 @@ their geometry is pixel-identical between `render2png` and Chrome (verified with
 The goldens for `css21/float-applies-to-005..007`, `css21/font-applies-to-014`,
 `css21/text-align-applies-to-014`, and `css21/text-indent-applies-to-013` were refreshed because their
 `table-layout: fixed; width: 100%` tables now fill their containing block as browsers do.
+
+The goldens for `css21/border-applies-to-007`, `border-color-applies-to-007`,
+`border-style-applies-to-013`, and `border-style-applies-to-014` were refreshed for the corrected
+auto-width fixed-layout table sizing; their box right edges now match Chrome.
 
 A table cell's `height` is now a minimum row height (CSS 2.1 §17.5.3), so empty cells with a
 declared height get painted backgrounds/borders and rows no longer collapse. Goldens in the
